@@ -305,3 +305,15 @@ Base local y publicada `e4cf96002846b8b0a28e7cb349bb77806850ed98`, árbol limpio
 Plan. Contrastar las referencias de zonas y privacidad, redactar el contrato con casos observables, revisar los enlaces y cerrar la entrega documental.
 
 Estado. Contrato documental completado. [Evidencia y traspaso](verification.md#contrato-de-traslado-a-eliminadas-verificado).
+
+## Implementación del ensayo de traslado a eliminadas
+
+Base local y publicada `57b4df37bb7517706cb3b169ffa0115e8d6309e1`, árbol limpio. Riesgo R2 por la transición privada a pública y la atomicidad del estado. El coordinador implementa y verifica. `sdd_reviewer` revisa de forma independiente. Sin issue ni dispensa.
+
+- ELIM-RUN-01. Aplicar ELIM-01 con una operación interna y un programa exclusivamente ficticio, conservando instancia, titular y orden.
+- ELIM-RUN-02. Cubrir ELIM-02, incluida la publicación selectiva y la ausencia de publicación si falla el segmento.
+- ELIM-RUN-03. Ejecutar en serie `test-sequence`, `test-cycle`, `test-engine`, `test-state` y `test-integrated-trial`, verificar documentación y diff preparado, obtener revisión independiente y actualizar el traspaso.
+
+Plan. Reutilizar la oferta por descarte, añadir el traslado atómico y probar sus fronteras con dos plazas. Ejecutar regresiones y documentar el resultado.
+
+Estado. Ensayo implementado y verificado. [Evidencia y traspaso](verification.md#ensayo-de-traslado-a-eliminadas-verificado).

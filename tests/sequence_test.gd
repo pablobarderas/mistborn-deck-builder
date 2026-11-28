@@ -31,6 +31,9 @@ func _run() -> void:
 	_test_discard_draw_order()
 	_test_discard_selection_limits()
 	_test_discard_selection_boundaries()
+	_test_elimination_visibility()
+	_test_elimination_limits()
+	_test_elimination_authority()
 	_test_pause_and_resume()
 	_test_successive_windows()
 	_test_segment_rollback()
@@ -679,6 +682,162 @@ static func _observe_discard_failure(state: Dictionary, context: Dictionary, par
 	var result: bool = Sequences._fail(state, context, params, rng, selected)
 	_selection_failure_trace.assign([state.zones.p1_mazo.cards.duplicate(), state.zones.p1_descarte.cards.duplicate(),
 		state.players[0].turn_resources.recursos, rng.state])
+	return result
+
+
+func _elimination_state(count: int = 3) -> Dictionary:
+	var state: Dictionary = _discard_selection_state(count)
+	state.instances["prior"] = Fixtures.instance("prior", "test_action", "p2")
+	state.zones.eliminadas.cards.append("prior")
+	return state
+
+
+func _test_elimination_visibility() -> void:
+	var initial: Dictionary = _elimination_state()
+	initial.zones["private_discard"] = initial.zones.p1_descarte
+	initial.zones.private_discard.zone_id = "private_discard"
+	initial.zones.erase("p1_descarte")
+	initial.zones["public_pile"] = initial.zones.eliminadas
+	initial.zones.public_pile.zone_id = "public_pile"
+	initial.zones.erase("eliminadas")
+	var alternate: Dictionary = initial.duplicate(true)
+	alternate.instances.erase("discard_1")
+	alternate.instances["hidden"] = Fixtures.instance("hidden", "test_action", "p1")
+	alternate.zones.private_discard.cards[0] = "hidden"
+	var engine: EngineCore = _engine(initial)
+	var same_choice: EngineCore = _engine(alternate)
+	var different_choice: EngineCore = _engine(initial)
+	var start: Dictionary = _intent("start", "test_discard_eliminate", 0)
+	for trial: EngineCore in [engine, same_choice, different_choice]:
+		if not trial.submit("p1", start).ok:
+			_expect(false, "ELIM-01 encuentra ambas zonas por titular y tipo")
+			return
+	var owner: Dictionary = engine.get_view("p1")
+	var observer: Dictionary = engine.get_view("p2")
+	_expect(owner.zones.private_discard.cards.map(_instance_id) == ["discard_1", "discard_2", "discard_3"]
+		and owner.resolution.options == ["o00001", "o00002", "o00003"] and owner.resolution.min == 0 and owner.resolution.max == 1,
+		"ELIM-01 dos copias de la misma definición tienen opciones distintas")
+	_expect(observer == same_choice.get_view("p2") and observer == different_choice.get_view("p2")
+		and observer.resolution.keys().size() == 4 and not observer.zones.private_discard.has("cards")
+		and observer.zones.public_pile.cards.map(_instance_id) == ["prior"],
+		"ELIM-02 antes de confirmar, las diferencias privadas no aparecen en la vista ajena")
+	var response: Dictionary = _answer(owner, "choose", [owner.resolution.options[1]])
+	var receipt: Dictionary = engine.submit("p1", response)
+	var after: Dictionary = engine.get_authority_snapshot()
+	var expected: Dictionary = initial.zones.duplicate(true)
+	expected.private_discard.cards = ["discard_1", "discard_3"]
+	expected.public_pile.cards = ["prior", "discard_2"]
+	_expect(receipt.ok and after.zones == expected and after.instances == initial.instances
+		and after.players == initial.players and after.turn == initial.turn and after.authority.rng_state == initial.authority.rng_state,
+		"ELIM-01 el traslado conserva orden, instancia, titular, estado y RNG")
+	var public_card: Dictionary = {"instance_id": "discard_2", "definition_id": "test_action", "owner_id": "p1"}
+	var after_view: Dictionary = engine.get_view("p2")
+	_expect(after_view.zones.public_pile.cards.back() == public_card and engine.get_view("p1").zones.public_pile.cards.back() == public_card
+		and after_view.zones.private_discard == {"kind": "descarte", "holder_id": "p1", "count": 2},
+		"ELIM-02 ambas plazas reciben exactamente los campos públicos de la elegida")
+	_expect(same_choice.submit("p1", response).ok and same_choice.get_view("p2") == after_view,
+		"ELIM-02 publicar la misma carta conserva igualdad de la vista ajena")
+	_expect(different_choice.submit("p1", _answer(owner, "choose", ["o00001"])).ok, "ELIM-02 confirma una elección distinta")
+	var other_view: Dictionary = different_choice.get_view("p2")
+	_expect(other_view.zones.public_pile.cards.map(_instance_id) == ["prior", "discard_1"]
+		and _changed(other_view, ["zones", "public_pile", "cards"], after_view.zones.public_pile.cards) == after_view,
+		"ELIM-02 la única diferencia ajena aparece en el contenido público")
+
+
+func _test_elimination_limits() -> void:
+	var start: Dictionary = _intent("start", "test_discard_eliminate", 0)
+	_reject(_engine(_elimination_state(17)), "p1", start, "accion_ilegal", "ELIM-01 rechaza más de 16 opciones")
+	for count: int in [0, 1, 16]:
+		var initial: Dictionary = _elimination_state(count)
+		var engine: EngineCore = _engine(initial)
+		if not engine.submit("p1", start).ok:
+			_expect(false, "ELIM-01 acepta %d cartas en el descarte" % count)
+			continue
+		var view: Dictionary = engine.get_view("p1")
+		if count > 0:
+			if view.resolution == null:
+				_expect(false, "ELIM-01 abre oferta para un descarte no vacío")
+				continue
+			_expect(view.resolution.options.size() == count and view.resolution.min == 0 and view.resolution.max == 1,
+				"ELIM-01 cardinalidad de la ventana privada")
+			_expect(engine.submit("p1", _answer(view, "omit", [])).ok, "ELIM-01 permite omitir la elección")
+		var after: Dictionary = engine.get_authority_snapshot()
+		var revision: int = 1 if count == 0 else 2
+		var id: String = Registry.ID_PREFIX + str(initial.authority.next_id)
+		_expect(after.zones == initial.zones and after.instances == initial.instances and after.resolution == null
+			and after.revision == revision and after.authority.receipts.p1.size() == revision
+			and after.authority.completed_sequences == {id: _close("discard_eliminate_v1", initial.turn.number, revision)}
+			and after.authority.rng_state == initial.authority.rng_state, "ELIM-01 cierre sin mover cartas ni consumir RNG")
+
+
+func _test_elimination_authority() -> void:
+	var initial: Dictionary = _elimination_state()
+	var cycle: Cycle = Cycle.new(Fixtures.definitions(), initial.catalog_id, _registry)
+	for id: Variant in [7, "missing", "c2", "other", "prior"]:
+		var working: Dictionary = initial.duplicate(true)
+		_expect(not cycle.eliminate_from_discard(working, "p1", id) and working == initial,
+			"ELIM-02 la operación interna rechaza el ID inválido sin editar")
+	var engine: EngineCore = _engine(initial)
+	var start: Dictionary = _intent("start", "test_discard_eliminate", 0)
+	var standalone: EngineCore = EngineCore.new(Fixtures.definitions(), initial.catalog_id)
+	_expect(standalone.load_authority_snapshot(initial).ok, "ELIM-02 carga el estado sin el registro ficticio")
+	_reject(standalone, "p1", start, "accion_no_soportada", "ELIM-02 acción exclusiva del ensayo")
+	_reject(engine, "p2", start, "accion_ilegal", "ELIM-02 otra plaza no inicia el programa")
+	if not engine.submit("p1", start).ok:
+		_expect(false, "ELIM-02 abre la ventana antes de comprobar autoridad")
+		return
+	var paused: Dictionary = engine.get_authority_snapshot()
+	var view: Dictionary = engine.get_view("p1")
+	var answer: Dictionary = _answer(view, "answer", ["o00002"])
+	_reject(engine, "p2", answer, "eleccion_invalida", "ELIM-02 otra plaza no puede responder")
+	_reject(engine, "p1", _changed(answer, ["expected_revision"], 0), "revision_obsoleta", "ELIM-02 revisión antigua")
+	for key: String in ["resolution_id", "step_id"]:
+		_reject(engine, "p1", _changed(answer, ["payload", key], "unrelated"), "eleccion_invalida", "ELIM-02 valida %s" % key)
+	for invalid: Array in [["o00004"], ["discard_2"], ["o00001", "o00001"], ["o00001", "o00002"]]:
+		_reject(engine, "p1", _answer(view, "invalid", invalid), "eleccion_invalida", "ELIM-02 rechaza las opciones inválidas")
+	var reordered: Dictionary = _changed(paused, ["zones", "p1_descarte", "cards"], ["discard_2", "discard_1", "discard_3"])
+	var replaced: Dictionary = _changed(paused, ["zones", "p1_descarte", "cards"], ["c2", "discard_2", "discard_3"])
+	replaced.zones.p1_mazo.cards = ["c1", "discard_1"]
+	var altered: Dictionary = _changed(paused, ["resolution", "pending", "options"], ["o00002", "o00001", "o00003"])
+	for invalid: Dictionary in [reordered, replaced, altered]:
+		_reject_load(engine, invalid, "ELIM-02 restauración incoherente mantiene el estado activo")
+		var unpaused: Dictionary = _changed(invalid, ["resolution"], null)
+		_expect(Validator.new().validate(unpaused, Fixtures.definitions(), unpaused.catalog_id, _registry).ok,
+			"ELIM-02 el rechazo se debe a la oferta y no a una zona inválida")
+	var restored: EngineCore = _engine(bytes_to_var(var_to_bytes(paused)), Registry.new(Sequences.registration()))
+	var receipt: Dictionary = engine.submit("p1", answer)
+	var after: Dictionary = engine.get_authority_snapshot()
+	_expect(receipt.ok and restored.submit("p1", answer) == receipt and restored.get_authority_snapshot() == after,
+		"ELIM-02 la pausa restaurada confirma el mismo traslado y recibo")
+	_expect(engine.submit("p1", answer) == receipt and engine.get_authority_snapshot() == after,
+		"ELIM-02 el reenvío devuelve el recibo y conserva una sola ubicación")
+	_reject(engine, "p1", _changed(_changed(answer, ["action_id"], "late"), ["expected_revision"], after.revision),
+		"accion_ilegal", "ELIM-02 la ventana cerrada rechaza una intención nueva")
+	_test_elimination_rollback(initial)
+
+
+func _test_elimination_rollback(initial: Dictionary) -> void:
+	_selection_failure_trace.clear()
+	var registration: Dictionary = Sequences.registration()
+	registration.operations.fixture_fail.execute = _observe_elimination_failure
+	var engine: EngineCore = _engine(initial, Registry.new(registration))
+	if not engine.submit("p1", _intent("start", "test_discard_eliminate_rollback", 0)).ok:
+		_expect(false, "ELIM-02 abre la ventana en la variante fallida")
+		return
+	var paused: Dictionary = engine.get_authority_snapshot()
+	var observer: Dictionary = engine.get_view("p2")
+	var rng: RandomNumberGenerator = _rng(paused)
+	rng.randi()
+	_reject(engine, "p1", _answer(engine.get_view("p1"), "fail", ["o00002"]), "accion_ilegal", "ELIM-02 revierte el segmento")
+	_expect(_selection_failure_trace == [["prior", "discard_2"], _resource(paused) + 1, rng.state],
+		"ELIM-02 el candidato contenía la eliminada y el fallo modificó saldo y RNG")
+	_expect(engine.get_view("p2") == observer and observer.zones.eliminadas.cards.map(_instance_id) == ["prior"],
+		"ELIM-02 el fallo no publica la carta elegida")
+
+
+static func _observe_elimination_failure(state: Dictionary, context: Dictionary, params: Dictionary, rng: RandomNumberGenerator, selected: Array) -> bool:
+	var result: bool = Sequences._fail(state, context, params, rng, selected)
+	_selection_failure_trace.assign([state.zones.eliminadas.cards.duplicate(), state.players[0].turn_resources.recursos, rng.state])
 	return result
 
 

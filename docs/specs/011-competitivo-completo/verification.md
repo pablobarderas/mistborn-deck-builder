@@ -398,3 +398,15 @@ Traspaso. Delimitar un ensayo ficticio de traslado de una instancia propia a eli
 Revisión independiente `sdd_reviewer` (GPT-6.1 Sol, alto) favorable para ELIM-01–03. Contrastó fuentes, `GameProjection`, `StateValidator`, la prueba de estado existente y el registro de secuencias. Se reutilizó la evidencia del coordinador para el cierre documental.
 
 Traspaso. Implementar el programa ficticio y ejecutar los casos dirigidos y las regresiones previstas. E3 conserva pendientes las rutas del candidato y las puertas de admisión y distribución.
+
+## Ensayo de traslado a eliminadas verificado
+
+2026-11-28. Base local y publicada `57b4df37bb7517706cb3b169ffa0115e8d6309e1`, árbol inicialmente limpio. [Tarea ELIM-RUN-01–03](tasks.md#implementación-del-ensayo-de-traslado-a-eliminadas) · [Contrato](traslado-a-eliminadas.md). R2, sin issue ni dispensa.
+
+- ELIM-RUN-01. La operación identifica ambas zonas por tipo y titular, comprueba la pertenencia y confirma una única instancia al final de eliminadas. Conserva propietario, definición, estado individual, orden relativo y RNG. El registro ficticio reutiliza la oferta de descarte con máximo de una opción elegida.
+- ELIM-RUN-02. Los casos dirigidos verifican privacidad de origen, visibilidad pública al confirmar, omisión, límites, restauración, reenvío y rechazos. Con distintas selecciones y el mismo recuento, la vista ajena cambia solo en el contenido público. Un fallo posterior observa el traslado, altera saldo y RNG en el candidato y deja intactos el snapshot y la vista pública confirmada.
+- ELIM-RUN-03. Godot 4.7.2 devolvió código 0 en las cinco suites ejecutadas en serie. `test-sequence` registró 512 comprobaciones, `test-cycle` 269, `test-engine` 102, `test-state` 2075 y `test-integrated-trial` 230. Registros locales en `tmp/e3-recursos/elim-run-test-*.log`.
+
+Revisión independiente `sdd_reviewer` (GPT-6.1 Sol, alto) favorable para ELIM-RUN-01–03. Contrastó ciclo, oferta, autoridad, proyección y pruebas, y verificó el alcance, el formato del diff preparado y los enlaces locales. Se reutilizó la evidencia del coordinador para el cierre.
+
+Traspaso. Delimitar un ensayo ficticio para apartar temporalmente una instancia, con restitución y privacidad. E3 conserva pendientes las rutas del candidato y las puertas de admisión y distribución.

@@ -73,6 +73,21 @@ func return_discard_to_deck(snapshot: Variant, player_id: Variant, draw_order: V
 	return _commit(snapshot, candidate).ok
 
 
+func eliminate_from_discard(snapshot: Variant, player_id: Variant, instance_id: Variant) -> bool:
+	if not instance_id is String or not _check(snapshot, player_id).is_empty():
+		return false
+	if instance_id not in _personal_zones(snapshot, player_id).descarte.cards:
+		return false
+	var candidate: Dictionary = snapshot.duplicate(true)
+	var discard_zone: Dictionary = _personal_zones(candidate, player_id).descarte
+	for zone: Dictionary in candidate.zones.values():
+		if zone.kind == "eliminadas" and zone.holder_id == null:
+			discard_zone.cards.erase(instance_id)
+			zone.cards.append(instance_id)
+			return _commit(snapshot, candidate).ok
+	return false
+
+
 func _discard(snapshot: Variant, player_id: Variant, instance_ids: Variant, hand_only: bool) -> Dictionary:
 	var code: String = _check(snapshot, player_id)
 	if not code.is_empty():

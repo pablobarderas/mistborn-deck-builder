@@ -1,6 +1,6 @@
 # Backlog por fases
 
-- E3, contrato R2 documental del traslado a eliminadas. Implementación y pruebas pendientes. [Tarea](../specs/011-competitivo-completo/tasks.md#contrato-del-ensayo-de-traslado-a-eliminadas) · [Evidencia](../specs/011-competitivo-completo/verification.md#contrato-de-traslado-a-eliminadas-verificado). Sin issue.
+- E3, ensayo aislado R2 de traslado a eliminadas implementado y verificado. [Contrato](../specs/011-competitivo-completo/traslado-a-eliminadas.md) · [Tarea](../specs/011-competitivo-completo/tasks.md#implementación-del-ensayo-de-traslado-a-eliminadas) · [Evidencia](../specs/011-competitivo-completo/verification.md#ensayo-de-traslado-a-eliminadas-verificado). Sin issue.
 
 - E3, ensayo aislado R2 de descarte a cima implementado y verificado. [Contrato](../specs/011-competitivo-completo/descarte-a-cima.md) · [Tarea](../specs/011-competitivo-completo/tasks.md#implementación-del-ensayo-de-descarte-a-cima) · [Evidencia](../specs/011-competitivo-completo/verification.md#ensayo-de-descarte-a-cima-verificado). Sin issue.
 
