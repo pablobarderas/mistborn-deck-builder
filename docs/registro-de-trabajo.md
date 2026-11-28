@@ -1,5 +1,9 @@
 # Registro de trabajo
 
+## 2026-11-28 — Ensayo de apartar y devolver
+
+El ensayo mueve una instancia a una zona temporal privada y la devuelve a la mano tras dos relevos con limpieza e inicio reales. La prueba dirigida verifica restauración, reenvío y reversión en ambos traslados. Queda pendiente la ejecución con el candidato. [Evidencia y traspaso](specs/011-competitivo-completo/verification.md#ensayo-de-apartar-y-devolver-verificado).
+
 ## 2026-11-28 — Contrato de apartar y devolver
 
 Se delimitó el ensayo ficticio de reserva temporal y restitución privada tras el relevo. El contrato prevé pruebas de conservación de instancias, privacidad, restauración y reversión. Queda pendiente implementarlo y ejecutarlo en Godot. [Evidencia y traspaso](specs/011-competitivo-completo/verification.md#contrato-de-apartar-y-devolver-verificado).

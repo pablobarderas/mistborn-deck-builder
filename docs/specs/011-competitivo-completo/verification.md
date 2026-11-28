@@ -422,3 +422,15 @@ Traspaso. Delimitar un ensayo ficticio para apartar temporalmente una instancia,
 Revisión independiente `sdd_reviewer` (GPT-6.1 Sol, alto) favorable para APAR-01–03. Contrastó estado, ciclo, proyección, restauración y cierre. Se reutilizó la evidencia del coordinador para comprobar el cierre documental.
 
 Traspaso. Implementar el perfil aislado y ejecutar los casos dirigidos y las regresiones indicadas. E3 conserva pendientes las rutas del candidato, la admisión y la distribución.
+
+## Ensayo de apartar y devolver verificado
+
+2026-11-28. Base local y publicada `8de478a7e41d6fcca1108d7c5cb9a066ae894b7d`, árbol inicialmente limpio. [Tarea APAR-RUN-01–03](tasks.md#implementación-del-ensayo-de-apartar-y-devolver) · [Contrato](apartar-y-devolver.md). R2, sin issue ni dispensa.
+
+- APAR-RUN-01. El registro ficticio declara `apartadas` como zona personal adicional y fija esquema, motor y catálogo propios. El validador aplica titularidad y ubicación única a la zona, y el perfil comprueba capacidad, turnos y cierres. Se verificó el rechazo cruzado y que ambas vistas reciben solo el recuento mientras la carta está apartada.
+- APAR-RUN-02. La autoridad conserva la instancia al reservar, ejecuta dos relevos con limpieza e inicio y devuelve la carta al final de la mano en `libre` del turno 3. Los vínculos que el resolutor comprueba después del traslado usan la frontera y la ocurrencia, y el estado final valida ocupación y cierres juntos. Se reprodujeron snapshots y recibos desde todas las fronteras, vistas ajenas indistinguibles, reenvíos y fallo posterior a cada traslado con reversión completa.
+- APAR-RUN-03. Godot 4.7.2 devolvió código 0 en ocho suites ejecutadas en serie. `test-set-aside` registró 214 comprobaciones, `test-sequence` 512, `test-cycle` 269, `test-state` 2075, `test-engine` 102, `test-start` 199, `test-cleanup` 561 y `test-deferred` 185. Registros en `tmp/e3-recursos/apar-run-test-*.log`. Se comprobó el alcance y formato del diff preparado y los enlaces locales.
+
+Revisión independiente `sdd_reviewer` (GPT-6.1 Sol, alto) favorable para APAR-RUN-01–03. Contrastó la extensión de zonas, autoridad, privacidad, restauración y los casos adversos. Se reutilizó la evidencia del coordinador para el cierre.
+
+Traspaso. Delimitar un ensayo ficticio de consulta privada de una zona oculta. E3 conserva pendientes las rutas del candidato, la admisión y la distribución.

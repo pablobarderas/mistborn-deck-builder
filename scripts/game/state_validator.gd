@@ -69,7 +69,7 @@ func validate(document: Variant, definitions: Dictionary, catalog_id: String, re
 		return _result()
 	if _map(document.zones, "zones"):
 		_zones = document.zones
-		_validate_zones(document.mode)
+		_validate_zones(document.mode, profile.get("extra_player_zones", []))
 	if not _errors.is_empty():
 		return _result()
 	_validate_turn(document.turn)
@@ -153,7 +153,16 @@ func _validate_instance(key: Variant, value: Variant) -> void:
 				_bool(value.state.flags[flag], "instances.state.flags.value")
 
 
-func _validate_zones(mode: Variant) -> void:
+func _validate_zones(mode: Variant, extra_player_zones: Variant) -> void:
+	var player_zones: Array[String] = PLAYER_ZONES.duplicate()
+	if not extra_player_zones is Array:
+		_error("registro", "tipos de zona personal incompatibles")
+		return
+	for kind: Variant in extra_player_zones:
+		if not Registry.valid_id(kind) or kind in player_zones or kind in SHARED_ZONES:
+			_error("registro", "tipo de zona personal inválido o repetido")
+			return
+		player_zones.append(kind)
 	var locations: Dictionary = {}
 	var slots: Dictionary = {}
 	for key: Variant in _zones:
@@ -163,10 +172,10 @@ func _validate_zones(mode: Variant) -> void:
 			continue
 		if not _id(zone.zone_id, "zones.zone_id") or zone.zone_id != key:
 			_error("zones.zone_id", "identidad no coincide con clave")
-		_enum(zone.kind, PLAYER_ZONES + SHARED_ZONES, "zones.kind")
+		_enum(zone.kind, player_zones + SHARED_ZONES, "zones.kind")
 		if not zone.kind is String:
 			continue
-		if zone.kind in PLAYER_ZONES:
+		if zone.kind in player_zones:
 			if not _player_ref(zone.holder_id, "zones.holder_id"):
 				continue
 		elif zone.holder_id != null:
@@ -191,7 +200,7 @@ func _validate_zones(mode: Variant) -> void:
 			var card: Variant = _instances[instance_id]
 			if not card is Dictionary:
 				continue
-			if zone.kind in PLAYER_ZONES and card.get("owner_id") != zone.holder_id:
+			if zone.kind in player_zones and card.get("owner_id") != zone.holder_id:
 				_error("zones.cards", "carta ajena en zona personal")
 			if zone.kind in SHARED_ZONES and zone.kind != "eliminadas" and card.owner_id != null:
 				_error("zones.cards", "carta con propietario en suministro o rival")
@@ -199,7 +208,7 @@ func _validate_zones(mode: Variant) -> void:
 		if not locations.has(key):
 			_error("instances", "instancia sin zona")
 	for player_id: String in _players:
-		for kind: String in PLAYER_ZONES:
+		for kind: String in player_zones:
 			if not slots.has(kind + ":" + player_id):
 				_error("zones", "falta zona personal")
 	for kind: String in ["mazo_mercado", "mercado", "eliminadas"]:

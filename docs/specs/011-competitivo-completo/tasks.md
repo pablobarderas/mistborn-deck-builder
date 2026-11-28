@@ -329,3 +329,15 @@ Base local y publicada `5939fa15a239607114323a6fbbbc072946eb6443`, árbol limpio
 Plan. Contrastar los contratos de zonas y efectos diferidos, delimitar un perfil de prueba sin cambios de producto, escribir sus casos verificables y cerrar la documentación tras la revisión.
 
 Estado. Contrato documental completado. [Evidencia y traspaso](verification.md#contrato-de-apartar-y-devolver-verificado).
+
+## Implementación del ensayo de apartar y devolver
+
+Base local y publicada `8de478a7e41d6fcca1108d7c5cb9a066ae894b7d`, árbol limpio. Riesgo R2 por extensión del validador, visibilidad, fase de restitución y restauración. El coordinador implementa y prueba. `sdd_reviewer` realiza la revisión independiente. Sin issue ni dispensa.
+
+- APAR-RUN-01. Aplicar APAR-01 con una zona aislada, ubicación única, selección privada y rechazo cruzado de perfiles.
+- APAR-RUN-02. Ejecutar el relevo real y la devolución de APAR-02, con restauración, privacidad, reenvío y reversión en ambas operaciones.
+- APAR-RUN-03. Ejecutar la prueba dirigida y las regresiones de secuencias, ciclo, estado, motor, inicio, limpieza y efectos diferidos en serie. Verificar diff y enlaces, obtener revisión independiente y registrar el traspaso.
+
+Plan. Ampliar la validación de zonas por perfil, conectar las operaciones de prueba a la autoridad y reutilizar ciclo e inicio. Verificar fronteras y accesos antes de publicar la entrega.
+
+Estado. Ensayo implementado y verificado. [Evidencia y traspaso](verification.md#ensayo-de-apartar-y-devolver-verificado).

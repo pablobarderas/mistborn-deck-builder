@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('run', 'editor', 'import', 'test', 'preview', 'network', 'test-network', 'preview-network', 'board', 'preview-board', 'preview-local', 'test-catalog', 'test-initial-content', 'test-initial-play', 'test-local-competitive', 'test-missions', 'test-perseguir', 'test-state', 'test-engine', 'test-setup', 'test-cycle', 'test-cleanup', 'test-sequence', 'test-deferred', 'test-finalization', 'test-integrated-trial', 'test-funding', 'test-training', 'test-start', 'test-mission-advance', 'test-permanents', 'test-m8', 'test-m1', 'test-m2', 'test-integrated-missions', 'test-perseguir-play', 'build-runtime-catalog', 'test-runtime-catalog', 'test-runtime-authoring')]
+    [ValidateSet('run', 'editor', 'import', 'test', 'preview', 'network', 'test-network', 'preview-network', 'board', 'preview-board', 'preview-local', 'test-catalog', 'test-initial-content', 'test-initial-play', 'test-local-competitive', 'test-missions', 'test-perseguir', 'test-state', 'test-engine', 'test-setup', 'test-cycle', 'test-cleanup', 'test-sequence', 'test-deferred', 'test-set-aside', 'test-finalization', 'test-integrated-trial', 'test-funding', 'test-training', 'test-start', 'test-mission-advance', 'test-permanents', 'test-m8', 'test-m1', 'test-m2', 'test-integrated-missions', 'test-perseguir-play', 'build-runtime-catalog', 'test-runtime-catalog', 'test-runtime-authoring')]
     [string]$Action = 'run',
     [string]$GodotPath = $env:GODOT_BIN
 )
@@ -58,7 +58,7 @@ function Invoke-ProjectGodot {
     if ($engineText -match '(?m)^SCRIPT ERROR:') {
         throw "Godot contiene errores de script en '$LogName', aunque su proceso haya devuelto codigo 0."
     }
-    if ($LogName -in @('import', 'test-initial-content', 'test-initial-play', 'test-local-competitive', 'test-state', 'test-engine', 'test-setup', 'test-cycle', 'test-cleanup', 'test-sequence', 'test-deferred', 'test-finalization', 'test-integrated-trial', 'test-funding', 'test-training', 'test-start', 'test-mission-advance', 'test-permanents', 'test-m8', 'test-m1', 'test-m2', 'test-integrated-missions', 'test-perseguir-play', 'build-runtime-catalog', 'test-runtime-catalog', 'test-runtime-authoring') -and ($engineText -match '(?m)^(SCRIPT ERROR|ERROR):')) {
+    if ($LogName -in @('import', 'test-initial-content', 'test-initial-play', 'test-local-competitive', 'test-state', 'test-engine', 'test-setup', 'test-cycle', 'test-cleanup', 'test-sequence', 'test-deferred', 'test-set-aside', 'test-finalization', 'test-integrated-trial', 'test-funding', 'test-training', 'test-start', 'test-mission-advance', 'test-permanents', 'test-m8', 'test-m1', 'test-m2', 'test-integrated-missions', 'test-perseguir-play', 'build-runtime-catalog', 'test-runtime-catalog', 'test-runtime-authoring') -and ($engineText -match '(?m)^(SCRIPT ERROR|ERROR):')) {
         throw "La accion $LogName contiene errores. Revisa tmp/godot/$LogName.log."
     }
     foreach ($marker in @{ 'build-runtime-catalog' = 'P08_RUNTIME_BUILD_OK'; 'test-runtime-catalog' = 'P08_RUNTIME_CATALOG_OK'; 'test-runtime-authoring' = 'P08_RUNTIME_AUTHORING_OK' }.GetEnumerator()) {
@@ -121,6 +121,9 @@ function Invoke-ProjectGodot {
     if ($LogName -eq 'test-deferred' -and $engineText -notmatch 'E3_DEFERRED_OK') {
         throw "La prueba de reacciones diferidas no dio la marca de cierre."
     }
+    if ($LogName -eq 'test-set-aside' -and $engineText -notmatch 'E3_SET_ASIDE_OK') {
+        throw 'No se completo el ensayo de apartar y devolver.'
+    }
     if ($LogName -eq 'test-sequence' -and $engineText -notmatch 'P08_SEQUENCE_OK') {
         throw 'La prueba de secuencias no alcanzo su marca de finalizacion.'
     }
@@ -159,7 +162,7 @@ function Invoke-ProjectGodot {
     }
 }
 
-if ($Action -in @('run', 'import', 'test', 'preview', 'network', 'test-network', 'preview-network', 'board', 'preview-board', 'test-catalog', 'test-initial-content', 'test-initial-play', 'test-local-competitive', 'test-missions', 'test-perseguir', 'test-state', 'test-engine', 'test-setup', 'test-cycle', 'test-cleanup', 'test-sequence', 'test-deferred', 'test-finalization', 'test-integrated-trial', 'test-funding', 'test-training', 'test-start', 'test-mission-advance', 'test-permanents', 'test-m8', 'test-m1', 'test-m2', 'test-integrated-missions', 'test-perseguir-play', 'build-runtime-catalog', 'test-runtime-catalog', 'test-runtime-authoring')) {
+if ($Action -in @('run', 'import', 'test', 'preview', 'network', 'test-network', 'preview-network', 'board', 'preview-board', 'test-catalog', 'test-initial-content', 'test-initial-play', 'test-local-competitive', 'test-missions', 'test-perseguir', 'test-state', 'test-engine', 'test-setup', 'test-cycle', 'test-cleanup', 'test-sequence', 'test-deferred', 'test-set-aside', 'test-finalization', 'test-integrated-trial', 'test-funding', 'test-training', 'test-start', 'test-mission-advance', 'test-permanents', 'test-m8', 'test-m1', 'test-m2', 'test-integrated-missions', 'test-perseguir-play', 'build-runtime-catalog', 'test-runtime-catalog', 'test-runtime-authoring')) {
     Invoke-ProjectGodot -EngineArguments @('--headless', '--editor', '--import') -LogName 'import'
 }
 switch ($Action) {
@@ -184,6 +187,7 @@ switch ($Action) {
     'test-finalization' { Invoke-ProjectGodot -EngineArguments @('--headless', '--script', 'res://tests/finalization_test.gd') -LogName 'test-finalization' }
     'test-deferred' { Invoke-ProjectGodot -EngineArguments @('--headless', '--script', 'res://tests/deferred_reaction_test.gd') -LogName 'test-deferred' }
     'test-sequence' { Invoke-ProjectGodot -EngineArguments @('--headless', '--script', 'res://tests/sequence_test.gd') -LogName 'test-sequence' }
+    'test-set-aside' { Invoke-ProjectGodot -EngineArguments @('--headless', '--script', 'res://tests/set_aside_test.gd') -LogName 'test-set-aside' }
     'test-funding' { Invoke-ProjectGodot -EngineArguments @('--headless', '--script', 'res://tests/funding_play_test.gd') -LogName 'test-funding' }
     'test-training' { Invoke-ProjectGodot -EngineArguments @('--headless', '--script', 'res://tests/training_advance_test.gd') -LogName 'test-training' }
     'test-start' { Invoke-ProjectGodot -EngineArguments @('--headless', '--script', 'res://tests/competitive_start_test.gd') -LogName 'test-start' }

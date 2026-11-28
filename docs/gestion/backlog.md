@@ -1,6 +1,6 @@
 # Backlog por fases
 
-- E3, contrato R2 documental del ensayo de apartar y devolver. Implementación y pruebas pendientes. [Tarea](../specs/011-competitivo-completo/tasks.md#contrato-del-ensayo-de-apartar-y-devolver) · [Evidencia](../specs/011-competitivo-completo/verification.md#contrato-de-apartar-y-devolver-verificado). Sin issue.
+- E3, ensayo aislado R2 de apartar y devolver implementado y verificado. [Contrato](../specs/011-competitivo-completo/apartar-y-devolver.md) · [Tarea](../specs/011-competitivo-completo/tasks.md#implementación-del-ensayo-de-apartar-y-devolver) · [Evidencia](../specs/011-competitivo-completo/verification.md#ensayo-de-apartar-y-devolver-verificado). Sin issue.
 
 - E3, ensayo aislado R2 de traslado a eliminadas implementado y verificado. [Contrato](../specs/011-competitivo-completo/traslado-a-eliminadas.md) · [Tarea](../specs/011-competitivo-completo/tasks.md#implementación-del-ensayo-de-traslado-a-eliminadas) · [Evidencia](../specs/011-competitivo-completo/verification.md#ensayo-de-traslado-a-eliminadas-verificado). Sin issue.
 
