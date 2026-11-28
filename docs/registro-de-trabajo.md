@@ -1,5 +1,9 @@
 # Registro de trabajo
 
+## 2026-11-28 — Contrato del traslado a eliminadas
+
+Se delimitó el ensayo ficticio de selección privada y traslado a la zona común. El contrato prevé pruebas de visibilidad, restauración y reversión. Queda pendiente implementarlo y ejecutarlo en Godot. [Evidencia y traspaso](specs/011-competitivo-completo/verification.md#contrato-de-traslado-a-eliminadas-verificado).
+
 ## 2026-11-28 — Ensayo de descarte a cima
 
 El programa ficticio selecciona y ordena cartas del descarte para los próximos robos. Se verificaron la omisión, la privacidad y la restauración, con las cinco suites previstas. Pendiente la ejecución con las definiciones candidatas. [Evidencia y traspaso](specs/011-competitivo-completo/verification.md#ensayo-de-descarte-a-cima-verificado).

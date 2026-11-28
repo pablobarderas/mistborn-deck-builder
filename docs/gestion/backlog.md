@@ -1,5 +1,7 @@
 # Backlog por fases
 
+- E3, contrato R2 documental del traslado a eliminadas. Implementación y pruebas pendientes. [Tarea](../specs/011-competitivo-completo/tasks.md#contrato-del-ensayo-de-traslado-a-eliminadas) · [Evidencia](../specs/011-competitivo-completo/verification.md#contrato-de-traslado-a-eliminadas-verificado). Sin issue.
+
 - E3, ensayo aislado R2 de descarte a cima implementado y verificado. [Contrato](../specs/011-competitivo-completo/descarte-a-cima.md) · [Tarea](../specs/011-competitivo-completo/tasks.md#implementación-del-ensayo-de-descarte-a-cima) · [Evidencia](../specs/011-competitivo-completo/verification.md#ensayo-de-descarte-a-cima-verificado). Sin issue.
 
 - T03.3, R1, visibilidad del menú a 1280×800 y 1024×640. INI-01/02 verificados. [Tarea](../specs/003-arranque-godot/tasks.md#t033--visibilidad-del-menú-de-inicio) · [Evidencia](../specs/003-arranque-godot/verification.md#t033--visibilidad-del-menú-de-inicio). Sin issue.

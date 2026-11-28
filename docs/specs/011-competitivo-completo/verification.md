@@ -386,3 +386,15 @@ Traspaso. Implementar el programa en el registro de pruebas y ejecutar los casos
 Revisión independiente `sdd_reviewer` (GPT-6.1 Sol, alto) favorable para CIMA-RUN-01–03. Contrastó el ciclo, el registro ficticio, el motor y los casos adversos. La repetición en serie resuelve el hallazgo sobre la caché compartida de importación de Godot. Se reutilizó la evidencia del coordinador para comprobar el cierre.
 
 Traspaso. Delimitar un ensayo ficticio de traslado de una instancia propia a eliminadas con comprobaciones de visibilidad. La ejecución de cartas candidatas, la admisión y la distribución de E3 permanecen pendientes.
+
+## Contrato de traslado a eliminadas verificado
+
+2026-11-28. Base local y publicada `e4cf96002846b8b0a28e7cb349bb77806850ed98`, árbol inicial limpio. [Tarea ELIM-01–03](tasks.md#contrato-del-ensayo-de-traslado-a-eliminadas) · [Contrato](traslado-a-eliminadas.md). R2 documental, sin issue ni dispensa.
+
+- ELIM-01. Se contrastaron la zona común y la visibilidad con SRC-001 pp. 6 y 10, SRC-002 «Action cards» y REG-011/048. El validador y la prueba de estado respaldan conservar el propietario de la instancia trasladada. La selección queda delimitada al descarte en el ensayo ficticio.
+- ELIM-02. Se contrastaron el registro de oferta, la autoridad y la proyección. El contrato fija la diferencia visible antes de confirmar, al publicar la carta y tras un fallo o reenvío.
+- ELIM-03. Se comprobaron 588 enlaces locales y sus anclas aplicables, el alcance de los ocho Markdown preparados y `git diff --cached --check`. Los casos de Godot quedan para la implementación.
+
+Revisión independiente `sdd_reviewer` (GPT-6.1 Sol, alto) favorable para ELIM-01–03. Contrastó fuentes, `GameProjection`, `StateValidator`, la prueba de estado existente y el registro de secuencias. Se reutilizó la evidencia del coordinador para el cierre documental.
+
+Traspaso. Implementar el programa ficticio y ejecutar los casos dirigidos y las regresiones previstas. E3 conserva pendientes las rutas del candidato y las puertas de admisión y distribución.

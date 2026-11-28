@@ -1,5 +1,7 @@
 # Estado actual
 
+El [contrato de traslado a eliminadas](specs/011-competitivo-completo/traslado-a-eliminadas.md) define cuándo una instancia ficticia pasa del descarte privado a la zona pública. La implementación y sus pruebas quedan pendientes.
+
 El [ensayo de descarte a cima](specs/011-competitivo-completo/verification.md#ensayo-de-descarte-a-cima-verificado) verifica la selección privada de cartas ficticias, el orden del robo, la omisión, la restauración y la reversión. La ejecución con las definiciones candidatas de E3 sigue pendiente.
 
 La copia cotejada de la tercera hoja del mercado recupera las pruebas aisladas de Perseguir. La construcción del catálogo histórico sigue ligada a su fuente original. [Evidencia](specs/011-competitivo-completo/verification.md#fuente-cotejada-de-perseguir-verificada).

@@ -293,3 +293,15 @@ Base local y publicada `79e2db832f04dad8911082b88a3c0979a76f95b9`, árbol limpio
 Plan. Añadir la operación al ciclo y conectarla con la oferta ordenada del registro de pruebas. Cubrir las fronteras del contrato en la suite de secuencias, comprobar regresiones y registrar el resultado.
 
 Estado. Ensayo implementado y verificado. [Resultados y traspaso](verification.md#ensayo-de-descarte-a-cima-verificado).
+
+## Contrato del ensayo de traslado a eliminadas
+
+Base local y publicada `e4cf96002846b8b0a28e7cb349bb77806850ed98`, árbol limpio. Riesgo R2 documental por el cambio de visibilidad entre zonas y la conservación de instancias. El coordinador redacta y verifica el contrato. `sdd_reviewer` realiza la revisión independiente. Sin issue ni dispensa.
+
+- ELIM-01. Especificar el traslado de una instancia ficticia propia desde descarte a una zona común. Fijar selección, omisión, propiedad, orden y resultado de las proyecciones.
+- ELIM-02. Contrastar los servicios existentes y prever pruebas de rechazo, restauración, reenvío y reversión, incluida la frontera donde la carta pasa a ser pública.
+- ELIM-03. Verificar enlaces, anclas y alcance documental. Obtener revisión independiente y registrar la implementación como siguiente paso.
+
+Plan. Contrastar las referencias de zonas y privacidad, redactar el contrato con casos observables, revisar los enlaces y cerrar la entrega documental.
+
+Estado. Contrato documental completado. [Evidencia y traspaso](verification.md#contrato-de-traslado-a-eliminadas-verificado).
