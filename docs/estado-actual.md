@@ -1,6 +1,6 @@
 # Estado actual
 
-El [contrato de descarte a cima](specs/011-competitivo-completo/descarte-a-cima.md) concreta la selección privada y el orden de robo con cartas ficticias. Quedan pendientes el programa aislado, sus pruebas y la ejecución con el candidato de E3.
+El [ensayo de descarte a cima](specs/011-competitivo-completo/verification.md#ensayo-de-descarte-a-cima-verificado) verifica la selección privada de cartas ficticias, el orden del robo, la omisión, la restauración y la reversión. La ejecución con las definiciones candidatas de E3 sigue pendiente.
 
 La copia cotejada de la tercera hoja del mercado recupera las pruebas aisladas de Perseguir. La construcción del catálogo histórico sigue ligada a su fuente original. [Evidencia](specs/011-competitivo-completo/verification.md#fuente-cotejada-de-perseguir-verificada).
 

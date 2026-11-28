@@ -281,3 +281,15 @@ Base local y publicada `c317b85466bcffc7595a2fae4cb4e5494bb96136`, árbol limpio
 Plan. Contrastar fuentes y código, redactar el contrato con casos dirigidos, verificar documentación y cerrar tras la revisión independiente.
 
 Estado. Contrato documental completado. [Evidencia y traspaso](verification.md#contrato-de-descarte-a-cima-verificado).
+
+## Implementación del ensayo de descarte a cima
+
+Base local y publicada `79e2db832f04dad8911082b88a3c0979a76f95b9`, árbol limpio. Riesgo R2 por el orden de robo, el estado de autoridad y la privacidad al restaurar. Sin issue ni dispensa. El coordinador implementa y ejecuta las pruebas. `sdd_reviewer` revisa de forma independiente.
+
+- CIMA-RUN-01. Implementar CIMA-01 con una operación interna de ciclo y un programa inscrito solo en el registro ficticio.
+- CIMA-RUN-02. Ejecutar los casos CIMA-02 de omisión, orden, privacidad, restauración, reenvío y rechazo atómico. Verificar aislamiento del programa.
+- CIMA-RUN-03. Ejecutar `test-sequence`, `test-cycle`, `test-engine`, `test-state` y `test-integrated-trial`. Comprobar referencias y diff. Obtener revisión independiente y actualizar el traspaso de E3.
+
+Plan. Añadir la operación al ciclo y conectarla con la oferta ordenada del registro de pruebas. Cubrir las fronteras del contrato en la suite de secuencias, comprobar regresiones y registrar el resultado.
+
+Estado. Ensayo implementado y verificado. [Resultados y traspaso](verification.md#ensayo-de-descarte-a-cima-verificado).

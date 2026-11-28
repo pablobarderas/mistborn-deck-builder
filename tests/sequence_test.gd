@@ -28,6 +28,9 @@ func _run() -> void:
 	_test_hand_selection_limits()
 	_test_hand_selection_with_history()
 	_test_hand_selection_rollback()
+	_test_discard_draw_order()
+	_test_discard_selection_limits()
+	_test_discard_selection_boundaries()
 	_test_pause_and_resume()
 	_test_successive_windows()
 	_test_segment_rollback()
@@ -501,6 +504,180 @@ func _test_hand_selection_rollback() -> void:
 static func _observe_selection_failure(state: Dictionary, context: Dictionary, params: Dictionary, rng: RandomNumberGenerator, selected: Array) -> bool:
 	var result: bool = Sequences._fail(state, context, params, rng, selected)
 	_selection_failure_trace.assign([state.zones.p1_mano.cards.duplicate(), state.zones.p1_descarte.cards.duplicate(),
+		state.players[0].turn_resources.recursos, rng.state])
+	return result
+
+
+func _discard_selection_state(count: int = 4, empty_deck: bool = false) -> Dictionary:
+	var state: Dictionary = _prepared()
+	state.zones.p1_mano.cards.clear()
+	state.zones.p1_mazo.cards = ["c1", "c2"]
+	if empty_deck:
+		state.zones.p1_mazo.cards.clear()
+		state.instances.erase("c1")
+		state.instances.erase("c2")
+	for index: int in count:
+		var id: String = "discard_%d" % (index + 1)
+		state.instances[id] = Fixtures.instance(id, "test_action", "p1")
+		state.instances[id].state.flags["marked"] = index == 1
+		state.zones.p1_descarte.cards.append(id)
+	state.instances["other"] = Fixtures.instance("other", "test_action", "p2")
+	state.zones.p2_descarte.cards.append("other")
+	return state
+
+
+func _test_discard_draw_order() -> void:
+	var initial: Dictionary = _discard_selection_state()
+	var cycle: Cycle = Cycle.new(Fixtures.definitions(), initial.catalog_id, _registry)
+	for invalid: Variant in [[], "discard_1", ["discard_1", 7], ["discard_1", "discard_1"],
+			["discard_1", "c2"], ["discard_1", "missing"], ["discard_1", "other"]]:
+		var candidate: Dictionary = initial.duplicate(true)
+		_expect(not cycle.return_discard_to_deck(candidate, "p1", invalid) and candidate == initial,
+			"CIMA-01 rechaza la lista interna sin mover ninguna instancia: %s" % [invalid])
+	var start: Dictionary = _intent("start", "test_discard_select", 0)
+	for order: Array in [[2], [2, 0], [2, 0, 1]]:
+		var engine: EngineCore = _engine(initial)
+		if not engine.submit("p1", start).ok:
+			_expect(false, "CIMA-01 abre la ventana de descarte")
+			continue
+		var view: Dictionary = engine.get_view("p1")
+		var tokens: Array = []
+		var draw_order: Array = []
+		var zones: Dictionary = initial.zones.duplicate(true)
+		for index: int in order:
+			var id: String = view.zones.p1_descarte.cards[index].instance_id
+			tokens.append(view.resolution.options[index])
+			draw_order.append(id)
+			zones.p1_descarte.cards.erase(id)
+		for index: int in range(draw_order.size() - 1, -1, -1):
+			zones.p1_mazo.cards.append(draw_order[index])
+		_expect(engine.submit("p1", _answer(view, "order", tokens)).ok, "CIMA-01 acepta el orden elegido")
+		var after: Dictionary = engine.get_authority_snapshot()
+		_expect(after.zones == zones and after.instances == initial.instances and after.players == initial.players
+			and after.turn == initial.turn and after.authority.rng_state == initial.authority.rng_state,
+			"CIMA-01 solo cambia las dos listas y conserva identidades incluso con la misma definición")
+		var rng: RandomNumberGenerator = _rng(after)
+		draw_order.append("c2")
+		_expect(cycle.draw(after, "p1", draw_order.size(), rng).ok and after.zones.p1_mano.cards == draw_order
+			and rng.state == initial.authority.rng_state, "CIMA-01 CardCycle roba en el orden elegido")
+
+	var empty: EngineCore = _engine(_discard_selection_state(4, true))
+	if not empty.submit("p1", start).ok:
+		_expect(false, "CIMA-01 el mazo vacío permite abrir la ventana")
+		return
+	_expect(empty.submit("p1", _answer(empty.get_view("p1"), "transfer", ["o00002"])).ok,
+		"CIMA-01 se puede poner una carta en el mazo vacío")
+	var after: Dictionary = empty.get_authority_snapshot()
+	var rng: RandomNumberGenerator = _rng(after)
+	_expect(cycle.draw(after, "p1", 1, rng).ok and after.zones.p1_mano.cards == ["discard_2"]
+		and after.zones.p1_descarte.cards == ["discard_1", "discard_3", "discard_4"]
+		and rng.state == after.authority.rng_state, "CIMA-01 roba la seleccionada antes de reciclar")
+	_expect(cycle.draw(after, "p1", 1, rng).ok and after.zones.p1_descarte.cards.is_empty()
+		and after.zones.p1_mazo.cards.size() == 2 and rng.state != after.authority.rng_state,
+		"CIMA-01 el siguiente robo recicla el descarte restante")
+
+
+func _test_discard_selection_limits() -> void:
+	var start: Dictionary = _intent("start", "test_discard_select", 0)
+	_reject(_engine(_discard_selection_state(17)), "p1", start, "accion_ilegal", "CIMA-02 rechaza más de 16")
+	for count: int in [0, 1, 2, 16]:
+		var initial: Dictionary = _discard_selection_state(count)
+		var engine: EngineCore = _engine(initial)
+		if not engine.submit("p1", start).ok:
+			_expect(false, "CIMA-02 acepta iniciar con %d cartas" % count)
+			continue
+		var view: Dictionary = engine.get_view("p1")
+		if count > 0:
+			_expect(view.resolution != null and view.resolution.min == 0 and view.resolution.max == mini(3, count)
+				and view.resolution.options.size() == count, "CIMA-02 ofrece %d cartas" % count)
+			if view.resolution == null:
+				continue
+			_expect(engine.submit("p1", _answer(view, "omit", [])).ok, "CIMA-02 acepta omitir")
+		var after: Dictionary = engine.get_authority_snapshot()
+		var revision: int = 1 if count == 0 else 2
+		var resolution_id: String = Registry.ID_PREFIX + str(initial.authority.next_id)
+		_expect(after.zones == initial.zones and after.instances == initial.instances and after.resolution == null
+			and after.revision == revision and after.authority.receipts.p1.size() == revision
+			and after.authority.completed_sequences == {resolution_id: _close("discard_select_v1", initial.turn.number, revision)}
+			and after.authority.rng_state == initial.authority.rng_state,
+			"CIMA-02 omisión o descarte vacío cierra sin efectos sobre las cartas")
+
+
+func _test_discard_selection_boundaries() -> void:
+	var initial: Dictionary = _discard_selection_state()
+	var engine: EngineCore = _engine(initial)
+	var standalone: EngineCore = EngineCore.new(Fixtures.definitions(), initial.catalog_id)
+	_expect(standalone.load_authority_snapshot(initial).ok, "CIMA-02 estado base sin registro de ensayo")
+	var start: Dictionary = _intent("start", "test_discard_select", 0)
+	_reject(standalone, "p1", start, "accion_no_soportada", "CIMA-02 programa exclusivo del registro de pruebas")
+	_reject(engine, "p2", start, "accion_ilegal", "CIMA-02 inicia solo el activo")
+	_reject(engine, "p1", _changed(start, ["payload"], {"options": ["discard_1"]}), "formato_invalido",
+		"CIMA-02 el cliente no fija los IDs de la oferta")
+	var alternate: EngineCore = _engine(initial)
+	if not engine.submit("p1", start).ok or not alternate.submit("p1", start).ok:
+		_expect(false, "CIMA-02 inicio de la pausa para restauración y privacidad")
+		return
+	var paused: Dictionary = engine.get_authority_snapshot()
+	var view: Dictionary = engine.get_view("p1")
+	var observer: Dictionary = engine.get_view("p2")
+	_expect(paused.zones == initial.zones and paused.authority.rng_state == initial.authority.rng_state
+		and paused.resolution.context.discard_binding == "discard_" + JSON.stringify(initial.zones.p1_descarte.cards).sha256_text(),
+		"CIMA-02 la huella fija el descarte ordenado y pausar no altera cartas ni RNG")
+	_expect(observer == alternate.get_view("p2") and observer.resolution.keys().size() == 4
+		and not observer.zones.p1_descarte.has("cards") and not observer.zones.p1_mazo.has("cards")
+		and not view.zones.p1_mazo.has("cards"), "CIMA-02 bloqueo público, oferta privada y mazo oculto")
+	var answer: Dictionary = _answer(view, "answer", ["o00003", "o00001"])
+	_reject(engine, "p2", answer, "eleccion_invalida", "CIMA-02 otra plaza no elige")
+	_reject(engine, "p1", _changed(answer, ["expected_revision"], 0), "revision_obsoleta", "CIMA-02 rechaza revisión obsoleta")
+	for key: String in ["resolution_id", "step_id"]:
+		_reject(engine, "p1", _changed(answer, ["payload", key], "unrelated"), "eleccion_invalida", "CIMA-02 valida %s" % key)
+	for invalid: Array in [["o00005"], ["discard_1"], ["o00001", "o00001"], ["o00001", "o00002", "o00003", "o00004"]]:
+		_reject(engine, "p1", _answer(view, "invalid", invalid), "eleccion_invalida", "CIMA-02 rechaza %s" % [invalid])
+	var reordered: Dictionary = _changed(paused, ["zones", "p1_descarte", "cards"], ["discard_2", "discard_1", "discard_3", "discard_4"])
+	var replaced: Dictionary = _changed(paused, ["zones", "p1_descarte", "cards"], ["c2", "discard_2", "discard_3", "discard_4"])
+	replaced.zones.p1_mazo.cards = ["c1", "discard_1"]
+	var altered: Dictionary = _changed(paused, ["resolution", "pending", "options"], ["o00002", "o00001", "o00003", "o00004"])
+	for invalid: Dictionary in [reordered, replaced, altered]:
+		_reject_load(engine, invalid, "CIMA-02 rechaza la pausa inconsistente y conserva el estado activo")
+		var unpaused: Dictionary = _changed(invalid, ["resolution"], null)
+		_expect(Validator.new().validate(unpaused, Fixtures.definitions(), unpaused.catalog_id, _registry).ok,
+			"CIMA-02 la incoherencia corresponde a la oferta")
+	var restored: EngineCore = _engine(bytes_to_var(var_to_bytes(paused)), Registry.new(Sequences.registration()))
+	var receipt: Dictionary = engine.submit("p1", answer)
+	var after: Dictionary = engine.get_authority_snapshot()
+	_expect(receipt.ok and restored.submit("p1", answer) == receipt and restored.get_authority_snapshot() == after,
+		"CIMA-02 tras restaurar, el mismo envío produce el mismo recibo y snapshot")
+	_expect(engine.submit("p1", answer) == receipt and engine.get_authority_snapshot() == after,
+		"CIMA-02 reenvío idempotente")
+	var late: Dictionary = _changed(answer, ["action_id"], "late")
+	_reject(engine, "p1", _changed(late, ["expected_revision"], after.revision), "accion_ilegal", "CIMA-02 ventana consumida")
+	_expect(alternate.submit("p1", _answer(view, "answer", ["o00004", "o00002"])).ok
+		and alternate.get_authority_snapshot().zones.p1_mazo.cards != after.zones.p1_mazo.cards
+		and alternate.get_view("p2") == engine.get_view("p2") and not engine.get_view("p1").zones.p1_mazo.has("cards"),
+		"CIMA-02 elecciones diferentes con iguales cantidades no se distinguen desde otra plaza")
+	_test_discard_selection_rollback(initial)
+
+
+func _test_discard_selection_rollback(initial: Dictionary) -> void:
+	_selection_failure_trace.clear()
+	var registration: Dictionary = Sequences.registration()
+	registration.operations.fixture_fail.execute = _observe_discard_failure
+	var engine: EngineCore = _engine(initial, Registry.new(registration))
+	if not engine.submit("p1", _intent("start", "test_discard_select_rollback", 0)).ok:
+		_expect(false, "CIMA-02 prepara la pausa antes del fallo")
+		return
+	var paused: Dictionary = engine.get_authority_snapshot()
+	var rng: RandomNumberGenerator = _rng(paused)
+	rng.randi()
+	_reject(engine, "p1", _answer(engine.get_view("p1"), "rollback", ["o00002"]), "accion_ilegal",
+		"CIMA-02 revierte por completo el segmento fallido")
+	_expect(_selection_failure_trace == [["c1", "c2", "discard_2"], ["discard_1", "discard_3", "discard_4"],
+		_resource(paused) + 1, rng.state], "CIMA-02 el fallo observó el traslado y alteró saldo y RNG del candidato")
+
+
+static func _observe_discard_failure(state: Dictionary, context: Dictionary, params: Dictionary, rng: RandomNumberGenerator, selected: Array) -> bool:
+	var result: bool = Sequences._fail(state, context, params, rng, selected)
+	_selection_failure_trace.assign([state.zones.p1_mazo.cards.duplicate(), state.zones.p1_descarte.cards.duplicate(),
 		state.players[0].turn_resources.recursos, rng.state])
 	return result
 

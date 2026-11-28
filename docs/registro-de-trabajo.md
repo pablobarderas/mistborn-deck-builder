@@ -1,5 +1,9 @@
 # Registro de trabajo
 
+## 2026-11-28 — Ensayo de descarte a cima
+
+El programa ficticio selecciona y ordena cartas del descarte para los próximos robos. Se verificaron la omisión, la privacidad y la restauración, con las cinco suites previstas. Pendiente la ejecución con las definiciones candidatas. [Evidencia y traspaso](specs/011-competitivo-completo/verification.md#ensayo-de-descarte-a-cima-verificado).
+
 ## 2026-11-28 — Contrato de descarte a cima
 
 El ensayo con cartas ficticias fija la selección privada, la omisión y el orden de robo. Quedan pendientes la implementación y las pruebas de ejecución. [Evidencia y traspaso](specs/011-competitivo-completo/verification.md#contrato-de-descarte-a-cima-verificado).

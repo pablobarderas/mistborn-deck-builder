@@ -26,4 +26,4 @@ Tras aceptar, el mismo envío devuelve el recibo existente. Una intención nueva
 | Un paso ficticio posterior al traslado cambia un saldo, consume RNG y falla. | Se conserva entero el snapshot pausado, incluidos listas, revisión, ventana, RNG y recibos previos. |
 | Reenvío de una respuesta aceptada y nueva intención para la ventana ya consumida. Dos ensayos con elecciones privadas distintas y las mismas cantidades y vistas públicas. | El reenvío devuelve el mismo recibo y el nuevo intento se rechaza. La vista ajena coincide entre ensayos antes y después del traslado y ninguna proyección contiene el orden del mazo. |
 
-El siguiente paso es implementar el programa en el registro de pruebas, ejecutar los casos dirigidos y repetir las suites de ciclo, secuencias, motor y estado. La ejecución de cartas de mercado y la admisión de E3 requieren la evidencia del [lote de integración](lote-integracion.md).
+La [verificación del ensayo](verification.md#ensayo-de-descarte-a-cima-verificado) recoge los casos dirigidos y las regresiones. La ejecución de cartas de mercado y la admisión de E3 requieren la evidencia del [lote de integración](lote-integracion.md).

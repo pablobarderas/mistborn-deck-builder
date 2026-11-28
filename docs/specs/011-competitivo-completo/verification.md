@@ -374,3 +374,15 @@ Revisión independiente `sdd_reviewer` (GPT-6.1 Sol, alto) favorable para la rec
 Revisión independiente de `sdd_reviewer` (GPT-6.1 Sol, alto) favorable para el contrato. Contrastó `CardCycle`, el registro y resolutor de secuencias, el validador de estado, el motor y las proyecciones. Se reutilizó la evidencia del coordinador para el cierre documental.
 
 Traspaso. Implementar el programa en el registro de pruebas y ejecutar los casos dirigidos y las regresiones indicadas en el contrato. E3 mantiene pendientes la ejecución de las definiciones candidatas y la admisión.
+
+## Ensayo de descarte a cima verificado
+
+2026-11-28. Base local y publicada `79e2db832f04dad8911082b88a3c0979a76f95b9`, árbol inicial limpio. [Tarea CIMA-RUN-01–03](tasks.md#implementación-del-ensayo-de-descarte-a-cima) · [Contrato](descarte-a-cima.md). R2, sin issue ni dispensa.
+
+- CIMA-RUN-01. El ciclo valida la selección completa antes de modificar las dos listas. El registro ficticio conecta una oferta privada, omisión y cierre automático sin candidatos. Se comprueba con el robo real el orden para una, dos y tres cartas, y el reciclado posterior con el mazo inicialmente vacío.
+- CIMA-RUN-02. Los casos dirigidos verifican rechazo de respuestas e IDs inválidos, conservación de identidades y RNG, restauración de la pausa, reenvío e igualdad de vistas ajenas ante elecciones distintas. El fallo de un paso posterior observa el movimiento y modifica saldo y RNG dentro del candidato antes de la reversión. Un motor sin el registro ficticio rechaza el programa.
+- CIMA-RUN-03. Godot 4.7.2 devolvió código 0 en las cinco suites ejecutadas en serie: `test-sequence` (459 comprobaciones), `test-cycle` (269), `test-engine` (102), `test-state` (2075) y `test-integrated-trial` (230). Registros locales en `tmp/e3-recursos/cima-serial-*.log`. Se comprobaron 579 enlaces locales y el alcance y formato del diff preparado.
+
+Revisión independiente `sdd_reviewer` (GPT-6.1 Sol, alto) favorable para CIMA-RUN-01–03. Contrastó el ciclo, el registro ficticio, el motor y los casos adversos. La repetición en serie resuelve el hallazgo sobre la caché compartida de importación de Godot. Se reutilizó la evidencia del coordinador para comprobar el cierre.
+
+Traspaso. Delimitar un ensayo ficticio de traslado de una instancia propia a eliminadas con comprobaciones de visibilidad. La ejecución de cartas candidatas, la admisión y la distribución de E3 permanecen pendientes.

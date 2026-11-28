@@ -17,12 +17,15 @@ static func registration() -> Dictionary:
 		"fixture_exchange": _operation({}, _valid_empty, _exchange),
 		"fixture_move": _operation({}, _valid_empty, _move),
 		"fixture_hand_select": _operation({}, _valid_empty, _select_from_hand),
+		"fixture_discard_select": _operation({}, _valid_empty, _select_from_discard),
 		"fixture_roll": _operation({}, _valid_empty, _roll),
 		"fixture_wait": _operation({"kind": "id", "min": "int", "to_owner": "bool"}, _valid_window, _answer),
 		"fixture_fail": _operation({}, _valid_empty, _fail)
 	}
 	operations.fixture_wait["offer"] = _offer
 	operations.fixture_hand_select["offer"] = _offer_hand
+	operations.fixture_discard_select["offer"] = _offer_discard
+	operations.fixture_discard_select["auto_empty"] = _empty_discard
 	return {"operations": operations, "programs": {
 		"automatic_v1": program([step("s1", "fixture_add", {"amount": 2}), step("s2", "fixture_roll")]),
 		"exchange_v1": program([step("exchange", "fixture_exchange")]),
@@ -32,6 +35,9 @@ static func registration() -> Dictionary:
 		"hand_select_v1": _select_program([step("choose", "fixture_hand_select")]),
 		"hand_select_rollback_v1": _select_program([step("before", "fixture_add", {"amount": 2}),
 			step("choose", "fixture_hand_select"), step("fail", "fixture_fail")]),
+		"discard_select_v1": _select_program([step("choose", "fixture_discard_select")], "discard_binding"),
+		"discard_select_rollback_v1": _select_program([step("choose", "fixture_discard_select"),
+			step("fail", "fixture_fail")], "discard_binding"),
 		"pause_v1": program([step("s1", "fixture_add", {"amount": 2}), step("s2", "fixture_roll"),
 			window("s3"), step("s4", "fixture_roll")]),
 		"reaction_v1": program([step("before", "fixture_add", {"amount": 1}), window("choose", "reaccion", 1, false),
@@ -54,6 +60,8 @@ static func starters() -> Dictionary:
 		"test_move_rollback": _start_move.bind("move_rollback_v1", true),
 		"test_hand_select": _start_select.bind("hand_select_v1"),
 		"test_hand_select_rollback": _start_select.bind("hand_select_rollback_v1"),
+		"test_discard_select": _start_discard_select.bind("discard_select_v1"),
+		"test_discard_select_rollback": _start_discard_select.bind("discard_select_rollback_v1"),
 		"test_pause": start.bind("pause_v1", 0),
 		"test_reaction": start.bind("reaction_v1", 1),
 		"test_twice": start.bind("twice_v1", 1),
@@ -91,9 +99,9 @@ static func _move_program(steps: Array) -> Dictionary:
 	return result
 
 
-static func _select_program(steps: Array) -> Dictionary:
+static func _select_program(steps: Array, binding_key: String = "hand_binding") -> Dictionary:
 	var result: Dictionary = program(steps)
-	result.context["hand_binding"] = "id"
+	result.context[binding_key] = "id"
 	result.scope = _owner_scope
 	return result
 
@@ -141,6 +149,16 @@ static func _start_select(state: Dictionary, actor_id: String, payload: Dictiona
 	var hand: Dictionary = _owned_zone(state, actor_id, "mano")
 	request.recipients = [actor_id]
 	request.context["hand_binding"] = _hand_binding(hand.cards)
+	return request
+
+
+static func _start_discard_select(state: Dictionary, actor_id: String, payload: Dictionary, program_id: String) -> Variant:
+	var request: Variant = start(state, actor_id, payload, program_id, 0)
+	if not request is Dictionary:
+		return request
+	var discard: Dictionary = _owned_zone(state, actor_id, "descarte")
+	request.recipients = [actor_id]
+	request.context["discard_binding"] = _discard_binding(discard.cards)
 	return request
 
 
@@ -280,6 +298,53 @@ static func _select_from_hand(state: Dictionary, context: Dictionary, params: Di
 		return false
 	hand.cards = working.zones[hand.zone_id].cards
 	discard.cards = working.zones[discard.zone_id].cards
+	return true
+
+
+static func _discard_binding(cards: Array) -> String:
+	return "discard_" + JSON.stringify(cards).sha256_text()
+
+
+static func _offer_discard(state: Dictionary, context: Dictionary, _params: Dictionary) -> Variant:
+	var cards: Array = _owned_zone(state, context.owner_id, "descarte").cards
+	if cards.size() > Registry.MAX_OPTIONS or _discard_binding(cards) != context.discard_binding:
+		return null
+	var options: Array = []
+	for instance_id: String in cards:
+		if state.instances[instance_id].owner_id != context.owner_id:
+			return null
+		options.append("o%05d" % (options.size() + 1))
+	return {"kind": "eleccion", "recipients": [context.owner_id], "options": options,
+		"min": 0, "max": mini(3, options.size())}
+
+
+static func _empty_discard(state: Dictionary, context: Dictionary, _params: Dictionary) -> bool:
+	return _owned_zone(state, context.owner_id, "descarte").cards.is_empty()
+
+
+static func _select_from_discard(state: Dictionary, context: Dictionary, params: Dictionary, _rng: RandomNumberGenerator, selected: Array) -> bool:
+	var offer: Variant = _offer_discard(state, context, params)
+	if offer == null or selected.size() > offer.max:
+		return false
+	if selected.is_empty():
+		return true
+	var owner: String = context.owner_id
+	var discard: Dictionary = _owned_zone(state, owner, "descarte")
+	var deck: Dictionary = _owned_zone(state, owner, "mazo")
+	var draw_order: Array = []
+	for token: String in selected:
+		var index: int = offer.options.find(token)
+		if index < 0:
+			return false
+		draw_order.append(discard.cards[index])
+	var working: Dictionary = state.duplicate(true)
+	# La oferta previa describe el descarte antes del traslado.
+	working.resolution = null
+	var cycle: Cycle = Cycle.new(Fixtures.definitions(), state.catalog_id, Registry.new(registration()))
+	if not cycle.return_discard_to_deck(working, owner, draw_order):
+		return false
+	discard.cards = working.zones[discard.zone_id].cards
+	deck.cards = working.zones[deck.zone_id].cards
 	return true
 
 

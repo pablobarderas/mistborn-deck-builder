@@ -55,6 +55,24 @@ func discard_from_hand(snapshot: Variant, player_id: Variant, instance_ids: Vari
 	return _discard(snapshot, player_id, instance_ids, true).ok
 
 
+func return_discard_to_deck(snapshot: Variant, player_id: Variant, draw_order: Variant) -> bool:
+	if not draw_order is Array or draw_order.is_empty() or not _check(snapshot, player_id).is_empty():
+		return false
+	var discard_cards: Array = _personal_zones(snapshot, player_id).descarte.cards
+	var selected: Dictionary = {}
+	for id: Variant in draw_order:
+		if not id is String or id not in discard_cards or selected.has(id):
+			return false
+		selected[id] = true
+	var candidate: Dictionary = snapshot.duplicate(true)
+	var zones: Dictionary = _personal_zones(candidate, player_id)
+	for index: int in range(draw_order.size() - 1, -1, -1):
+		var id: String = draw_order[index]
+		zones.descarte.cards.erase(id)
+		zones.mazo.cards.append(id)
+	return _commit(snapshot, candidate).ok
+
+
 func _discard(snapshot: Variant, player_id: Variant, instance_ids: Variant, hand_only: bool) -> Dictionary:
 	var code: String = _check(snapshot, player_id)
 	if not code.is_empty():
