@@ -1,5 +1,7 @@
 # Estado actual
 
+El [contrato de apartar y devolver](specs/011-competitivo-completo/apartar-y-devolver.md) delimita una zona temporal para cartas ficticias, su privacidad y la restitución tras el relevo. Quedan pendientes la implementación y las pruebas.
+
 El [ensayo de traslado a eliminadas](specs/011-competitivo-completo/verification.md#ensayo-de-traslado-a-eliminadas-verificado) comprueba el paso de una instancia ficticia del descarte privado a la zona pública al confirmar, con restauración y reversión. Sigue pendiente la ejecución con el candidato de E3.
 
 El [ensayo de descarte a cima](specs/011-competitivo-completo/verification.md#ensayo-de-descarte-a-cima-verificado) verifica la selección privada de cartas ficticias, el orden del robo, la omisión, la restauración y la reversión. La ejecución con las definiciones candidatas de E3 sigue pendiente.

@@ -410,3 +410,15 @@ Traspaso. Implementar el programa ficticio y ejecutar los casos dirigidos y las 
 Revisión independiente `sdd_reviewer` (GPT-6.1 Sol, alto) favorable para ELIM-RUN-01–03. Contrastó ciclo, oferta, autoridad, proyección y pruebas, y verificó el alcance, el formato del diff preparado y los enlaces locales. Se reutilizó la evidencia del coordinador para el cierre.
 
 Traspaso. Delimitar un ensayo ficticio para apartar temporalmente una instancia, con restitución y privacidad. E3 conserva pendientes las rutas del candidato y las puertas de admisión y distribución.
+
+## Contrato de apartar y devolver verificado
+
+2026-11-28. Base local y publicada `5939fa15a239607114323a6fbbbc072946eb6443`, árbol inicialmente limpio. [Tarea APAR-01–03](tasks.md#contrato-del-ensayo-de-apartar-y-devolver) · [Contrato](apartar-y-devolver.md). R2 documental, sin issue ni dispensa.
+
+- APAR-01. Se contrastaron el cotejo de mercado, la FAQ «Player abilities & allies» y los tipos de zona existentes. El contrato deja la zona y la frontera de restitución dentro de un perfil ficticio. La zona es la única ubicación de la instancia; ambas vistas limitan su visibilidad al recuento.
+- APAR-02. Se contrastaron el validador de estado, el registro de secuencias, la proyección y el recorrido de relevo con el ciclo. Se prevén pruebas del perfil, privacidad, restauración y reversión al reservar y devolver.
+- APAR-03. Se comprobaron 603 enlaces locales y sus anclas aplicables, el alcance de los ocho Markdown preparados y `git diff --cached --check`. Las pruebas de Godot corresponden a la implementación.
+
+Revisión independiente `sdd_reviewer` (GPT-6.1 Sol, alto) favorable para APAR-01–03. Contrastó estado, ciclo, proyección, restauración y cierre. Se reutilizó la evidencia del coordinador para comprobar el cierre documental.
+
+Traspaso. Implementar el perfil aislado y ejecutar los casos dirigidos y las regresiones indicadas. E3 conserva pendientes las rutas del candidato, la admisión y la distribución.

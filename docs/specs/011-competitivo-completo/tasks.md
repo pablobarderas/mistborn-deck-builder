@@ -317,3 +317,15 @@ Base local y publicada `57b4df37bb7517706cb3b169ffa0115e8d6309e1`, árbol limpio
 Plan. Reutilizar la oferta por descarte, añadir el traslado atómico y probar sus fronteras con dos plazas. Ejecutar regresiones y documentar el resultado.
 
 Estado. Ensayo implementado y verificado. [Evidencia y traspaso](verification.md#ensayo-de-traslado-a-eliminadas-verificado).
+
+## Contrato del ensayo de apartar y devolver
+
+Base local y publicada `5939fa15a239607114323a6fbbbc072946eb6443`, árbol limpio. Riesgo R2 documental por almacenamiento de una instancia privada fuera de las zonas ordinarias, restitución y restauración. El coordinador redacta y verifica. `sdd_reviewer` revisa de forma independiente. Sin issue ni dispensa.
+
+- APAR-01. Delimitar el programa ficticio, la zona temporal, los invariantes de ubicación, la privacidad y la frontera de restitución.
+- APAR-02. Contrastar el modelo con estado, secuencias, ciclo y proyección y definir casos de restauración, reenvío, carga cruzada, aislamiento y reversión.
+- APAR-03. Verificar enlaces, anclas y alcance documental. Obtener revisión independiente y registrar la implementación como siguiente paso.
+
+Plan. Contrastar los contratos de zonas y efectos diferidos, delimitar un perfil de prueba sin cambios de producto, escribir sus casos verificables y cerrar la documentación tras la revisión.
+
+Estado. Contrato documental completado. [Evidencia y traspaso](verification.md#contrato-de-apartar-y-devolver-verificado).
