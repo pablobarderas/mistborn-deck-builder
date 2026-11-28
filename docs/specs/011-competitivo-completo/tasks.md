@@ -269,3 +269,15 @@ Base local y publicada `e1e95e9c427da98d8aee566d752bbfd69236a608`, rama principa
 Plan. Contrastar la huella y el localizador ya cotejados, separar la ruta local de ambas copias, verificar los rechazos y las suites, y actualizar la evidencia.
 
 Estado. Pruebas aisladas recuperadas con revisión independiente favorable. Se verificó la identidad histórica respecto a la base y el digest de su manifiesto con el fixture en CRLF. [Evidencia y traspaso](verification.md#fuente-cotejada-de-perseguir-verificada).
+
+## Contrato del ensayo de descarte a cima
+
+Base local y publicada `c317b85466bcffc7595a2fae4cb4e5494bb96136`, árbol limpio. Riesgo R2 documental por el orden de robo, las decisiones privadas y la restauración de una operación sobre zonas de cartas. El coordinador redacta y comprueba el contrato. `sdd_reviewer` realiza la revisión independiente. Sin issue ni dispensa.
+
+- CIMA-01. Delimitar con cartas ficticias el traslado propio, la selección ordenada, la omisión y el caso sin candidatos. Definir el resultado observable al robar y las invariantes del estado.
+- CIMA-02. Contrastar con el ciclo, las secuencias y las vistas existentes. Especificar restauración, reenvío, privacidad y reversión con casos adversos reproducibles.
+- CIMA-03. Verificar referencias locales, anclas y alcance documental del diff. Obtener revisión independiente y dejar la implementación y sus pruebas como siguiente paso de E3.
+
+Plan. Contrastar fuentes y código, redactar el contrato con casos dirigidos, verificar documentación y cerrar tras la revisión independiente.
+
+Estado. Contrato documental completado. [Evidencia y traspaso](verification.md#contrato-de-descarte-a-cima-verificado).

@@ -362,3 +362,15 @@ Traspaso. Se propone delimitar un ensayo aislado de movimiento de descarte a cim
 - FPER-E3-03. Godot 4.7.2, código 0 en `test-perseguir` (20 comprobaciones), `test-perseguir-play` (393) y `test-integrated-trial` (230). La comparación con el fixture de la base confirmó que la entrada histórica es idéntica. Su digest local difiere del manifiesto por los finales de línea del fixture técnico `tests/funding_fixtures.gd` y coincide con él al calcular la huella de ese fixture con CRLF en memoria. La copia E3.2 tiene digest propio y se valida en el ensayo aislado. El constructor histórico conserva su requisito de la hoja original, ausente en este equipo. No se reconstruyó ese artefacto. Registros en `tmp/e3-fuente-perseguir/`.
 
 Revisión independiente `sdd_reviewer` (GPT-6.1 Sol, alto) favorable para la recuperación aislada. Verificación de enlaces y diff completada. E3 conserva la admisión y la ejecución con candidato pendientes. Siguiente paso propuesto: delimitar el ensayo de movimiento de descarte a cima con cartas ficticias.
+
+## Contrato de descarte a cima verificado
+
+2026-11-28. Base local y publicada `c317b85466bcffc7595a2fae4cb4e5494bb96136`, árbol inicial limpio. [Tarea CIMA-01–03](tasks.md#contrato-del-ensayo-de-descarte-a-cima) · [Contrato](descarte-a-cima.md). Riesgo R2 documental, sin issue ni dispensa.
+
+- CIMA-01. Se contrastaron la visibilidad y el reciclado con SRC-001 p. 6 y las aclaraciones de SRC-002, sección «Action cards». El orden y el límite de selección quedan definidos para el ensayo ficticio. El ejemplo de robo concuerda con `CardCycle.draw`.
+- CIMA-02. Se comprobó que la secuencia permite una respuesta ordenada, una opción de omitir y el tratamiento interno de una oferta vacía. La proyección privada y la validación de restauración sirven de base para las pruebas previstas.
+- CIMA-03. Se verificaron 572 enlaces locales y anclas aplicables, el alcance de los ocho Markdown preparados y `git diff --cached --check`. Godot queda pendiente para la implementación.
+
+Revisión independiente de `sdd_reviewer` (GPT-6.1 Sol, alto) favorable para el contrato. Contrastó `CardCycle`, el registro y resolutor de secuencias, el validador de estado, el motor y las proyecciones. Se reutilizó la evidencia del coordinador para el cierre documental.
+
+Traspaso. Implementar el programa en el registro de pruebas y ejecutar los casos dirigidos y las regresiones indicadas en el contrato. E3 mantiene pendientes la ejecución de las definiciones candidatas y la admisión.

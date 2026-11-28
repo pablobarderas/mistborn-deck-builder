@@ -1,5 +1,7 @@
 # Estado actual
 
+El [contrato de descarte a cima](specs/011-competitivo-completo/descarte-a-cima.md) concreta la selección privada y el orden de robo con cartas ficticias. Quedan pendientes el programa aislado, sus pruebas y la ejecución con el candidato de E3.
+
 La copia cotejada de la tercera hoja del mercado recupera las pruebas aisladas de Perseguir. La construcción del catálogo histórico sigue ligada a su fuente original. [Evidencia](specs/011-competitivo-completo/verification.md#fuente-cotejada-de-perseguir-verificada).
 
 El [cruce de cobertura del mercado de E3](specs/011-competitivo-completo/cobertura-mercado.md) clasifica los 65 diseños y distingue las pruebas reutilizables de las rutas pendientes con el candidato. La ejecución y admisión del mercado siguen pendientes.

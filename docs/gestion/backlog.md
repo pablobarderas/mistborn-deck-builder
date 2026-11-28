@@ -1,5 +1,7 @@
 # Backlog por fases
 
+- E3, contrato R2 documental para el ensayo aislado de descarte a cima. Implementación y pruebas pendientes. [Tarea](../specs/011-competitivo-completo/tasks.md#contrato-del-ensayo-de-descarte-a-cima) · [Evidencia](../specs/011-competitivo-completo/verification.md#contrato-de-descarte-a-cima-verificado). Sin issue.
+
 - T03.3, R1, visibilidad del menú a 1280×800 y 1024×640. INI-01/02 verificados. [Tarea](../specs/003-arranque-godot/tasks.md#t033--visibilidad-del-menú-de-inicio) · [Evidencia](../specs/003-arranque-godot/verification.md#t033--visibilidad-del-menú-de-inicio). Sin issue.
 
 - E3, recuperación de la prueba aislada de Perseguir con la copia cotejada, R2. [Tarea](../specs/011-competitivo-completo/tasks.md#fuente-cotejada-para-la-regresión-aislada-de-perseguir) · [Evidencia](../specs/011-competitivo-completo/verification.md#fuente-cotejada-de-perseguir-verificada). Sin issue.

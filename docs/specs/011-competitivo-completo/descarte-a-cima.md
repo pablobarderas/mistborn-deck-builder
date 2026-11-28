@@ -1,0 +1,29 @@
+# Ensayo aislado de descarte a cima
+
+## CIMA-01 · Selección y orden de robo
+
+Un programa con cartas ficticias permite a la plaza activa elegir de cero a tres instancias de su descarte y fijar su orden de robo. La autoridad resuelve ambas zonas por `holder_id` y `kind`. El programa se limita a la misma plaza y conserva la posición relativa de las instancias que permanecen en el descarte y de las que ya están en el mazo. Las instancias conservan su identidad, definición, dueño y estado. El traslado y la omisión consumen cero RNG.
+
+La respuesta ordena las cartas de la que se robará primero a la que se robará última. Con descarte `[a, b, c, d]`, mazo `[e, f]` y respuesta `[c, a, b]`, el descarte queda `[d]` y el mazo `[e, f, b, a, c]`. [CardCycle](../../../scripts/game/card_cycle.gd) roba con `pop_back()`, así que los próximos cuatro robos dan `c, a, b, f`. Si el mazo estaba vacío, se roban las instancias trasladadas antes de reciclar el descarte restante.
+
+El origen del alcance es la [laguna de zonas](cobertura-mercado.md#evidencia-por-familia) del cruce E3. [REG-007 y REG-010](../../referencias/matriz-reglas.md) recogen la consulta de zonas y el reciclado, con SRC-001 p. 6. SRC-002 («Action cards») trata el orden de resolución de efectos y la omisión de habilidades, sin resolver el orden interno de varias cartas trasladadas juntas. La cardinalidad, el orden de la respuesta y el tratamiento de la omisión de este contrato son controles del ensayo ficticio. Cada definición candidata requiere su propio contraste. [Referencias de autoría](../../referencias/README.md#src-002--faq-y-erratas-del-editor).
+
+## CIMA-02 · Ventana privada y autoridad
+
+Aplicar el patrón de [selección privada](seleccion-privada.md), con huella de la lista ordenada del descarte, tokens ordinales y una única plaza destinataria. La vista de esa plaza empareja los tokens con su descarte en el mismo orden. En el ensayo, una lista de 1 a 16 instancias propias produce una ventana `min=0`, `max=min(3, tamaño)`. Una respuesta vacía consume la ventana sin traslado. Con el descarte vacío, el registro usa `auto_empty` con oferta vacía `min=max=0` y el programa continúa sin pausa. Si el descarte supera 16 instancias, se rechaza el inicio atómicamente. Este límite acota el registro de pruebas.
+
+La autoridad reconstruye la oferta al restaurar y al responder. Valida actor, revisión, resolución, paso, pertenencia a la oferta, unicidad y cardinalidad. Verifica la pertenencia de cada instancia al descarte indicado antes de editar ambas listas y aplica los tokens en el orden enviado. El orden del descarte solo determina los tokens. Un fallo conserva íntegra la frontera confirmada anterior. La mutación se valida con ambas listas y el estado restante antes de la confirmación de autoridad. Si una validación intermedia requiere apartar la ventana previa, hacerlo únicamente sobre una copia temporal y devolver solo los cambios de las dos listas al candidato. [Secuencias reanudables](../008-preparacion-y-turnos/secuencia-reanudable.md#ejecución-pausas-y-cierre).
+
+Tras aceptar, el mismo envío devuelve el recibo existente. Una intención nueva para la ventana consumida se rechaza. Durante la pausa, las otras plazas reciben el bloqueo y los recuentos habituales. La proyección sigue ocultando el mazo a todas las plazas y el descarte a las plazas ajenas. La autoridad conserva el contexto, la huella y el orden elegido. Los mensajes públicos de error no identifican instancias ni sus zonas. [Proyección](../../../scripts/game/game_projection.gd).
+
+| Caso | Resultado esperado |
+| --- | --- |
+| Responder con una, dos o tres instancias en secuencias elegidas que difieran del orden del descarte. Incluir dos instancias de una misma definición y mazo con contenido previo. | Se conserva la identidad de cada instancia y se verifican ambas listas y el orden con el robo real. Las demás zonas y el RNG se conservan durante el traslado. |
+| Mazo inicialmente vacío con descarte restante. | El primer robo obtiene la primera instancia elegida sin reciclado ni avance de RNG. Una vez agotadas las trasladadas, el ciclo personal aplica el reciclado habitual si se solicita otro robo. |
+| Descarte con 0, 1, 2, 16 y 17 instancias. Omitir con oferta visible. | Sin candidatos, el programa se completa sin ventana. Los tamaños 1, 2 y 16 ofrecen todas las instancias con máximos 1, 2 y 3. El exceso se rechaza sin cambios. Omitir cierra la ventana con recibo y sin cambiar las listas. |
+| Actor, revisión, resolución o paso incorrectos, token no ofertado o repetido, o cuatro opciones. Probar también el traslado interno con un ID ajeno, ausente o de otra zona tras un ID válido. | Rechazo sin movimiento parcial, sin revisión nueva ni cambios de RNG y sin exponer identidades a otras plazas. |
+| Restaurar una pausa válida con el mismo registro. Alterar por separado el orden del descarte, una instancia por otra válida conservando el recuento y el orden de las opciones guardadas. | La pausa válida produce el mismo estado y recibo al responder en ambos motores. Las variantes alteradas se rechazan sin reemplazar el estado activo. |
+| Un paso ficticio posterior al traslado cambia un saldo, consume RNG y falla. | Se conserva entero el snapshot pausado, incluidos listas, revisión, ventana, RNG y recibos previos. |
+| Reenvío de una respuesta aceptada y nueva intención para la ventana ya consumida. Dos ensayos con elecciones privadas distintas y las mismas cantidades y vistas públicas. | El reenvío devuelve el mismo recibo y el nuevo intento se rechaza. La vista ajena coincide entre ensayos antes y después del traslado y ninguna proyección contiene el orden del mazo. |
+
+El siguiente paso es implementar el programa en el registro de pruebas, ejecutar los casos dirigidos y repetir las suites de ciclo, secuencias, motor y estado. La ejecución de cartas de mercado y la admisión de E3 requieren la evidencia del [lote de integración](lote-integracion.md).

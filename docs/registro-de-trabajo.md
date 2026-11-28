@@ -1,5 +1,9 @@
 # Registro de trabajo
 
+## 2026-11-28 — Contrato de descarte a cima
+
+El ensayo con cartas ficticias fija la selección privada, la omisión y el orden de robo. Quedan pendientes la implementación y las pruebas de ejecución. [Evidencia y traspaso](specs/011-competitivo-completo/verification.md#contrato-de-descarte-a-cima-verificado).
+
 ## 2026-11-28 — Recuperación del ensayo de Perseguir
 
 La copia cotejada de la tercera hoja recuperó las pruebas aisladas con 643 comprobaciones y revisión independiente favorable. Se verificó la identidad de la entrada del constructor histórico respecto a la base. Ese constructor sigue ligado a su fuente original. [Evidencia y traspaso](specs/011-competitivo-completo/verification.md#fuente-cotejada-de-perseguir-verificada).
