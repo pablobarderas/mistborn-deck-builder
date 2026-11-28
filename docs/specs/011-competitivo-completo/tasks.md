@@ -245,3 +245,15 @@ Base publicada `b345616855bce5f83f04c1e91074902e4024bdae`, rama principal y árb
 El coordinador prepara la inversión exacta y ejecuta las pruebas. `sdd_reviewer` compara el árbol final con la base previa al prototipo y revisa la evidencia. La retirada no modifica ni implementa reglas de E3.
 
 [Evidencia de retirada](verification.md#retirada-del-prototipo-ajeno-a-e3).
+
+## Cobertura de efectos del mercado por ID
+
+Base local y publicada `4c917a89834beb015e0174f9c3f9eb572ef55d8f`, rama principal y árbol inicialmente limpio. Riesgo R2 documental porque atribuir cobertura de ensayo a una carta puede inducir su admisión sin las pruebas exigidas. El coordinador cruza inventario, cotejo E3.2 y pruebas existentes. `sdd_reviewer` comprueba el resultado de forma independiente. Sin issue ni dispensa.
+
+- MER-E3-01. Registrar los 65 IDs una sola vez con todas las familias pertinentes y reconciliar las 82 copias con el inventario.
+- MER-E3-02. Distinguir las primitivas respaldadas por pruebas, los ensayos aislados por carta y las rutas pendientes de candidato. Referenciar el cotejo existente, sin reproducir caras ni crear definiciones.
+- MER-E3-03. Comprobar la igualdad de IDs entre inventario, cotejo y matriz, la validez de las familias, los enlaces y el alcance del diff. Solicitar revisión independiente y registrar el siguiente paso.
+
+Plan. Clasificar el cotejo por ID, contrastar cada familia con código y evidencias, verificar el cruce y actualizar la memoria de E3 después del dictamen.
+
+Estado. Cruce documental completado, con revisión independiente favorable. [Matriz](cobertura-mercado.md) · [Evidencia y traspaso](verification.md#cobertura-de-efectos-del-mercado-verificada).

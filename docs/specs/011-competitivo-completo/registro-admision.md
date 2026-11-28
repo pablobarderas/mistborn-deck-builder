@@ -32,6 +32,8 @@ La columna de pruebas identifica comprobaciones versionadas. Su alcance se limit
 | Combate, Target y finales | [Perfil E2](../../../scripts/game/local_competitive_play.gd) y [GameEngine](../../../scripts/game/game_engine.gd) para confirmación de secuencias. | [E2](../010-primera-partida-local/verification.md) verifica dos finales locales y rutas de Target con fixtures. [FIN](verification.md#ensayo-de-finalización) verifica un cierre atómico ficticio. | Ejecutar las tres vías de cierre del [lote](lote-integracion.md#recorridos-con-el-candidato). Confrontación queda pendiente del recorrido completo. |
 | Carga y restauración | [RuntimeCatalogLoader](../../../scripts/catalog/runtime_catalog_loader.gd), [manifiesto b29](../../../scripts/catalog/runtime_catalog_manifest.gd) y restauración aislada del perfil de ensayo. | `test-runtime-catalog`, `test-runtime-authoring` y `test-integrated-trial` para identidades y perfiles de ensayo. | Identidad del catálogo candidato, rechazo íntegro y restauración con el mismo artefacto en A4–A5. |
 
+El [cruce por ID del mercado](cobertura-mercado.md) detalla las familias de efectos de los 65 diseños, las pruebas de ensayo reutilizables y las rutas pendientes de ejecución con el candidato.
+
 ## Bloqueos de construcción
 
 1. Cerrar los vínculos entre IDs, definiciones y evidencia de fidelidad de cada componente del inventario. Falta definir también la representación de piezas auxiliares.

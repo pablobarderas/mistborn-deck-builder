@@ -15,6 +15,8 @@ Propuesta técnica para probar la resolución de efectos con definiciones fictic
 
 Los valores anteriores pertenecen a las pruebas. Cada operación futura deberá declarar sus objetivos, cardinalidad, destino, orden, momento de aplicación y resultado si faltan candidatos. Si alguna decisión depende de una regla pendiente, el contrato queda abierto hasta contar con su fuente o aceptación.
 
+El [cruce por ID del mercado](cobertura-mercado.md) aplica estas familias al inventario cotejado y recoge las dependencias adicionales del candidato.
+
 ## Autoridad y reanudación
 
 - [GameEngine](../../../scripts/game/game_engine.gd) valida intenciones y confirma los cambios. [SequenceResolver](../../../scripts/game/sequence_resolver.gd) procesa cada segmento sobre el candidato. Usar el [contrato de secuencias](../008-preparacion-y-turnos/secuencia-reanudable.md) como base del registro cerrado, las ventanas y la restauración.

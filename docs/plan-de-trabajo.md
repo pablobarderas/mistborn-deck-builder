@@ -4,7 +4,7 @@ T03.3, corrección de navegación del menú durante el desarrollo de E3. Ambas r
 
 ## Ruta de entregas agrupadas (2026-11-23)
 
-El [lote de integración E3](specs/011-competitivo-completo/lote-integracion.md) fija las pruebas de admisión para 2–4 plazas. Su [registro de admisión](specs/011-competitivo-completo/registro-admision.md) reúne el contraste de los 22 IDs de E1, las ocho misiones y los recursos, pistas y marcadores. Siguiente paso propuesto para el mercado: cruzar por ID el inventario cotejado con las familias de efectos y distinguir qué rutas tienen evidencia reutilizable y cuáles siguen pendientes para el candidato.
+El [lote de integración E3](specs/011-competitivo-completo/lote-integracion.md) fija las pruebas de admisión para 2–4 plazas. Su [registro de admisión](specs/011-competitivo-completo/registro-admision.md) reúne el contraste de los 22 IDs de E1, las ocho misiones y los recursos, pistas y marcadores. El [cruce por ID del mercado](specs/011-competitivo-completo/cobertura-mercado.md) documenta las familias y lagunas de los 65 diseños. Siguiente paso propuesto: delimitar un ensayo aislado de movimiento de descarte a cima con cartas ficticias, incluyendo selección y orden.
 
 El [ensayo de finalización](specs/011-competitivo-completo/verification.md#ensayo-de-finalización) completa FIN-01–03. El [perfil del primer ensayo integrado](specs/011-competitivo-completo/verification.md#primer-ensayo-integrado-verificado) ejecuta INT-E3-01–03 con datos ficticios.
 

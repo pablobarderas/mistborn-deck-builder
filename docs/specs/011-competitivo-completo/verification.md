@@ -342,3 +342,13 @@ E3 conserva el estado y las pruebas del proyecto previo. La retirada no reescrib
 Todas las ejecuciones acabaron con código 0. Evidencia local en `tmp/godot/retirada-*.log`. Riesgo R2, coordinador como responsable de restauración y pruebas, un `sdd_reviewer` (GPT-6.1 Sol, alto) para la revisión independiente. Se reutilizaron los mismos logs y captura en la revisión. Sin issue, dispensas ni métricas de consumo.
 
 Dictamen independiente favorable para RET-01 y RET-02, con comprobación del árbol restaurado, los enlaces, los logs y la captura del menú.
+
+## Cobertura de efectos del mercado verificada
+
+2026-11-28. Base local y publicada `4c917a89834beb015e0174f9c3f9eb572ef55d8f`, rama principal y árbol inicial limpio. [Criterios MER-E3-01–03](tasks.md#cobertura-de-efectos-del-mercado-por-id), R2 documental. Sin issue ni dispensa.
+
+- MER-E3-01. Coinciden los 65 IDs únicos y las 82 copias del inventario, el cotejo E3.2 y la [matriz](cobertura-mercado.md). Todas las etiquetas pertenecen a las once familias declaradas.
+- MER-E3-02. Se contrastó el alcance de las primitivas y de los perfiles de ensayo. Godot 4.7.2 completó `test-cycle` con 269 comprobaciones y `test-integrated-trial` con 230, ambas con código 0. La comprobación adicional `test-perseguir-play` volvió a rechazar la admisión de la fuente del perfil aislado. La hoja con la huella exacta exigida falta en el entorno. Se conserva la evidencia histórica y todas las rutas del candidato siguen pendientes. Registros locales en `tmp/e3-cobertura-mercado/`.
+- MER-E3-03. Enlaces del cruce, invariantes documentales y diff verificados. Revisión independiente `sdd_reviewer` (GPT-6.1 Sol, alto), favorable tras corregir etiquetas omitidas, sobrantes y acentos. Sin hallazgos pendientes en la entrega documental.
+
+Traspaso. Se propone delimitar un ensayo aislado de movimiento de descarte a cima con cartas ficticias, con selección, orden y comprobaciones adversas. Permanecen pendientes la ejecución con el candidato, la admisión y la distribución de E3.

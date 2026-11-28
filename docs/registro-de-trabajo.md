@@ -1,5 +1,9 @@
 # Registro de trabajo
 
+## 2026-11-28 — Cobertura de efectos del mercado E3
+
+Se cruzaron los 65 IDs y 82 copias con el cotejo E3.2 y se distinguió la cobertura de ensayo de la ejecución pendiente con el candidato. Revisión independiente favorable, 499 comprobaciones de ciclo y ensayo integrado, y comprobación documental satisfactoria. La regresión adicional de Perseguir reprodujo el bloqueo conocido por falta del original requerido. [Evidencia y traspaso](specs/011-competitivo-completo/verification.md#cobertura-de-efectos-del-mercado-verificada).
+
 ## 2026-11-28 — Menú de inicio accesible a ambas resoluciones
 
 Se corrigió el recorte observado en la cabecera y el pie. Godot comprobó las dos resoluciones, Tab y la rueda con un diagnóstico extenso. Pasaron las regresiones de arranque y entrada a la prueba de conexión. [Evidencia T03.3](specs/003-arranque-godot/verification.md#t033--visibilidad-del-menú-de-inicio).
