@@ -352,3 +352,13 @@ Dictamen independiente favorable para RET-01 y RET-02, con comprobación del ár
 - MER-E3-03. Enlaces del cruce, invariantes documentales y diff verificados. Revisión independiente `sdd_reviewer` (GPT-6.1 Sol, alto), favorable tras corregir etiquetas omitidas, sobrantes y acentos. Sin hallazgos pendientes en la entrega documental.
 
 Traspaso. Se propone delimitar un ensayo aislado de movimiento de descarte a cima con cartas ficticias, con selección, orden y comprobaciones adversas. Permanecen pendientes la ejecución con el candidato, la admisión y la distribución de E3.
+
+## Fuente cotejada de Perseguir verificada
+
+2026-11-28. Base local y publicada `e1e95e9c427da98d8aee566d752bbfd69236a608`, árbol limpio. [Criterios FPER-E3-01–03](tasks.md#fuente-cotejada-para-la-regresión-aislada-de-perseguir), R2, sin issue ni dispensa.
+
+- FPER-E3-01. La tercera hoja que confirmó el propietario coincide con la [huella de E3.2](#copia-identificada-para-e32). La vinculación de ensayo usa la primera fila a la derecha después de girar la hoja 90° a la izquierda. El preparador y el perfil reconocen exclusivamente las dos huellas conocidas. La selección de E3.2 ocurre en memoria y el JSON de autoría conserva su fuente histórica y revisión de borrador.
+- FPER-E3-02. Preparación inicial e idempotente correctas; un archivo ajeno se rechazó con código distinto de cero. El SHA-256 de la copia preparada coincide con el cotejo. La carpeta de evidencia está ignorada por Git y tiene marcador `.gdignore`. El archivo sigue fuera de la entrega.
+- FPER-E3-03. Godot 4.7.2, código 0 en `test-perseguir` (20 comprobaciones), `test-perseguir-play` (393) y `test-integrated-trial` (230). La comparación con el fixture de la base confirmó que la entrada histórica es idéntica. Su digest local difiere del manifiesto por los finales de línea del fixture técnico `tests/funding_fixtures.gd` y coincide con él al calcular la huella de ese fixture con CRLF en memoria. La copia E3.2 tiene digest propio y se valida en el ensayo aislado. El constructor histórico conserva su requisito de la hoja original, ausente en este equipo. No se reconstruyó ese artefacto. Registros en `tmp/e3-fuente-perseguir/`.
+
+Revisión independiente `sdd_reviewer` (GPT-6.1 Sol, alto) favorable para la recuperación aislada. Verificación de enlaces y diff completada. E3 conserva la admisión y la ejecución con candidato pendientes. Siguiente paso propuesto: delimitar el ensayo de movimiento de descarte a cima con cartas ficticias.

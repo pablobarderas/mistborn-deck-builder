@@ -22,7 +22,7 @@ En la tabla, **Pistas** abarca entrenamiento y misión. **Mercado** identifica i
 
 ## Cruce de los 65 diseños
 
-Todas las filas tienen ejecución con el candidato pendiente. El único ensayo previo ligado a un ID se indica en su fila. La evidencia publicada es histórica y aislada. La [regresión registrada durante FIN](verification.md#ensayo-de-finalización) quedó bloqueada por la ausencia del original con la huella que exige el perfil. El resto remite a las pruebas reutilizables por familia de arriba.
+Todas las filas tienen ejecución con el candidato pendiente. El único ensayo ligado a un ID se indica en su fila. Su [regresión aislada se recuperó con la copia cotejada](verification.md#fuente-cotejada-de-perseguir-verificada). El resto remite a las pruebas reutilizables por familia de arriba.
 
 | ID | Copias | Familias | Ensayo por ID |
 | --- | ---: | --- | --- |

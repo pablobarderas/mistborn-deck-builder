@@ -33,6 +33,10 @@ func _expect(condition: bool, label: String) -> void:
 		printerr("PER_FAIL: " + label)
 
 
+func _snapshot(count: int = 2) -> Dictionary:
+	return F.snapshot(count, [1, 5, 8], true)
+
+
 func _loaded(state: Dictionary) -> Play:
 	var engine: Play = F.engine()
 	var source = F.F.Missions.LatestSource.new()
@@ -58,12 +62,12 @@ func _reject(engine: Play, action: Dictionary, label: String, actor: String = "p
 
 func _admission() -> void:
 	_expect(F.engine().is_supported(), "PER-01 perfil soportado")
-	var actual: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/perseguir.json"))
+	var actual: Dictionary = F.draft(true)
 	_expect(not Play.new(actual, {}, {}, {}).is_supported(), "borrador/fuera de perfil no se promueve")
-	var catalog: Dictionary = F.catalog()
+	var catalog: Dictionary = F.catalog(true)
 	_expect(not F.F.engine(catalog).is_supported(), "perfil integrado anterior rechaza Perseguir")
 	for kind: String in ["draft", "version", "source", "other_source", "primary", "savant", "sense", "quantity", "metals", "copy", "observer"]:
-		var document: Dictionary = F.catalog()
+		var document: Dictionary = F.catalog(true)
 		var card: Dictionary = document.cartas[-1]
 		match kind:
 			"draft": card.revision.estado = "borrador"
@@ -81,7 +85,7 @@ func _admission() -> void:
 			"observer": document.cartas[8].habilidades[0].efectos = [{"op": "ganar", "recurso": "mision", "cantidad": 1, "objetivo": "propio"}]
 		_expect(not F.engine(document).is_supported(), "PER-01 perfil rechaza " + kind)
 	var engine: Play = F.engine()
-	var state: Dictionary = F.snapshot()
+	var state: Dictionary = _snapshot()
 	_expect(not engine.load_authority_snapshot(state).ok and not engine.restore_match(state.match_id, state).ok, "PER-06 sólo SnapshotSource tipada")
 	var source = F.F.Missions.LatestSource.new()
 	source.confirm("foreign", state)
@@ -90,7 +94,7 @@ func _admission() -> void:
 
 func _routes(count: int) -> void:
 	for mode: String in ["bronce_p1", "atium_1", "c2", "omit", "cobre", "bronce", "savant_omit"]:
-		var state: Dictionary = F.snapshot(count)
+		var state: Dictionary = _snapshot(count)
 		var payload: Dictionary = F.payload()
 		if mode in ["atium_1", "c2"]:
 			payload = F.payload("primaria", true, mode)
@@ -129,7 +133,7 @@ func _routes(count: int) -> void:
 
 func _rejections() -> void:
 	for kind: String in ["extra", "partial", "receptor", "flaring", "old_burn", "spent", "exhausted", "limit", "self", "foreign", "zone", "resource", "mission", "revision", "phase", "dead"]:
-		var state: Dictionary = F.snapshot()
+		var state: Dictionary = _snapshot()
 		var payload: Dictionary = F.payload()
 		match kind:
 			"extra": payload["ganancia"] = 2
@@ -158,7 +162,7 @@ func _rejections() -> void:
 			continue
 		var engine: Play = _loaded(state)
 		_reject(engine, F.intent(state, payload), kind)
-	var state: Dictionary = F.snapshot()
+	var state: Dictionary = _snapshot()
 	var engine: Play = _loaded(state)
 	_reject(engine, F.intent(state, F.payload()), "plaza ajena", "p2")
 	# El combustible no utiliza cupo aunque ya esté lleno.
@@ -167,7 +171,7 @@ func _rejections() -> void:
 	engine = _loaded(state)
 	_expect(engine.submit("p1", F.intent(state, F.payload("primaria", true, "c2"))).ok, "carta combustible con cupo de fichas lleno")
 	# Un manejador sustituido no puede ganar recursos ni mover cartas adicionales.
-	engine = _loaded(F.snapshot())
+	engine = _loaded(_snapshot())
 	engine._handlers[Rules.ACTION] = _forged_handler
 	_reject(engine, F.intent(engine.get_authority_snapshot(), F.payload()), "manejador alterado")
 
@@ -178,7 +182,7 @@ func _forged_handler(candidate: Dictionary, _actor: String, _payload: Dictionary
 
 
 func _restoration() -> void:
-	var engine: Play = _loaded(F.snapshot())
+	var engine: Play = _loaded(_snapshot())
 	_expect(engine.submit("p1", F.intent(engine.get_authority_snapshot(), F.payload())).ok, "semilla restauración")
 	var confirmed: Dictionary = engine.get_authority_snapshot()
 	for kind: String in ["mark", "receipt", "canonical", "revision", "hand", "used", "exhausted", "burned", "unknown", "second", "ledger"]:
@@ -202,14 +206,14 @@ func _restoration() -> void:
 
 
 func _missions() -> void:
-	var state: Dictionary = F.snapshot()
+	var state: Dictionary = _snapshot()
 	var engine: Play = _loaded(state)
 	_expect(engine.submit("p1", F.intent(state, F.payload())).ok, "ganancia previa a gasto")
 	for number: int in [1, 5]:
 		state = engine.get_authority_snapshot()
 		_expect(engine.submit("p1", F.F.advance(state, number, "spend_%d" % number)).ok, "PER-04 gasto uno en misión distinta")
 	_expect(engine.get_authority_snapshot().players[0].turn_resources.mision == 0, "reserva gastada exactamente")
-	state = F.snapshot()
+	state = _snapshot()
 	F.F.at(state, 8, 4)
 	engine = _loaded(state)
 	_expect(engine.submit("p1", F.intent(state, F.payload("metal"))).ok, "Savant antes de M8")
@@ -231,7 +235,7 @@ func _missions() -> void:
 		state = engine.get_authority_snapshot()
 		_expect("c1" in state.zones.eliminadas.cards, "Perseguir eliminada mantiene cierre")
 		_loaded(state)
-	state = F.snapshot()
+	state = _snapshot()
 	F.F.at(state, 1, 12)
 	F.F.at(state, 5, 12)
 	F.F.at(state, 8, 11)
@@ -244,7 +248,7 @@ func _missions() -> void:
 
 
 func _m1_after_ordinary_burn() -> void:
-	var state: Dictionary = F.snapshot()
+	var state: Dictionary = _snapshot()
 	F.F.at(state, 1, 4)
 	var engine: Play = _loaded(state)
 	_expect(engine.submit("p1", F.intent(state, F.payload())).ok, "quema bronce antes de premio M1")

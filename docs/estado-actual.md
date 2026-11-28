@@ -1,5 +1,7 @@
 # Estado actual
 
+La copia cotejada de la tercera hoja del mercado recupera las pruebas aisladas de Perseguir. La construcción del catálogo histórico sigue ligada a su fuente original. [Evidencia](specs/011-competitivo-completo/verification.md#fuente-cotejada-de-perseguir-verificada).
+
 El [cruce de cobertura del mercado de E3](specs/011-competitivo-completo/cobertura-mercado.md) clasifica los 65 diseños y distingue las pruebas reutilizables de las rutas pendientes con el candidato. La ejecución y admisión del mercado siguen pendientes.
 
 El menú muestra cabecera, acciones y pie a 1280×800 y 1024×640. Si el contenido se desborda, la rueda del ratón y el seguimiento de foco mantienen las acciones accesibles. [Verificación T03.3](specs/003-arranque-godot/verification.md#t033--visibilidad-del-menú-de-inicio).

@@ -8,7 +8,9 @@ E2: desde el inicio, **Jugar partida local de prueba** abre una mesa competitiva
 
 ## Fuente local de Perseguir (T08.1b25)
 
-Desde la raíz Git, preparar el PNG original de SRC-005 con `powershell -NoProfile -ExecutionPolicy Bypass -File tools/prepare-perseguir-source.ps1 -SourceFile 'RUTA/mercado.3.png'`. El script comprueba SHA-256 antes y después de copiarlo a `evidencia_local/src_005/mercado.3.png`; reutiliza una copia idéntica y rechaza otra distinta. Esa carpeta queda fuera de Git y de la importación de Godot. Ejecutar después `powershell -NoProfile -ExecutionPolicy Bypass -File tools/godot.ps1 -Action test-perseguir` para validar el [borrador](../data/perseguir.json) y sus rechazos. Un clon nuevo necesita el original del propietario. Esta acción no prueba efectos ni habilita la carta en el arranque.
+Desde la raíz Git, preparar una de las dos copias identificadas de SRC-005 con `powershell -NoProfile -ExecutionPolicy Bypass -File tools/prepare-perseguir-source.ps1 -SourceFile 'RUTA/mercado.3.png'`. El script comprueba SHA-256 antes y después de copiarla. El original se guarda en `evidencia_local/src_005/mercado.3.png` y la copia cotejada en `evidencia_local/src_005/e32/mercado.3.png`. Ambas rutas quedan fuera de Git y de la importación de Godot.
+
+Ejecutar `-Action test-perseguir` para validar el [borrador](../data/perseguir.json) y `-Action test-perseguir-play` para comprobar el perfil aislado. Si la copia E3.2 está preparada, estas pruebas la vinculan en memoria. Para localizar la carta en esa hoja, girarla 90° a la izquierda y buscar la primera fila a la derecha. El constructor del catálogo de ejecución histórico sigue requiriendo el original fijado por su manifiesto. [Identificación E3.2](specs/011-competitivo-completo/verification.md#copia-identificada-para-e32).
 
 ## Elecciones M8 (T08.1b16)
 

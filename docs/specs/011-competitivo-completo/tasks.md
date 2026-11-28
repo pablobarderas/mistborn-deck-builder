@@ -257,3 +257,15 @@ Base local y publicada `4c917a89834beb015e0174f9c3f9eb572ef55d8f`, rama principa
 Plan. Clasificar el cotejo por ID, contrastar cada familia con código y evidencias, verificar el cruce y actualizar la memoria de E3 después del dictamen.
 
 Estado. Cruce documental completado, con revisión independiente favorable. [Matriz](cobertura-mercado.md) · [Evidencia y traspaso](verification.md#cobertura-de-efectos-del-mercado-verificada).
+
+## Fuente cotejada para la regresión aislada de Perseguir
+
+Base local y publicada `e1e95e9c427da98d8aee566d752bbfd69236a608`, rama principal y árbol limpio. Objetivo. Recuperar las pruebas de autoría y del perfil aislado con la copia cotejada de la tercera hoja, identificada en E3.2 y confirmada de nuevo por el propietario. Riesgo R2 por identidad de fuente y exclusión de originales. El coordinador realiza el cambio y las pruebas. `sdd_reviewer` revisa independientemente. Sin issue ni dispensa.
+
+- FPER-E3-01. Vincular el borrador y su perfil a la huella exacta de E3.2 y documentar el giro y el localizador. Conservar el registro histórico y cualquier archivo anterior.
+- FPER-E3-02. Preparar la copia solo en almacenamiento ignorado, verificar repeticiones y rechazos de un archivo distinto, y conservar las inspecciones de exclusión de fuentes.
+- FPER-E3-03. Ejecutar las suites dirigidas de autoría y perfil aislado, y verificar que la entrada histórica conserva el digest fijado por el constructor del catálogo de ejecución. Comprobar enlaces y revisión independiente. El constructor sigue fijado al original histórico y la carta sigue en borrador.
+
+Plan. Contrastar la huella y el localizador ya cotejados, separar la ruta local de ambas copias, verificar los rechazos y las suites, y actualizar la evidencia.
+
+Estado. Pruebas aisladas recuperadas con revisión independiente favorable. Se verificó la identidad histórica respecto a la base y el digest de su manifiesto con el fixture en CRLF. [Evidencia y traspaso](verification.md#fuente-cotejada-de-perseguir-verificada).

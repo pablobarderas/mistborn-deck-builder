@@ -1,5 +1,9 @@
 # Registro de trabajo
 
+## 2026-11-28 — Recuperación del ensayo de Perseguir
+
+La copia cotejada de la tercera hoja recuperó las pruebas aisladas con 643 comprobaciones y revisión independiente favorable. Se verificó la identidad de la entrada del constructor histórico respecto a la base. Ese constructor sigue ligado a su fuente original. [Evidencia y traspaso](specs/011-competitivo-completo/verification.md#fuente-cotejada-de-perseguir-verificada).
+
 ## 2026-11-28 — Cobertura de efectos del mercado E3
 
 Se cruzaron los 65 IDs y 82 copias con el cotejo E3.2 y se distinguió la cobertura de ensayo de la ejecución pendiente con el candidato. Revisión independiente favorable, 499 comprobaciones de ciclo y ensayo integrado, y comprobación documental satisfactoria. La regresión adicional de Perseguir reprodujo el bloqueo conocido por falta del original requerido. [Evidencia y traspaso](specs/011-competitivo-completo/verification.md#cobertura-de-efectos-del-mercado-verificada).

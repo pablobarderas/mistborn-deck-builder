@@ -4,11 +4,22 @@ extends RefCounted
 
 const F = preload("res://tests/integrated_missions_fixtures.gd")
 const Play = preload("res://scripts/game/perseguir_play.gd")
+const Rules = preload("res://scripts/game/perseguir_rules.gd")
+const E32_PATH: String = "res://evidencia_local/src_005/e32/mercado.3.png"
 
 
-static func catalog() -> Dictionary:
+static func draft(prefer_e32: bool = false) -> Dictionary:
+	var document: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/perseguir.json"))
+	if prefer_e32 and FileAccess.file_exists(E32_PATH):
+		document.fuentes[0].ruta = E32_PATH
+		document.fuentes[0].sha256 = Rules.SOURCE_E32_SHA256
+		document.cartas[0].fuentes[0].localizador = "mercado.3.png, girar 90° a la izquierda; fila 1 derecha, código impreso 17/82"
+	return document
+
+
+static func catalog(prefer_e32: bool = false) -> Dictionary:
 	var document: Dictionary = F.Missions.catalog()
-	var card: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/perseguir.json"))
+	var card: Dictionary = draft(prefer_e32)
 	document.version_esquema = 4
 	document.id_catalogo = "perseguir_isolated_fixture"
 	document.fuentes.append_array(card.fuentes)
@@ -34,13 +45,13 @@ static func inerts(document: Dictionary) -> Dictionary:
 
 static func engine(document: Dictionary = {}) -> Play:
 	if document.is_empty():
-		document = catalog()
+		document = catalog(true)
 	return Play.new(document, inerts(document), F.Missions.training_profile(document), F.Missions.descriptors(document, true))
 
 
-static func snapshot(count: int = 2, numbers: Array = [1, 5, 8]) -> Dictionary:
+static func snapshot(count: int = 2, numbers: Array = [1, 5, 8], prefer_e32: bool = false) -> Dictionary:
 	var state: Dictionary = F.snapshot(numbers, count)
-	state.catalog_id = Play.identity_for(catalog())
+	state.catalog_id = Play.identity_for(catalog(prefer_e32))
 	state.instances.c1.definition_id = "perseguir"
 	state.zones.p1_mazo.cards.erase("c2")
 	state.zones.p1_mano.cards.append("c2")

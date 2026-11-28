@@ -8,6 +8,7 @@ const ACTION: String = "jugar_perseguir"
 const MARK: String = "perseguir_revision"
 const SOURCE_ID: String = "src_005_mercado_3"
 const SOURCE_SHA256: String = "747a01d7ebbf69e8272c052c81a40beaa5ef67fff853c1c4e1e8c69b49a105cb"
+const SOURCE_E32_SHA256: String = "5979a3e95f984a8c9f41480cc7651da83bd548b924c7d99087c935301eafb6a6"
 
 
 static func card_supported(card: Dictionary) -> bool:
@@ -28,7 +29,7 @@ static func source_supported(catalog: Dictionary) -> bool:
 		return false
 	for source: Dictionary in catalog.fuentes:
 		if source.id == SOURCE_ID:
-			return source.tipo == "carta_fisica" and source.get("sha256") == SOURCE_SHA256
+			return source.tipo == "carta_fisica" and source.get("sha256") in [SOURCE_SHA256, SOURCE_E32_SHA256]
 	return false
 
 

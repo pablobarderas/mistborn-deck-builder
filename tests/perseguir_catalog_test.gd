@@ -1,6 +1,7 @@
 extends SceneTree
 
 const Validator = preload("res://scripts/catalog/catalog_validator.gd")
+const F = preload("res://tests/perseguir_fixtures.gd")
 var checks: int = 0
 var failures: int = 0
 
@@ -10,7 +11,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	var document: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/perseguir.json"))
+	var document: Variant = F.draft(true)
 	_expect(document is Dictionary, "JSON de Perseguir legible.")
 	if not document is Dictionary:
 		quit(1)
