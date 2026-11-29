@@ -353,3 +353,15 @@ Base local y publicada `06a1b076e82fbd4d7690e7a85b191cd9589e75b7`, árbol limpio
 Plan. Contrastar REG-007, Informador y los servicios de zonas/proyección; redactar los casos observables; añadir registro, vista restringida y prueba dirigida; ejecutar en serie las suites afectadas y registrar el traspaso. Sin admisión del candidato.
 
 Estado. Ensayo implementado y verificado. [Evidencia y traspaso](verification.md#ensayo-de-consulta-privada-de-la-cima-verificado).
+
+## Ensayo de decisión posterior a mirar la cima
+
+Base publicada `785ac091b459aff8644c774a535efe70dc1b1416`, rama `main`, sin cambios previos del usuario. Riesgo R2 funcional: la decisión revela una identidad privada y puede moverla a una zona pública. El coordinador especifica, implementa y prueba; `sdd_reviewer` (GPT-6.1 Sol, alto) revisa el diff final. Sin issue ni dispensa. [Contrato](decision-cima-privada.md).
+
+- DECIMA-01. Tras mirar la cima propia, ofrecer conservarla o eliminarla en un perfil ficticio aislado, con mazo vacío definido y sin admitir Informador.
+- DECIMA-02. Vincular la elección a la cima y al mazo ordenado; validar actor, oferta y restauración. Conservar no mueve; eliminar traslada esa instancia a `eliminadas` sin RNG ni duplicados.
+- DECIMA-03. Probar privacidad, ambas respuestas, restauración, reenvío, rechazos, reversión y regresiones afectadas; revisar referencias y diff, obtener dictamen independiente y actualizar el traspaso.
+
+Plan. Reutilizar la consulta privada y el servicio de zonas con un programa nuevo y versionado; mantener su perfil previo intacto. Añadir una prueba dirigida y ejecutar secuencias, estado, motor y el ensayo previo en serie. El candidato E3 queda fuera.
+
+Estado. Ensayo implementado, probado y revisado favorablemente. [Evidencia](verification.md#ensayo-de-decisión-sobre-la-cima).

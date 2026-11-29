@@ -1,5 +1,7 @@
 # Registro de trabajo
 
+- 2026-11-29. E3: decisión ficticia sobre cima privada, conservar o eliminar. Perfil aislado, proyección y prueba dirigida; siete suites Godot correctas y revisión independiente favorable. Informador/candidato E3 no admitidos. [Evidencia y traspaso](specs/011-competitivo-completo/verification.md#ensayo-de-decisión-sobre-la-cima).
+
 ## 2026-11-29 — Consulta privada de la cima
 
 Perfil ficticio reanudable: solo el titular ve la cima durante la ventana; mazo vacío, restauración, rechazo, reenvío y reversión comprobados. Godot 4.7.2: 43 comprobaciones dirigidas y cuatro regresiones con código 0. Quedan pendientes la elección posterior de Informador y el candidato E3. [Evidencia](specs/011-competitivo-completo/verification.md#ensayo-de-consulta-privada-de-la-cima-verificado).

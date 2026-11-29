@@ -1,5 +1,15 @@
 # E3.1 — Verificación y traspaso
 
+## Ensayo de decisión sobre la cima
+
+2026-11-29. Base publicada `785ac091b459aff8644c774a535efe70dc1b1416`, rama `main`; árbol previo limpio salvo registro temporal de recuperación creado en esta tarea y retirado antes del cierre. [DECIMA-01–03](tasks.md#ensayo-de-decisión-posterior-a-mirar-la-cima) · [Contrato](decision-cima-privada.md). R2 funcional, coordinador autor y probador; `sdd_reviewer` para revisión independiente. Sin issue ni dispensa.
+
+Perfil ficticio aislado, versión de esquema 14. La consulta presenta solo a su titular dos tokens; conservar mantiene el mazo y eliminar mueve la instancia superior a `eliminadas`. El mazo vacío cierra sin reciclado. Ambas ramas se confirman atómicamente, con la ocurrencia consumida, reenvío estable y rollback tras fallo posterior. Informador y el candidato E3 no se cargan.
+
+Godot 4.7.2: `tests/private_peek_decision_test.gd` 54 comprobaciones, código 0. Regresiones en serie: consulta anterior 43, secuencias 512, estado 2075, motor 102, ciclo 269 y ensayo integrado 230, todas con código 0 y sin `SCRIPT ERROR`. Logs locales `tmp/decision-*.log`. La prueba dirigida cubre dos vistas, conservar/eliminar, mazo vacío, restauración, alteraciones, respuestas ajenas o inválidas, reenvío y reversión.
+
+Revisión independiente final `sdd_reviewer` (GPT-6.1 Sol, alto): favorable, sin hallazgos bloqueantes ni mejoras necesarias para este alcance. Contrastó el diff y las rutas de autoridad, validador y proyección; ejecutó además 20 comprobaciones propias con Godot 4.7.2 sobre mazo de una carta, ambas ramas, cierre, restauración y reenvío, código 0 y sin errores de script. Evidencia temporal `tmp/review_decision.gd` y `tmp/review-decision*.log`. No repitió las siete suites completas; revisó sus logs. Diff sin errores de formato; 598 enlaces locales de los documentos afectados comprobados sin ausencias, incluidas anclas. Cumplimiento R2 completo; ninguna dispensa. E3 conserva pendiente la ejecución con definiciones candidatas, la admisión y la distribución. Siguiente ruta: integrar esta familia con el candidato E3 cuando sus puertas estén satisfechas; continuar las otras familias pendientes del cruce de mercado.
+
 ## Ensayo de consulta privada de la cima verificado
 
 2026-11-29. Base publicada `06a1b076e82fbd4d7690e7a85b191cd9589e75b7` tras avance lineal desde `d029fcdbe41eaaeeedcdf811b433b369282567f1`; árbol inicial limpio. [MIRA-01–03](tasks.md#ensayo-de-consulta-privada-de-la-cima) · [Contrato](consulta-cima-privada.md). R2 funcional; coordinador autor y responsable de pruebas, `sdd_reviewer` responsable de revisión independiente. Sin issue ni dispensa.

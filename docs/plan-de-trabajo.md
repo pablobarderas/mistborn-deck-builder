@@ -1,5 +1,7 @@
 # Plan de trabajo por fases
 
+La decisión posterior a mirar la cima tiene un [ensayo ficticio probado y revisado](specs/011-competitivo-completo/verification.md#ensayo-de-decisión-sobre-la-cima). La ejecución de Informador con el candidato E3 y las restantes familias del mercado siguen pendientes.
+
 T03.3, corrección de navegación del menú durante el desarrollo de E3. Ambas resoluciones y el desplazamiento con Tab y rueda verificados. [Tarea y evidencia](specs/003-arranque-godot/tasks.md#t033--visibilidad-del-menú-de-inicio).
 
 ## Ruta de entregas agrupadas (2026-11-23)

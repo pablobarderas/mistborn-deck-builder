@@ -1,5 +1,7 @@
 # Estado actual
 
+El [ensayo de decisión sobre la cima](specs/011-competitivo-completo/verification.md#ensayo-de-decisión-sobre-la-cima) permite conservar o trasladar a eliminadas una carta ficticia tras mirarla en una ventana privada. Pruebas y revisión independiente favorables. Informador y el candidato E3 aún no se ejecutan.
+
 El [ensayo de consulta privada de la cima](specs/011-competitivo-completo/verification.md#ensayo-de-consulta-privada-de-la-cima-verificado) muestra una carta ficticia solo a su titular durante una ventana reanudable. La eliminación o conservación posterior de Informador y la ejecución con el candidato E3 siguen pendientes.
 
 El [ensayo de apartar y devolver](specs/011-competitivo-completo/verification.md#ensayo-de-apartar-y-devolver-verificado) conserva una carta ficticia oculta durante el relevo y la devuelve a su titular en la frontera de prueba. La ejecución con el candidato de E3 sigue pendiente.
