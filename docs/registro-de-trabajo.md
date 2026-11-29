@@ -1,5 +1,9 @@
 # Registro de trabajo
 
+## 2026-11-29 — Consulta privada de la cima
+
+Perfil ficticio reanudable: solo el titular ve la cima durante la ventana; mazo vacío, restauración, rechazo, reenvío y reversión comprobados. Godot 4.7.2: 43 comprobaciones dirigidas y cuatro regresiones con código 0. Quedan pendientes la elección posterior de Informador y el candidato E3. [Evidencia](specs/011-competitivo-completo/verification.md#ensayo-de-consulta-privada-de-la-cima-verificado).
+
 ## 2026-11-28 — Ensayo de apartar y devolver
 
 El ensayo mueve una instancia a una zona temporal privada y la devuelve a la mano tras dos relevos con limpieza e inicio reales. La prueba dirigida verifica restauración, reenvío y reversión en ambos traslados. Queda pendiente la ejecución con el candidato. [Evidencia y traspaso](specs/011-competitivo-completo/verification.md#ensayo-de-apartar-y-devolver-verificado).

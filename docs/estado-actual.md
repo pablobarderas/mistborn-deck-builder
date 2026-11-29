@@ -1,5 +1,7 @@
 # Estado actual
 
+El [ensayo de consulta privada de la cima](specs/011-competitivo-completo/verification.md#ensayo-de-consulta-privada-de-la-cima-verificado) muestra una carta ficticia solo a su titular durante una ventana reanudable. La eliminación o conservación posterior de Informador y la ejecución con el candidato E3 siguen pendientes.
+
 El [ensayo de apartar y devolver](specs/011-competitivo-completo/verification.md#ensayo-de-apartar-y-devolver-verificado) conserva una carta ficticia oculta durante el relevo y la devuelve a su titular en la frontera de prueba. La ejecución con el candidato de E3 sigue pendiente.
 
 El [ensayo de traslado a eliminadas](specs/011-competitivo-completo/verification.md#ensayo-de-traslado-a-eliminadas-verificado) comprueba el paso de una instancia ficticia del descarte privado a la zona pública al confirmar, con restauración y reversión. Sigue pendiente la ejecución con el candidato de E3.

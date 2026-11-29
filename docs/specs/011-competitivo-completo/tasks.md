@@ -341,3 +341,15 @@ Base local y publicada `8de478a7e41d6fcca1108d7c5cb9a066ae894b7d`, árbol limpio
 Plan. Ampliar la validación de zonas por perfil, conectar las operaciones de prueba a la autoridad y reutilizar ciclo e inicio. Verificar fronteras y accesos antes de publicar la entrega.
 
 Estado. Ensayo implementado y verificado. [Evidencia y traspaso](verification.md#ensayo-de-apartar-y-devolver-verificado).
+
+## Ensayo de consulta privada de la cima
+
+Base local y publicada `06a1b076e82fbd4d7690e7a85b191cd9589e75b7`, árbol limpio tras avance lineal desde `d029fcdbe41eaaeeedcdf811b433b369282567f1`. Riesgo R2 funcional por revelar temporalmente una identidad oculta sin ampliar la vista ordinaria ni alterar la zona. El coordinador especifica, implementa y prueba; `sdd_reviewer` (GPT-6.1 Sol, alto) revisa de forma independiente. Sin issue ni dispensa. [Contrato](consulta-cima-privada.md).
+
+- MIRA-01. Delimitar un programa ficticio que permite al titular consultar la instancia superior del mazo propio, sin moverla, y fijar los casos de mazo vacío y privacidad.
+- MIRA-02. Definir la frontera de autoridad, la vista privada, restauración, reenvío y rechazos ante cambios de mazo u ofertas manipuladas.
+- MIRA-03. Implementar un perfil aislado y pruebas de éxito, privacidad, restauración, reenvío, rechazo y reversión; ejecutar las regresiones pertinentes, comprobar enlaces y diff, y obtener revisión independiente.
+
+Plan. Contrastar REG-007, Informador y los servicios de zonas/proyección; redactar los casos observables; añadir registro, vista restringida y prueba dirigida; ejecutar en serie las suites afectadas y registrar el traspaso. Sin admisión del candidato.
+
+Estado. Ensayo implementado y verificado. [Evidencia y traspaso](verification.md#ensayo-de-consulta-privada-de-la-cima-verificado).

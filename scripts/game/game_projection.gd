@@ -49,6 +49,14 @@ func project(state: Dictionary, recipient_id: String, definitions: Dictionary = 
 			resolution["options"] = pending.options.duplicate()
 			resolution["min"] = pending.min
 			resolution["max"] = pending.max
+			if active.program_id == "private_peek_fixture_v1" and resolution.step_id == "confirm" \
+				and pending.options == ["o00001"] and active.context.owner_id == recipient_id:
+				for zone: Dictionary in state.zones.values():
+					if zone.kind == "mazo" and zone.holder_id == recipient_id and not zone.cards.is_empty():
+						var card: Dictionary = state.instances[zone.cards.back()]
+						resolution["observed_card"] = {"instance_id": card.instance_id,
+							"definition_id": card.definition_id, "owner_id": card.owner_id}
+						break
 			if active.program_id in ["m8_normal_v1", "m8_first_v1"]:
 				resolution["option_cards"] = _option_cards(state, recipient_id)
 			if active.program_id in ["m1_normal_v1", "m1_first_v1"]:
