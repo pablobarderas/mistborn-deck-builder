@@ -1,0 +1,96 @@
+{
+  "version_esquema": 4,
+  "id_catalogo": "mistborn_es_trifulca_perfil_aislado",
+  "idioma": "es",
+  "fuentes": [
+    {
+      "id": "src_005_mercado_5",
+      "tipo": "carta_fisica",
+      "descripcion": "SRC-005, hoja española de mercado 5 cotejada en E3.2",
+      "ruta": "res://evidencia_local/src_005/e32/mercado.5.png",
+      "url": null,
+      "sha256": "28ff8c3acbda27158525a162067c9384a2d81fd17e114be53e237044e9cb9573"
+    }
+  ],
+  "cartas": [
+    {
+      "id": "mercado_05_f01_izquierda",
+      "nombre": "Trifulca",
+      "tipo": "accion",
+      "cantidad": 1,
+      "coste_compra": 4,
+      "texto_original": "[Texto original reservado; ensayo mecánico aislado sin admisión de distribución.]",
+      "resumen": {
+        "recurso": 2,
+        "ataque": 3
+      },
+      "metales": [
+        "peltre",
+        "estano"
+      ],
+      "ruta_imagen": null,
+      "fuentes": [
+        {
+          "id": "src_005_mercado_5",
+          "localizador": "mercado.5.png, fila 1 izquierda; cotejo E3.2"
+        }
+      ],
+      "revision": {
+        "estado": "borrador",
+        "idioma_verificado": true,
+        "dudas": [
+          "Admisión de producto y distribución pendientes; descriptores para ensayo aislado."
+        ]
+      },
+      "vinculos": [],
+      "rasgos": {},
+      "habilidades": [
+        {
+          "id": "principal_peltre",
+          "momento": "al_jugar",
+          "condicion": {
+            "op": "metal_asignado",
+            "metales": [
+              "peltre"
+            ]
+          },
+          "limite_por_turno": null,
+          "efectos": [
+            {
+              "op": "ganar",
+              "recurso": "ataque",
+              "cantidad": 3,
+              "objetivo": "propio"
+            },
+            {
+              "op": "ganar",
+              "recurso": "recursos",
+              "cantidad": 2,
+              "objetivo": "propio"
+            }
+          ]
+        },
+        {
+          "id": "savant_metal",
+          "momento": "metal_quemado",
+          "condicion": {
+            "op": "esta_carta_como_metal",
+            "metales": [
+              "peltre",
+              "estano"
+            ]
+          },
+          "limite_por_turno": null,
+          "efectos": [
+            {
+              "op": "ganar",
+              "recurso": "ataque",
+              "cantidad": 2,
+              "objetivo": "propio"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

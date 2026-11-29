@@ -1,5 +1,7 @@
 # Backlog por fases
 
+- E3, Trifulca por ID, R2: borrador y perfil aislado probados y revisados; no admitidos al producto. [Contrato](../specs/011-competitivo-completo/trifulca-perfil-aislado.md) · [Tarea](../specs/011-competitivo-completo/tasks.md#primer-perfil-por-id-del-mercado-trifulca) · [Evidencia](../specs/011-competitivo-completo/verification.md#trifulca--primer-perfil-por-id-del-mercado). Sin issue.
+
 - E3, ensayo R2 de decisión posterior a mirar la cima: código, pruebas dirigidas/regresiones y revisión independiente completados. [Contrato](../specs/011-competitivo-completo/decision-cima-privada.md) · [Tarea](../specs/011-competitivo-completo/tasks.md#ensayo-de-decisión-posterior-a-mirar-la-cima) · [Evidencia](../specs/011-competitivo-completo/verification.md#ensayo-de-decisión-sobre-la-cima). Sin issue.
 
 - E3, ensayo aislado R2 de consulta privada de la cima implementado y probado. [Contrato](../specs/011-competitivo-completo/consulta-cima-privada.md) · [Tarea](../specs/011-competitivo-completo/tasks.md#ensayo-de-consulta-privada-de-la-cima) · [Evidencia](../specs/011-competitivo-completo/verification.md#ensayo-de-consulta-privada-de-la-cima-verificado). Sin issue. Siguiente: elección posterior de Informador.

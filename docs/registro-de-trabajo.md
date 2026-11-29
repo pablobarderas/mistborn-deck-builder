@@ -1,5 +1,7 @@
 # Registro de trabajo
 
+- 2026-11-29. E3: Trifulca por ID con fuente E3.2, borrador y perfil aislado; pruebas y revisión independientes favorables. Perseguir exigió reponer su fuente local ignorada. Sin admisión ni distribución; seguir familias del mercado y recuperar fuente E3.2 de Informador. [Evidencia](specs/011-competitivo-completo/verification.md#trifulca--primer-perfil-por-id-del-mercado).
+
 - 2026-11-29. E3: decisión ficticia sobre cima privada, conservar o eliminar. Perfil aislado, proyección y prueba dirigida; siete suites Godot correctas y revisión independiente favorable. Informador/candidato E3 no admitidos. [Evidencia y traspaso](specs/011-competitivo-completo/verification.md#ensayo-de-decisión-sobre-la-cima).
 
 ## 2026-11-29 — Consulta privada de la cima

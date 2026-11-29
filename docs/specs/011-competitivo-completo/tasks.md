@@ -365,3 +365,15 @@ Base publicada `785ac091b459aff8644c774a535efe70dc1b1416`, rama `main`, sin camb
 Plan. Reutilizar la consulta privada y el servicio de zonas con un programa nuevo y versionado; mantener su perfil previo intacto. Añadir una prueba dirigida y ejecutar secuencias, estado, motor y el ensayo previo en serie. El candidato E3 queda fuera.
 
 Estado. Ensayo implementado, probado y revisado favorablemente. [Evidencia](verification.md#ensayo-de-decisión-sobre-la-cima).
+
+## Primer perfil por ID del mercado: Trifulca
+
+Base publicada/local `5365a504394b578a6d4ed31dec32b952e41b0f18`, rama `main`, árbol limpio tras `fetch`. La copia cotejada `mercado.5.png` está presente con la huella E3.2. Informador conserva una dependencia de fuente: el archivo local actual de `mercado.6.png` no coincide con la huella cotejada. Riesgo R2 por efecto real, estado, identidad de fuente y admisión de catálogo. El coordinador prepara contrato, fuentes, pruebas y memoria; `sdd_developer` posee los nuevos archivos de datos/código/pruebas; `sdd_rules` contrasta reglas y fuentes sin editar; `sdd_reviewer` revisa el diff final sin editar. Sin issue ni dispensa. [Contrato](trifulca-perfil-aislado.md).
+
+- TRI-01. Registrar un borrador por ID estable `mercado_05_f01_izquierda` vinculado a la copia cotejada y sus cantidades, metal, coste y efectos, sin originales en Git ni admisión al producto.
+- TRI-02. Resolver en perfil aislado la primaria al asignar peltre (3 combate, 2 monedas) y Savant al usar la carta como peltre o estaño (2 combate), con autoridad, límites, omisión, instancias, restauración y reenvío.
+- TRI-03. Verificar definiciones y fuente, rutas positivas/adversas y regresiones afectadas; comprobar exclusión de PNG, enlaces y diff; obtener revisión independiente. Mantener E3 abierta.
+
+Plan. Reutilizar el contrato y las pruebas del perfil de Perseguir, adaptando valores, recursos y una identidad propia. Preparar la fuente solo en `evidencia_local/`. El perfil no entra al arranque E2 ni a un catálogo completo. Registrar qué parte del candidato permanece pendiente.
+
+Estado. Perfil aislado y borrador implementados, probados y revisados favorablemente. [Evidencia y traspaso](verification.md#trifulca--primer-perfil-por-id-del-mercado). E3 continúa abierta.
