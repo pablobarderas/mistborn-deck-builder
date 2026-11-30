@@ -1,5 +1,7 @@
 # Estado actual
 
+El original de `mercado.6.png` **sí está** en `C:/Users/pbard/Pictures/Digitalizaciones/cartas_mercado/`. Su [huella actual difiere de la copia E3.2, pero Informador coincide visualmente con el cotejo](specs/011-competitivo-completo/verification.md#fuente-local-de-informador-en-este-pc). La ubicación y la lectura están comprobadas; la procedencia exacta entre copias permanece pendiente para admisión.
+
 Trifulca tiene un [borrador y perfil aislado por ID](specs/011-competitivo-completo/verification.md#trifulca--primer-perfil-por-id-del-mercado) con fuente cotejada, pruebas y revisión independiente favorables. No entra al producto; E3 sigue abierta.
 
 El [ensayo de decisión sobre la cima](specs/011-competitivo-completo/verification.md#ensayo-de-decisión-sobre-la-cima) permite conservar o trasladar a eliminadas una carta ficticia tras mirarla en una ventana privada. Pruebas y revisión independiente favorables. Informador y el candidato E3 aún no se ejecutan.

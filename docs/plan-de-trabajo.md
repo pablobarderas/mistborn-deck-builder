@@ -1,6 +1,6 @@
 # Plan de trabajo por fases
 
-Trifulca suma un [perfil aislado probado y revisado](specs/011-competitivo-completo/verification.md#trifulca--primer-perfil-por-id-del-mercado). El candidato completo sigue sujeto a las tres puertas de admisión. Siguiente lote: avanzar los diseños de mercado por familias con fuente cotejada disponible y recuperar la copia E3.2 de `mercado.6.png` antes de admitir Informador.
+Trifulca suma un [perfil aislado probado y revisado](specs/011-competitivo-completo/verification.md#trifulca--primer-perfil-por-id-del-mercado). El candidato completo sigue sujeto a las tres puertas de admisión. El original local de `mercado.6.png` existe y [la lectura de Informador coincide visualmente con E3.2](specs/011-competitivo-completo/verification.md#fuente-local-de-informador-en-este-pc), aunque las huellas difieren. Siguiente lote: usar la huella actual para un perfil aislado de Informador y resolver la procedencia de la copia antes de la admisión.
 
 La decisión posterior a mirar la cima tiene un [ensayo ficticio probado y revisado](specs/011-competitivo-completo/verification.md#ensayo-de-decisión-sobre-la-cima). La ejecución de Informador con el candidato E3 y las restantes familias del mercado siguen pendientes.
 

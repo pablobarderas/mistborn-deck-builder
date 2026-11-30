@@ -377,3 +377,15 @@ Base publicada/local `5365a504394b578a6d4ed31dec32b952e41b0f18`, rama `main`, á
 Plan. Reutilizar el contrato y las pruebas del perfil de Perseguir, adaptando valores, recursos y una identidad propia. Preparar la fuente solo en `evidencia_local/`. El perfil no entra al arranque E2 ni a un catálogo completo. Registrar qué parte del candidato permanece pendiente.
 
 Estado. Perfil aislado y borrador implementados, probados y revisados favorablemente. [Evidencia y traspaso](verification.md#trifulca--primer-perfil-por-id-del-mercado). E3 continúa abierta.
+
+## Precisión de la fuente local de Informador
+
+Base publicada/local `b1970d2`, rama `main`, árbol limpio tras `fetch`. El propietario recuerda que los originales de este PC están en `C:/Users/pbard/Pictures/Digitalizaciones`. Objetivo: corregir el traspaso para distinguir original disponible de la copia identificada en E3.2, sin cambiar contenido ni admitir Informador. Riesgo R2 documental por identidad de fuente y futura admisión. El coordinador comprueba archivos y huellas, edita memoria y verifica enlaces/diff; `sdd_reviewer` revisa independientemente. Sin issue ni dispensa.
+
+- FUENTE6-01. Comprobar recursivamente los archivos de imagen de esa carpeta y registrar ruta y SHA-256 de `mercado.6.png`, comparado con E3.2.
+- FUENTE6-02. Contrastar visualmente Informador en la hoja actual con la ficha E3.2: nombre, posición, coste, defensa, metal, misión y decisión sobre la cima. Registrar la huella actual como fuente local identificada por el propietario, sin afirmar igualdad binaria con E3.2 ni admisión de producto.
+- FUENTE6-03. Corregir estado, plan y traspaso; comprobar enlaces, alcance del diff, contraste de reglas y revisión independiente. Dejar explícito el siguiente paso verificable sin pedir de nuevo la ubicación.
+
+Plan. Registrar huella y cotejo visual de Informador en la verificación de E3, ajustar las menciones recientes, solicitar contraste independiente de la fuente y revisión final. No tocar PNG, datos ni motor.
+
+Estado. Ubicación, huella y lectura visual de Informador comprobadas; contraste de reglas y revisión independiente favorables. [Evidencia y traspaso](verification.md#fuente-local-de-informador-en-este-pc). E3 sigue abierta.

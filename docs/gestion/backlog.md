@@ -1,5 +1,7 @@
 # Backlog por fases
 
+- E3, precisión R2 de la fuente local de Informador: original localizado y lectura visual coincidente con E3.2; huella distinta y procedencia entre copias pendiente para admisión. [Tarea](../specs/011-competitivo-completo/tasks.md#precisión-de-la-fuente-local-de-informador) · [Evidencia](../specs/011-competitivo-completo/verification.md#fuente-local-de-informador-en-este-pc). Revisión independiente favorable; sin issue.
+
 - E3, Trifulca por ID, R2: borrador y perfil aislado probados y revisados; no admitidos al producto. [Contrato](../specs/011-competitivo-completo/trifulca-perfil-aislado.md) · [Tarea](../specs/011-competitivo-completo/tasks.md#primer-perfil-por-id-del-mercado-trifulca) · [Evidencia](../specs/011-competitivo-completo/verification.md#trifulca--primer-perfil-por-id-del-mercado). Sin issue.
 
 - E3, ensayo R2 de decisión posterior a mirar la cima: código, pruebas dirigidas/regresiones y revisión independiente completados. [Contrato](../specs/011-competitivo-completo/decision-cima-privada.md) · [Tarea](../specs/011-competitivo-completo/tasks.md#ensayo-de-decisión-posterior-a-mirar-la-cima) · [Evidencia](../specs/011-competitivo-completo/verification.md#ensayo-de-decisión-sobre-la-cima). Sin issue.

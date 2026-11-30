@@ -17,6 +17,8 @@ Este registro complementa el [inventario cerrado](../008-preparacion-y-turnos/in
 
 **Distribución.** Las ocho filas siguen con evidencia pendiente por material. Cada inclusión futura debe identificar el texto, icono, ilustración o recurso, su procedencia y la base y alcance de inclusión. Se resolverá contra el paquete real en A6. Ni el estado de revisión de las definiciones ni las huellas cubren esta evidencia.
 
+Para `mercado_06_f04_izquierda` (Informador), el original local actual está en `C:/Users/pbard/Pictures/Digitalizaciones/cartas_mercado/mercado.6.png`, SHA-256 `2fbcd077c4a783288da6eadac6948a21b41990902f984f5ce2ca6c10893f4e96`. [La inspección visual](verification.md#fuente-local-de-informador-en-este-pc) coincide en sus campos mecánicos con E3.2, cuya copia tenía otra huella. Esto identifica una fuente para ensayo; la relación de procedencia entre copias y las tres puertas de admisión siguen pendientes.
+
 ## Cruce de rutas con código y pruebas
 
 La columna de pruebas identifica comprobaciones versionadas. Su alcance se limita a los datos y al perfil que carga cada suite. La familia cubierta por una prueba ficticia sigue pendiente de la vinculación por ID y ruta al candidato.
