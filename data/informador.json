@@ -1,0 +1,48 @@
+{
+  "version_esquema": 5,
+  "id_catalogo": "mistborn_es_informador_perfil_aislado",
+  "idioma": "es",
+  "fuentes": [
+    {
+      "id": "src_005_mercado_6_local",
+      "tipo": "carta_fisica",
+      "descripcion": "SRC-005, hoja local española de mercado 6; procedencia confirmada entre PCs",
+      "ruta": "res://evidencia_local/src_005/actual/mercado.6.png",
+      "url": null,
+      "sha256": "2fbcd077c4a783288da6eadac6948a21b41990902f984f5ce2ca6c10893f4e96"
+    }
+  ],
+  "cartas": [
+    {
+      "id": "mercado_06_f04_izquierda",
+      "nombre": "Informador",
+      "tipo": "aliado",
+      "cantidad": 1,
+      "coste_compra": 3,
+      "texto_original": "[Texto original reservado; ensayo mecánico aislado sin admisión de distribución.]",
+      "resumen": {"recurso": 0, "ataque": 0},
+      "metales": ["laton"],
+      "ruta_imagen": null,
+      "fuentes": [{"id": "src_005_mercado_6_local", "localizador": "mercado.6.png, fila 4 izquierda; cotejo E3.2 y copia local actual"}],
+      "revision": {
+        "estado": "borrador",
+        "idioma_verificado": true,
+        "dudas": ["Admision de producto y distribución pendientes; el contrato v5 no modela misión de aliado ni consulta privada de cima."]
+      },
+      "vinculos": [],
+      "rasgos": {"escudos": 2},
+      "habilidades": [
+        {
+          "id": "laton_mision_cima",
+          "momento": "metal_quemado",
+          "condicion": {"op": "metales_quemados", "metales": ["laton"]},
+          "limite_por_turno": 1,
+          "efectos": [
+            {"op": "pendiente", "nota": "Ganar 1 de misión; descriptor pendiente de extensión del contrato para aliados."},
+            {"op": "pendiente", "nota": "Mirar la cima del mazo propio y elegir eliminarla o conservarla; ejecución cerrada en perfil aislado."}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -8,7 +8,7 @@ El [cotejo E3.2](cotejo-mercado.md) reúne la lectura confirmada y las referenci
 | --- | --- |
 | Recursos | El [intercambio](verification.md#intercambio-de-recursos) prueba débito y crédito fijos con reversión. Faltan las ganancias con sus límites, los valores calculados y la conversión de una reserva completa con el candidato. |
 | Metales | E2 verifica activación y asignación con contenido de ensayo. El [perfil aislado](../008-preparacion-y-turnos/verification.md#t081b27--gramática-y-perfil-aislado-de-perseguir) prueba primaria, uso como metal y Savant de una carta. Faltan umbrales, activaciones adicionales, refresco y capacidad de fichas con el mercado integrado. |
-| Aliados | El [perfil de misiones](../008-preparacion-y-turnos/verification.md#t081b22--integración-de-misiones-m1m8) usa aliados inertes y prueba interacciones propias de las misiones. Faltan colocación y activación de aliados del mercado, permanentes, Encender y sus interacciones con la derrota. |
+| Aliados | El [perfil de misiones](../008-preparacion-y-turnos/verification.md#t081b22--integración-de-misiones-m1m8) usa aliados inertes y prueba interacciones propias de las misiones. [Informador](verification.md#informador--perfil-aislado-por-id) prueba una activación en juego con latón ya quemado, solo en un perfil técnico. Faltan colocación y activación integradas de aliados del mercado, permanentes, Encender y sus interacciones con la derrota. |
 | Zonas | [Ciclo personal](../008-preparacion-y-turnos/verification.md#t082a--ciclo-personal-de-cartas), [mano a descarte](verification.md#traslado-de-mano-a-descarte), [descarte a cima](verification.md#ensayo-de-descarte-a-cima-verificado), [descarte a eliminadas](verification.md#ensayo-de-traslado-a-eliminadas-verificado), [apartar y devolver](verification.md#ensayo-de-apartar-y-devolver-verificado), [consulta privada](verification.md#ensayo-de-consulta-privada-de-la-cima-verificado) y [decisión sobre la cima](verification.md#ensayo-de-decisión-sobre-la-cima) prueban operaciones ficticias de zonas. Quedan pendientes las demás zonas de origen de eliminación y las rutas con definiciones candidatas. |
 | Selección | Los ensayos prueban elegir [una carta propia de la mano](verification.md#selección-privada-verificada-en-el-motor), [de cero a tres del descarte propio](verification.md#ensayo-de-descarte-a-cima-verificado) con orden de robo y [una opcional del descarte propio](verification.md#ensayo-de-traslado-a-eliminadas-verificado) con destino público. Faltan las ofertas, rangos, órdenes, destinos visibles y selección de terceros de las definiciones candidatas. |
 | Secuencia | El [ensayo de alternativas](verification.md#alternativas-y-efectos-encadenados-verificados) prueba dos ramas y reversión. Faltan las combinaciones de cada ID y la invocación de primarias desde otras cartas. |
@@ -22,7 +22,7 @@ En la tabla, **Pistas** abarca entrenamiento y misión. **Mercado** identifica i
 
 ## Cruce de los 65 diseños
 
-Todas las filas tienen ejecución con el candidato pendiente. Los ensayos aislados ligados a un ID se indican en sus filas. La [regresión de Perseguir](verification.md#fuente-cotejada-de-perseguir-verificada) se recuperó con la copia cotejada; [Trifulca](verification.md#trifulca--primer-perfil-por-id-del-mercado) usa la hoja 5 identificada en E3.2. El resto remite a las pruebas reutilizables por familia de arriba.
+Todas las filas tienen ejecución con el candidato pendiente. Los ensayos aislados ligados a un ID se indican en sus filas. La [regresión de Perseguir](verification.md#fuente-cotejada-de-perseguir-verificada) se recuperó con la copia cotejada; [Trifulca](verification.md#trifulca--primer-perfil-por-id-del-mercado) usa la hoja 5 identificada en E3.2; [Informador](verification.md#informador--perfil-aislado-por-id) usa la hoja 6 local actual, de procedencia confirmada por el propietario. El resto remite a las pruebas reutilizables por familia de arriba.
 
 | ID | Copias | Familias | Ensayo por ID |
 | --- | ---: | --- | --- |
@@ -72,7 +72,7 @@ Todas las filas tienen ejecución con el candidato pendiente. Los ensayos aislad
 | `mercado_06_f02_derecha` | 2 | Recursos, Metales, Pistas | Pendiente |
 | `mercado_06_f03_izquierda` | 1 | Metales, Aliados, Selección, Secuencia, Mercado | Pendiente |
 | `mercado_06_f03_derecha` | 1 | Metales, Selección, Secuencia, Mercado, Final | Pendiente |
-| `mercado_06_f04_izquierda` | 1 | Recursos, Metales, Aliados, Zonas, Selección, Secuencia, Pistas | Pendiente |
+| `mercado_06_f04_izquierda` | 1 | Recursos, Metales, Aliados, Zonas, Selección, Secuencia, Pistas | [Informador aislado](verification.md#informador--perfil-aislado-por-id); candidato pendiente |
 | `mercado_06_f04_derecha` | 1 | Recursos, Metales, Zonas, Selección, Secuencia | Pendiente |
 | `mercado_07_f01_izquierda` | 1 | Recursos, Metales, Zonas, Pistas | Pendiente |
 | `mercado_07_f01_derecha` | 1 | Recursos, Metales, Zonas, Selección, Secuencia, Reacción, Pistas, Combate | Pendiente |

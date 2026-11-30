@@ -1,14 +1,16 @@
 # Estado actual
 
+Informador dispone de un [borrador por ID y un perfil aislado](specs/011-competitivo-completo/verification.md#informador--perfil-aislado-por-id) con la fuente local actual, pruebas y revisión independiente favorables. La habilidad observa latón ya quemado y permite decidir privadamente sobre la cima. No está admitido al producto; E3 continúa abierta.
+
 El propietario [confirmó que las digitalizaciones de ambos PC son las mismas](specs/011-competitivo-completo/verification.md#confirmación-de-procedencia-entre-pcs). La diferencia de huellas de `mercado.6.png` permanece documentada sin bloquear el ensayo aislado de Informador; admisión y distribución siguen pendientes.
 
 El original de `mercado.6.png` **sí está** en `C:/Users/pbard/Pictures/Digitalizaciones/cartas_mercado/`. Su [huella actual difiere de la copia E3.2, pero Informador coincide visualmente con el cotejo](specs/011-competitivo-completo/verification.md#fuente-local-de-informador-en-este-pc). La ubicación y la lectura están comprobadas; el vínculo de procedencia fue confirmado por el propietario.
 
 Trifulca tiene un [borrador y perfil aislado por ID](specs/011-competitivo-completo/verification.md#trifulca--primer-perfil-por-id-del-mercado) con fuente cotejada, pruebas y revisión independiente favorables. No entra al producto; E3 sigue abierta.
 
-El [ensayo de decisión sobre la cima](specs/011-competitivo-completo/verification.md#ensayo-de-decisión-sobre-la-cima) permite conservar o trasladar a eliminadas una carta ficticia tras mirarla en una ventana privada. Pruebas y revisión independiente favorables. Informador y el candidato E3 aún no se ejecutan.
+El [ensayo de decisión sobre la cima](specs/011-competitivo-completo/verification.md#ensayo-de-decisión-sobre-la-cima) permite conservar o trasladar a eliminadas una carta ficticia tras mirarla en una ventana privada. Pruebas y revisión independiente favorables. Informador ya tiene un perfil aislado; el candidato E3 aún no se ejecuta.
 
-El [ensayo de consulta privada de la cima](specs/011-competitivo-completo/verification.md#ensayo-de-consulta-privada-de-la-cima-verificado) muestra una carta ficticia solo a su titular durante una ventana reanudable. Su decisión posterior ya tiene un ensayo separado; la ejecución de Informador con el candidato E3 sigue pendiente.
+El [ensayo de consulta privada de la cima](specs/011-competitivo-completo/verification.md#ensayo-de-consulta-privada-de-la-cima-verificado) muestra una carta ficticia solo a su titular durante una ventana reanudable. Su decisión posterior ya tiene un ensayo separado; la ejecución integrada de Informador con el candidato E3 sigue pendiente.
 
 El [ensayo de apartar y devolver](specs/011-competitivo-completo/verification.md#ensayo-de-apartar-y-devolver-verificado) conserva una carta ficticia oculta durante el relevo y la devuelve a su titular en la frontera de prueba. La ejecución con el candidato de E3 sigue pendiente.
 

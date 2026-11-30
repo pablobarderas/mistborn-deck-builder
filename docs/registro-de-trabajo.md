@@ -1,5 +1,7 @@
 # Registro de trabajo
 
+- 2026-11-30. E3: Informador por ID con fuente local, borrador y perfil aislado. Prueba dirigida de 96 comprobaciones, seis regresiones y revisión independiente favorables. El perfil observa latón ya quemado, concede misión y ofrece la cima al titular; integración, otros modos y admisión pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#informador--perfil-aislado-por-id).
+
 - 2026-11-30. El propietario confirmó desde el otro PC que las digitalizaciones son las mismas; se vinculó la procedencia sin borrar las huellas distintas de `mercado.6.png`. Informador puede seguir en ensayo aislado con la huella actual; admisión y distribución pendientes. Revisión independiente favorable. [Evidencia](specs/011-competitivo-completo/verification.md#confirmación-de-procedencia-entre-pcs).
 
 - 2026-11-29–30. Corregida ubicación de Informador: `mercado.6.png` existe en `Pictures/Digitalizaciones/cartas_mercado`; su SHA local difiere de E3.2. La lectura visual de Informador coincide; contraste de reglas y revisión documental favorables. Próximo paso: perfil aislado con huella actual y procedencia pendiente para admisión, sin solicitar de nuevo la ubicación. [Evidencia](specs/011-competitivo-completo/verification.md#fuente-local-de-informador-en-este-pc).

@@ -1,5 +1,7 @@
 # Backlog por fases
 
+- E3, Informador por ID, R2: borrador y perfil aislado con fuente local, pruebas y revisión independiente favorables. [Contrato](../specs/011-competitivo-completo/informador-perfil-aislado.md) · [Tarea](../specs/011-competitivo-completo/tasks.md#perfil-aislado-de-informador) · [Evidencia](../specs/011-competitivo-completo/verification.md#informador--perfil-aislado-por-id). Sin admisión al producto ni issue.
+
 - E3, confirmación de procedencia entre PC, R2 documental: el propietario vincula las digitalizaciones con distintas huellas; no equivale a igualdad binaria ni admisión de contenido. [Tarea](../specs/011-competitivo-completo/tasks.md#confirmación-de-procedencia-de-digitalizaciones-entre-pcs) · [Evidencia](../specs/011-competitivo-completo/verification.md#confirmación-de-procedencia-entre-pcs). Revisión independiente favorable; sin issue.
 
 - E3, precisión R2 de la fuente local de Informador: original localizado y lectura visual coincidente con E3.2; huella distinta y vínculo de procedencia confirmado después por el propietario. [Tarea](../specs/011-competitivo-completo/tasks.md#precisión-de-la-fuente-local-de-informador) · [Evidencia](../specs/011-competitivo-completo/verification.md#fuente-local-de-informador-en-este-pc). Revisión independiente favorable; sin issue.

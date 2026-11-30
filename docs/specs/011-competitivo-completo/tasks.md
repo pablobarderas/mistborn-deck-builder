@@ -401,3 +401,15 @@ Base publicada/local `34ccf427fba548aa5bc20418314ed567b19afadc`, rama `main`, á
 Plan. Actualizar la referencia temática de SRC-005, el registro de admisión, verificación y memoria breve. No modificar PNG, datos ni código. No atribuir a la declaración igualdad de bytes ni una autorización de distribución.
 
 Estado. Confirmación incorporada, comprobada y revisada favorablemente. [Evidencia y traspaso](verification.md#confirmación-de-procedencia-entre-pcs). E3 continúa abierta.
+
+## Perfil aislado de Informador
+
+Base publicada/local `913b3ac282bcae5b3dd146be4a65d3cc1c256854`, rama `main`, árbol limpio tras obtener GitHub. Objetivo: ensayar por ID real `mercado_06_f04_izquierda` la habilidad de Informador con la fuente local actual, sin admitir la carta al producto. Riesgo R2 por identidad de fuente, autoridad, misión, metal, zona y revelación privada. El coordinador posee especificación, integración, comprobaciones y memoria; `sdd_developer` posee únicamente archivos nuevos del perfil, datos y pruebas; `sdd_rules` contrasta reglas/fuentes sin editar; `sdd_reviewer` revisa el diff final sin editar. Sin issue ni dispensa.
+
+- INF-01. Borrador por ID, aliado, copia 1, coste 3, defensa 2 y fuente `mercado.6.png` con SHA-256 `2fbcd077c4a783288da6eadac6948a21b41990902f984f5ce2ca6c10893f4e96`; originales fuera de Git.
+- INF-02. Perfil aislado: activación legal con latón, 1 punto de misión, consulta privada de la cima y elección de conservar o eliminar. Mazo vacío sin reciclado. Autoridad, consumo de oportunidad, restauración, reenvío, rechazo y reversión atómica.
+- INF-03. Casos positivos y adversos del perfil y fuente; regresiones afectadas, enlaces, diff y revisión independiente. Mantener E3 y las puertas de admisión abiertas.
+
+Plan. Contrastar SRC-001/002 y REG; reutilizar el ensayo de decisión privada con identidad real y registrar descriptor borrador conforme al contrato vigente. Verificar fuente, catálogo, secuencia, proyección y regresiones. Cerrar solo tras evidencia y revisión.
+
+Estado. Perfil aislado implementado, probado y revisado favorablemente en su alcance. [Evidencia y traspaso](verification.md#informador--perfil-aislado-por-id). E3 continúa abierta.

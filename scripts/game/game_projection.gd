@@ -49,10 +49,10 @@ func project(state: Dictionary, recipient_id: String, definitions: Dictionary = 
 			resolution["options"] = pending.options.duplicate()
 			resolution["min"] = pending.min
 			resolution["max"] = pending.max
-			if active.program_id in ["private_peek_fixture_v1", "private_peek_decision_fixture_v1"] \
+			if active.program_id in ["private_peek_fixture_v1", "private_peek_decision_fixture_v1", "informador_peek_v1"] \
 				and resolution.step_id == "confirm" and active.context.owner_id == recipient_id \
 				and ((active.program_id == "private_peek_fixture_v1" and pending.options == ["o00001"]) \
-					or (active.program_id == "private_peek_decision_fixture_v1" \
+					or (active.program_id in ["private_peek_decision_fixture_v1", "informador_peek_v1"] \
 						and pending.options == ["conservar", "eliminar"])):
 				for zone: Dictionary in state.zones.values():
 					if zone.kind == "mazo" and zone.holder_id == recipient_id and not zone.cards.is_empty():
