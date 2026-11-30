@@ -1,6 +1,8 @@
 # Backlog por fases
 
-- E3, precisión R2 de la fuente local de Informador: original localizado y lectura visual coincidente con E3.2; huella distinta y procedencia entre copias pendiente para admisión. [Tarea](../specs/011-competitivo-completo/tasks.md#precisión-de-la-fuente-local-de-informador) · [Evidencia](../specs/011-competitivo-completo/verification.md#fuente-local-de-informador-en-este-pc). Revisión independiente favorable; sin issue.
+- E3, confirmación de procedencia entre PC, R2 documental: el propietario vincula las digitalizaciones con distintas huellas; no equivale a igualdad binaria ni admisión de contenido. [Tarea](../specs/011-competitivo-completo/tasks.md#confirmación-de-procedencia-de-digitalizaciones-entre-pcs) · [Evidencia](../specs/011-competitivo-completo/verification.md#confirmación-de-procedencia-entre-pcs). Revisión independiente favorable; sin issue.
+
+- E3, precisión R2 de la fuente local de Informador: original localizado y lectura visual coincidente con E3.2; huella distinta y vínculo de procedencia confirmado después por el propietario. [Tarea](../specs/011-competitivo-completo/tasks.md#precisión-de-la-fuente-local-de-informador) · [Evidencia](../specs/011-competitivo-completo/verification.md#fuente-local-de-informador-en-este-pc). Revisión independiente favorable; sin issue.
 
 - E3, Trifulca por ID, R2: borrador y perfil aislado probados y revisados; no admitidos al producto. [Contrato](../specs/011-competitivo-completo/trifulca-perfil-aislado.md) · [Tarea](../specs/011-competitivo-completo/tasks.md#primer-perfil-por-id-del-mercado-trifulca) · [Evidencia](../specs/011-competitivo-completo/verification.md#trifulca--primer-perfil-por-id-del-mercado). Sin issue.
 

@@ -1,6 +1,8 @@
 # Estado actual
 
-El original de `mercado.6.png` **sí está** en `C:/Users/pbard/Pictures/Digitalizaciones/cartas_mercado/`. Su [huella actual difiere de la copia E3.2, pero Informador coincide visualmente con el cotejo](specs/011-competitivo-completo/verification.md#fuente-local-de-informador-en-este-pc). La ubicación y la lectura están comprobadas; la procedencia exacta entre copias permanece pendiente para admisión.
+El propietario [confirmó que las digitalizaciones de ambos PC son las mismas](specs/011-competitivo-completo/verification.md#confirmación-de-procedencia-entre-pcs). La diferencia de huellas de `mercado.6.png` permanece documentada sin bloquear el ensayo aislado de Informador; admisión y distribución siguen pendientes.
+
+El original de `mercado.6.png` **sí está** en `C:/Users/pbard/Pictures/Digitalizaciones/cartas_mercado/`. Su [huella actual difiere de la copia E3.2, pero Informador coincide visualmente con el cotejo](specs/011-competitivo-completo/verification.md#fuente-local-de-informador-en-este-pc). La ubicación y la lectura están comprobadas; el vínculo de procedencia fue confirmado por el propietario.
 
 Trifulca tiene un [borrador y perfil aislado por ID](specs/011-competitivo-completo/verification.md#trifulca--primer-perfil-por-id-del-mercado) con fuente cotejada, pruebas y revisión independiente favorables. No entra al producto; E3 sigue abierta.
 

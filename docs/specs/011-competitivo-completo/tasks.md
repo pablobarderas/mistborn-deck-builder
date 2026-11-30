@@ -389,3 +389,15 @@ Base publicada/local `b1970d2`, rama `main`, árbol limpio tras `fetch`. El prop
 Plan. Registrar huella y cotejo visual de Informador en la verificación de E3, ajustar las menciones recientes, solicitar contraste independiente de la fuente y revisión final. No tocar PNG, datos ni motor.
 
 Estado. Ubicación, huella y lectura visual de Informador comprobadas; contraste de reglas y revisión independiente favorables. [Evidencia y traspaso](verification.md#fuente-local-de-informador-en-este-pc). E3 sigue abierta.
+
+## Confirmación de procedencia de digitalizaciones entre PCs
+
+Base publicada/local `34ccf427fba548aa5bc20418314ed567b19afadc`, rama `main`, árbol limpio tras `fetch`. El propietario confirma el 2026-11-30 que las digitalizaciones de los dos PC son las mismas. Objetivo: incorporar esa declaración a la procedencia de E3 sin confundirla con igualdad binaria y quitar el falso bloqueo de procedencia de Informador. Riesgo R2 documental por la puerta de fidelidad y fuente. El coordinador registra y verifica la corrección; `sdd_reviewer` revisa independientemente. Sin issue ni dispensa.
+
+- PROV-01. Registrar la confirmación humana junto a las dos huellas distintas de `mercado.6.png`, conservando el cotejo E3.2 y la inspección visual actual.
+- PROV-02. Corregir las referencias que dejaban pendiente el vínculo de procedencia; mantener pendientes ejecución, revisión de la definición final y distribución del contenido.
+- PROV-03. Comprobar coherencia, enlaces y diff; obtener revisión independiente y dejar como siguiente paso el perfil aislado de Informador con la huella local actual.
+
+Plan. Actualizar la referencia temática de SRC-005, el registro de admisión, verificación y memoria breve. No modificar PNG, datos ni código. No atribuir a la declaración igualdad de bytes ni una autorización de distribución.
+
+Estado. Confirmación incorporada, comprobada y revisada favorablemente. [Evidencia y traspaso](verification.md#confirmación-de-procedencia-entre-pcs). E3 continúa abierta.
