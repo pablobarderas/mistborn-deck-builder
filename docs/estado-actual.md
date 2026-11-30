@@ -1,5 +1,7 @@
 # Estado actual
 
+El [ensayo de varios Defensores](specs/011-competitivo-completo/verification.md#varios-defensores--combate-ordinario-aislado) permite elegir y derrotar individualmente a Soldado y a un Defensor ficticio, conservando la protección mientras quede alguno. Pruebas y revisión independientes favorables. El reparto de Target propio con varios Defensores queda bloqueado por orden no resuelto; Nube de cobre y el candidato E3 siguen pendientes.
+
 Soldado y la primera ruta de Defensor disponen de un [perfil aislado competitivo 2–4](specs/011-competitivo-completo/verification.md#defensor-y-soldado--primer-perfil-aislado), con activación por peltre, protección, combate contra el aliado y Target probados. Cloud, otros Defensores y la integración E3 siguen pendientes; la carta no está admitida al producto.
 
 Sobrevivir tiene un [borrador por ID y perfil aislado](specs/011-competitivo-completo/verification.md#sobrevivir--perfil-aislado-por-id) con dos pagos de peltre y curación hasta 40. Su hoja local se vinculó al inventario E3.1 y al cotejo humano E3.2; las huellas de ambas copias siguen diferenciadas. Fuera del producto y del candidato E3.

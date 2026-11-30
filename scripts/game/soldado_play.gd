@@ -7,10 +7,12 @@ const LocalState = preload("res://scripts/game/local_competitive_state.gd")
 const Catalog = preload("res://scripts/catalog/catalog_validator.gd")
 const Funding = preload("res://scripts/game/funding_play.gd")
 const PROFILE: String = "soldado_aislado_v1_snapshot8"
+const MULTIPLE_PROFILE: String = "soldado_varios_defensores_aislado_v2_snapshot8"
 const KINDS: Array[String] = ["jugar_soldado", "activar_soldado", "quemar_peltre", "entrar_combate", "atacar_aliado", "resolver_combate", "pasar_target", "avanzar_turno_ensayo"]
 class SnapshotSource extends RefCounted:
 	func latest(_match_id: String, _profile_id: String) -> Dictionary:
 		return {}
+var _multiple_defenders: bool = false
 var _identity: String = ""
 var _supported: bool = false
 var _preparation: Dictionary = {}
@@ -45,27 +47,34 @@ func profile_identity() -> String:
 	return _identity
 
 func _intact() -> bool:
-	return _supported and _state._definitions == Setup.definitions() and _state._catalog_id == _identity and _identity == PROFILE + "_" + FileAccess.get_file_as_string("res://data/soldado.json").sha256_text()
+	return _supported and _state._definitions == Setup.definitions(_multiple_defenders) and _state._catalog_id == _identity and _identity == (MULTIPLE_PROFILE if _multiple_defenders else PROFILE) + "_" + FileAccess.get_file_as_string("res://data/soldado.json").sha256_text()
 
 func load_authority_snapshot(_document: Variant) -> Dictionary:
 	return {"ok": false}
 
-func prepare_match(match_id: String, count: int, owner: String, target: Variant, in_hand: bool = false, scenario: String = "normal") -> Dictionary:
+func prepare_match(match_id: String, count: int, owner: String, target: Variant, in_hand: bool = false, scenario: String = "normal", multiple_defenders: bool = false) -> Dictionary:
 	if not _begin():
 		return {"ok": false}
-	var result: Dictionary = _prepare(match_id, count, owner, target, in_hand, scenario)
+	var result: Dictionary = _prepare(match_id, count, owner, target, in_hand, scenario, multiple_defenders)
 	_busy = false
 	return result
 
-func _prepare(match_id: String, count: int, owner: String, target: Variant, in_hand: bool, scenario: String) -> Dictionary:
+func _prepare(match_id: String, count: int, owner: String, target: Variant, in_hand: bool, scenario: String, multiple_defenders: bool) -> Dictionary:
 	if not _intact() or not _state.get_snapshot().is_empty() or not Registry.valid_id(match_id):
 		return {"ok": false}
-	var initial: Dictionary = Setup.create(match_id, count, owner, target, in_hand, scenario, _identity)
+	var identity: String = (MULTIPLE_PROFILE if multiple_defenders else PROFILE) + "_" + FileAccess.get_file_as_string("res://data/soldado.json").sha256_text()
+	var initial: Dictionary = Setup.create(match_id, count, owner, target, in_hand, scenario, identity, multiple_defenders)
 	if initial.is_empty():
 		return {"ok": false}
-	var result: Dictionary = _state.try_load(initial)
+	var candidate_state: RefCounted = LocalState.new(Setup.definitions(multiple_defenders), identity)
+	var result: Dictionary = candidate_state.try_load(initial)
 	if result.ok:
+		_state = candidate_state
+		_identity = identity
+		_multiple_defenders = multiple_defenders
 		_preparation = {"match_id": match_id, "count": count, "owner": owner, "target": target, "in_hand": in_hand, "scenario": scenario}
+		if multiple_defenders:
+			_preparation["multiple_defenders"] = true
 	return result
 
 func _apply(candidate: Dictionary, actor: String, payload: Dictionary, _rng: RandomNumberGenerator, kind: String) -> String:
@@ -110,14 +119,27 @@ func restore_match(match_id: String, source: Variant) -> Dictionary:
 func _restore(match_id: String, source: Variant) -> Dictionary:
 	if not _intact() or not _state.get_snapshot().is_empty() or not source is SnapshotSource:
 		return {"ok": false}
-	var entry: Dictionary = source.latest(match_id, _identity)
-	if not Registry.exact_keys(entry, ["profile_id", "preparation", "commands", "snapshot"]) or entry.profile_id != _identity or not entry.preparation is Dictionary or not entry.commands is Array or entry.commands.size() > 10000 or not entry.snapshot is Dictionary:
+	var requested_profile: String = _identity
+	var entry: Dictionary = source.latest(match_id, requested_profile)
+	var multiple_identity: String = MULTIPLE_PROFILE + "_" + FileAccess.get_file_as_string("res://data/soldado.json").sha256_text()
+	if entry.is_empty():
+		requested_profile = multiple_identity
+		entry = source.latest(match_id, requested_profile)
+	if not Registry.exact_keys(entry, ["profile_id", "preparation", "commands", "snapshot"]) or entry.profile_id != requested_profile or not entry.preparation is Dictionary or not entry.commands is Array or entry.commands.size() > 10000 or not entry.snapshot is Dictionary:
 		return {"ok": false}
 	var prep: Dictionary = entry.preparation
-	if not Registry.exact_keys(prep, ["match_id", "count", "owner", "target", "in_hand", "scenario"]) or prep.match_id != match_id or not prep.count is int or not prep.owner is String or (prep.target != null and not prep.target is String) or not prep.in_hand is bool or not prep.scenario is String:
+	var keys: Array = ["match_id", "count", "owner", "target", "in_hand", "scenario"]
+	if prep.has("multiple_defenders"):
+		keys.append("multiple_defenders")
+		if not prep.multiple_defenders is bool:
+			return {"ok": false}
+	var multiple: bool = prep.get("multiple_defenders", false)
+	if entry.profile_id != (multiple_identity if multiple else _identity):
+		return {"ok": false}
+	if not Registry.exact_keys(prep, keys) or prep.match_id != match_id or not prep.count is int or not prep.owner is String or (prep.target != null and not prep.target is String) or not prep.in_hand is bool or not prep.scenario is String:
 		return {"ok": false}
 	var replay: RefCounted = get_script().new()
-	if not replay.prepare_match(match_id, prep.count, prep.owner, prep.target, prep.in_hand, prep.scenario).ok:
+	if not replay.prepare_match(match_id, prep.count, prep.owner, prep.target, prep.in_hand, prep.scenario, multiple).ok:
 		return {"ok": false}
 	for command: Variant in entry.commands:
 		if not command is Dictionary or not Registry.exact_keys(command, ["actor", "intent"]) or not command.actor is String or not command.intent is Dictionary:
@@ -127,8 +149,12 @@ func _restore(match_id: String, source: Variant) -> Dictionary:
 			return {"ok": false}
 	if replay.get_authority_snapshot() != entry.snapshot:
 		return {"ok": false}
-	var loaded: Dictionary = _state.try_load(entry.snapshot)
+	var candidate_state: RefCounted = LocalState.new(Setup.definitions(multiple), entry.profile_id)
+	var loaded: Dictionary = candidate_state.try_load(entry.snapshot)
 	if loaded.ok:
+		_state = candidate_state
+		_identity = entry.profile_id
+		_multiple_defenders = multiple
 		_preparation = prep.duplicate(true)
 		_commands = entry.commands.duplicate(true)
 	return loaded

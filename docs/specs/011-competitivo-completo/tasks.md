@@ -449,3 +449,15 @@ Estado. Perfil aislado implementado, probado y revisado favorablemente. [Evidenc
 - SOLD-03. Acciones de autoridad atómicas y restaurables, recibos idempotentes, validación de plaza/fase/objetivo/fuente y vistas autorizadas. Pruebas positivas y adversas para 2/3/4 plazas, activación antes/después de quemar peltre, rechazos, restauración, reenvío y regresiones afectadas; revisión independiente final.
 
 Plan. Construir un perfil cerrado de prueba sobre estado validado y operaciones de combate separadas de la ficha. Reutilizar servicios de motor y proyección; no interpretar el JSON ni modificar el ensayo E2. Probar primero la defensa y el traslado, después la rama Target y la activación del aliado; ejecutar suites dirigidas y regresiones pertinentes en serie. Registrar evidencia, revisar el diff y cerrar solo si los tres criterios pasan. Estado: SOLD-01–03 completados en alcance aislado, con pruebas y revisión independiente favorables. [Evidencia y traspaso](verification.md#defensor-y-soldado--primer-perfil-aislado). E3 permanece abierta.
+
+## Varios Defensores · combate ordinario aislado
+
+2026-11-30. Base publicada/local `5642defd81de770ca3127f6b9588db1a7983bcac`, rama `main` limpia tras obtener GitHub. Objetivo: ampliar el ensayo de Soldado para combatir contra dos Defensores del mismo titular, eligiendo cada aliado atacado de forma explícita, sin admitir cartas al candidato E3. [Contrato](varios-defensores-perfil-aislado.md). Riesgo R2 por selección, gasto, Target, zonas y restauración. Coordinador: contrato, integración y memoria; `sdd_developer`: código/pruebas del perfil; `sdd_rules`: contraste de SRC-001/002 y REG; `sdd_reviewer`: revisión final. Sin issue ni dispensa.
+
+- DEF2-01. Dos Defensores en juego de un mismo titular protegen al titular y a sus aliados sin Defensor. El atacante puede elegir cuál derrotar primero. Cada defensa se paga completa con combate de una intención; derrota al descarte propio. Cubrir orden alterno, protección hasta caer ambos y rechazo sin daño parcial.
+- DEF2-02. Target ajeno conserva protección y gasto previo contra aliados de otros rivales. Con Target propio y varios Defensores de un rival, no inferir un orden de reparto automático: rechazar esa combinación sin mutación hasta resolver su regla.
+- DEF2-03. Verificar autoridad, revisión, RNG, recibos, vistas, reenvío, restauración, 2–4 plazas y regresiones afectadas; revisión independiente. Nube de cobre, Esconderse, múltiples reactores y admisión quedan pendientes de otro contrato.
+
+Plan: extender el perfil aislado versionado con un segundo Defensor de prueba, sin cambiar el producto ni E2. Contrastar fuentes, implementar las guardas y pruebas adversas, ejecutar suites dirigidas y revisión del diff. No declarar E3 terminada.
+
+Estado: DEF2-01–03 completados en alcance aislado, con pruebas y revisión independiente favorables. [Evidencia y traspaso](verification.md#varios-defensores--combate-ordinario-aislado). E3 sigue abierta; el siguiente lote propuesto es Nube de cobre, con ventana de reacción y contraste individual de la fuente, sin inventar prioridad entre varios reactores.

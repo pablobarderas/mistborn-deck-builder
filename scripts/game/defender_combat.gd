@@ -1,6 +1,7 @@
 ﻿extends RefCounted
 ## Combate ordinario cerrado. Nunca interpreta texto ni admite derrota directa.
 const CARD: String = "mercado_05_f01_derecha"
+const FIXTURE_DEFENDER: String = "fixture_defender_3"
 const R = preload("res://scripts/game/sequence_registry.gd")
 
 static func player(s: Dictionary, id: String) -> Dictionary:
@@ -16,11 +17,29 @@ static func alive(s: Dictionary) -> Array:
 			ids.append(id)
 	return ids
 
-static func protector(s: Dictionary, owner: String) -> String:
+static func defense(definition: String) -> int:
+	return 3 if definition == FIXTURE_DEFENDER else 2
+
+static func is_defender(definition: String) -> bool:
+	return definition in [CARD, FIXTURE_DEFENDER]
+
+static func protectors(s: Dictionary, owner: String) -> Array[String]:
+	var ids: Array[String] = []
 	for id: String in s.zones[owner + "_juego"].cards:
-		if s.instances[id].owner_id == owner and s.instances[id].definition_id == CARD:
-			return id
-	return ""
+		if s.instances[id].owner_id == owner and is_defender(s.instances[id].definition_id):
+			ids.append(id)
+	return ids
+
+static func protector(s: Dictionary, owner: String) -> String:
+	var ids: Array[String] = protectors(s, owner)
+	return "" if ids.is_empty() else ids[0]
+
+static func ambiguous_branches(s: Dictionary, actor: String, amount: int) -> bool:
+	if amount > 0:
+		for owner: String in alive(s):
+			if owner != actor and protectors(s, owner).size() > 1:
+				return true
+	return false
 
 static func defeat(s: Dictionary, id: String) -> void:
 	var owner: String = s.instances[id].owner_id
@@ -36,10 +55,11 @@ static func branch(s: Dictionary, owner: String, amount: int) -> int:
 	# Una rama de Target propio absorbe solo aquí la defensa del titular.
 	var id: String = protector(s, owner)
 	if not id.is_empty():
-		if amount < 2:
+		var cost: int = defense(s.instances[id].definition_id)
+		if amount < cost:
 			return 0
 		defeat(s, id)
-		amount -= 2
+		amount -= cost
 	var dealt: int = mini(amount, player(s, owner).health)
 	damage(s, owner, dealt)
 	return dealt
@@ -53,13 +73,14 @@ static func apply(s: Dictionary, actor: String, kind: String, payload: Dictionar
 			return "formato_invalido"
 		var id: String = payload.instance_id
 		var card: Dictionary = s.instances.get(id, {})
-		if card.is_empty() or card.owner_id == actor or card.definition_id not in [CARD, "fixture_ally"] or player(s, card.owner_id).eliminated or id not in s.zones[card.owner_id + "_juego"].cards:
+		if card.is_empty() or card.owner_id == actor or card.definition_id not in [CARD, FIXTURE_DEFENDER, "fixture_ally"] or player(s, card.owner_id).eliminated or id not in s.zones[card.owner_id + "_juego"].cards:
 			return "accion_ilegal"
-		if not protector(s, card.owner_id).is_empty() and card.definition_id != CARD:
+		if not protector(s, card.owner_id).is_empty() and not is_defender(card.definition_id):
 			return "accion_ilegal"
-		if p.turn_resources.ataque < 2:
+		var cost: int = defense(card.definition_id)
+		if p.turn_resources.ataque < cost:
 			return "accion_ilegal"
-		p.turn_resources.ataque -= 2
+		p.turn_resources.ataque -= cost
 		defeat(s, id)
 		return ""
 	if kind != "resolver_combate":
@@ -75,6 +96,8 @@ static func apply(s: Dictionary, actor: String, kind: String, payload: Dictionar
 	var choices: Array = payload.target_order.duplicate()
 	var damaged_holder: String = ""
 	if s.target_id == actor:
+		if ambiguous_branches(s, actor, amount):
+			return "accion_ilegal"
 		for owner: String in alive(s):
 			if owner != actor:
 				branch(s, owner, amount)
@@ -99,6 +122,8 @@ static func apply(s: Dictionary, actor: String, kind: String, payload: Dictionar
 			elif not choices.is_empty() and choices[0] in ids:
 				s.target_id = choices.pop_front()
 				if s.target_id == actor:
+					if ambiguous_branches(s, actor, remaining):
+						return "accion_ilegal"
 					for rival: String in ids:
 						if rival != actor:
 							branch(s, rival, remaining)

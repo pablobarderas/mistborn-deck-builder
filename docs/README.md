@@ -1,5 +1,7 @@
 # Documentación del proyecto
 
+[Varios Defensores en perfil aislado](specs/011-competitivo-completo/varios-defensores-perfil-aislado.md): Soldado y un Defensor ficticio, selección y defensa individuales en 2–4 plazas; [pruebas y límites](specs/011-competitivo-completo/verification.md#varios-defensores--combate-ordinario-aislado). Target propio con varios Defensores, Nube de cobre y admisión al producto siguen pendientes.
+
 [Primer perfil de Defensor con Soldado](specs/011-competitivo-completo/defensor-soldado-perfil-aislado.md): contrato competitivo aislado 2–4 y [evidencia](specs/011-competitivo-completo/verification.md#defensor-y-soldado--primer-perfil-aislado). No admite la carta al producto.
 
 [Sobrevivir en perfil aislado](specs/011-competitivo-completo/sobrevivir-perfil-aislado.md): borrador por ID, dos pagos de peltre y curación limitada; [pruebas y alcance](specs/011-competitivo-completo/verification.md#sobrevivir--perfil-aislado-por-id). E3 continúa abierta.

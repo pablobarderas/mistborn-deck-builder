@@ -1,5 +1,7 @@
 # Plan de trabajo por fases
 
+El [perfil aislado de varios Defensores](specs/011-competitivo-completo/verification.md#varios-defensores--combate-ordinario-aislado) verifica selección, defensa individual y protección conjunta en 2–4 plazas. Siguiente lote de E3: reacción de Nube de cobre desde la mano ante daño a un jugador, con fuente individual contrastada y ventana reanudable. El orden de varios Defensores en las ramas automáticas de Target propio y la prioridad entre varios reactores siguen sin regla acordada; no se infieren. Admisión, distribución e integración E3 pendientes.
+
 El [primer perfil aislado de Defensor con Soldado](specs/011-competitivo-completo/verification.md#defensor-y-soldado--primer-perfil-aislado) cubre el combate competitivo 2–4 con un solo Defensor y sin Cloud. Próximo lote propuesto de E3: ampliar la familia a varios Defensores y la reacción Cloud antes de ejecutar la ruta con el candidato completo. Admisión y distribución siguen pendientes.
 
 Sobrevivir dispone de un [perfil aislado por ID](specs/011-competitivo-completo/verification.md#sobrevivir--perfil-aislado-por-id) para sus dos pagos de peltre, curación limitada y uso como metal. Próximo lote propuesto de E3: la familia Defensor y Soldado, que requiere combate contra aliados; no se infiere admisión ni integración de los perfiles aislados.
