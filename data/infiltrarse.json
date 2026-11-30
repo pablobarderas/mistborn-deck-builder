@@ -1,0 +1,101 @@
+{
+  "version_esquema": 4,
+  "id_catalogo": "mistborn_es_infiltrarse_perfil_aislado",
+  "idioma": "es",
+  "fuentes": [
+    {
+      "id": "src_005_mercado_8",
+      "tipo": "carta_fisica",
+      "descripcion": "SRC-005, hoja española de mercado 8 cotejada en E3.2",
+      "ruta": "res://evidencia_local/src_005/e32/mercado8.png",
+      "url": null,
+      "sha256": "a33a249dee3271fbd88c2426e7eea72053990ccf8658c33fa448e84c17b5ee1d"
+    }
+  ],
+  "cartas": [
+    {
+      "id": "mercado_08_f04_izquierda",
+      "nombre": "Infiltrarse",
+      "tipo": "accion",
+      "cantidad": 1,
+      "coste_compra": 3,
+      "texto_original": "[Texto original reservado; ensayo mecánico aislado sin admisión de distribución.]",
+      "resumen": {
+        "recurso": 2,
+        "ataque": 2
+      },
+      "metales": [
+        "cobre",
+        "bronce"
+      ],
+      "ruta_imagen": null,
+      "fuentes": [
+        {
+          "id": "src_005_mercado_8",
+          "localizador": "mercado8.png, fila 4 izquierda; cotejo E3.2"
+        }
+      ],
+      "revision": {
+        "estado": "borrador",
+        "idioma_verificado": true,
+        "dudas": [
+          "Admisión de producto y distribución pendientes; descriptores para ensayo aislado."
+        ]
+      },
+      "vinculos": [],
+      "rasgos": {},
+      "habilidades": [
+        {
+          "id": "principal_bronce",
+          "momento": "al_jugar",
+          "condicion": {
+            "op": "metal_asignado",
+            "metales": [
+              "bronce"
+            ]
+          },
+          "limite_por_turno": null,
+          "efectos": [
+            {
+              "op": "ganar",
+              "recurso": "ataque",
+              "cantidad": 2,
+              "objetivo": "propio"
+            },
+            {
+              "op": "ganar",
+              "recurso": "recursos",
+              "cantidad": 2,
+              "objetivo": "propio"
+            }
+          ]
+        },
+        {
+          "id": "adicional_bronce",
+          "momento": "al_jugar",
+          "condicion": {
+            "op": "metal_asignado",
+            "metales": [
+              "bronce"
+            ]
+          },
+          "limite_por_turno": null,
+          "efectos": [
+            {
+              "op": "ganar",
+              "recurso": "ataque",
+              "cantidad": 1,
+              "objetivo": "propio"
+            },
+            {
+              "op": "ganar",
+              "recurso": "mision",
+              "cantidad": 2,
+              "objetivo": "propio"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

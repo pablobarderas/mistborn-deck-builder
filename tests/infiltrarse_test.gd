@@ -1,0 +1,208 @@
+extends SceneTree
+
+const F = preload("res://tests/infiltrarse_fixtures.gd")
+const Play = preload("res://scripts/game/infiltrarse_play.gd")
+const Rules = preload("res://scripts/game/infiltrarse_rules.gd")
+const Registry = preload("res://scripts/game/sequence_registry.gd")
+const Catalog = preload("res://scripts/catalog/catalog_validator.gd")
+var checks: int = 0
+var failures: int = 0
+
+
+func _initialize() -> void:
+	_admission()
+	_routes()
+	_later_additional()
+	_rejections()
+	_restoration()
+	if failures == 0:
+		print("E3_INFILTRARSE_OK: %d comprobaciones." % checks)
+	quit(0 if failures == 0 else 1)
+
+
+func _expect(condition: bool, label: String) -> void:
+	checks += 1
+	if not condition:
+		failures += 1
+		printerr("INFIL_FAIL: " + label)
+
+
+func _loaded(state: Dictionary) -> Play:
+	var engine: Play = F.engine()
+	var source = F.F.Missions.LatestSource.new()
+	source.confirm(engine.profile_identity(), state)
+	var result: Dictionary = engine.restore_match(state.match_id, source)
+	_expect(result.ok, "carga fiable: " + str(result) + " state=" + str({"phase": state.turn.phase, "resources": state.players[0].turn_resources, "burn": state.players[0].burned, "limit": state.players[0].burn_limit}))
+	return engine
+
+
+func _bad_load(state: Dictionary, label: String) -> void:
+	var engine: Play = F.engine()
+	var source = F.F.Missions.LatestSource.new()
+	source.confirm(engine.profile_identity(), state)
+	_expect(not engine.restore_match(state.match_id, source).ok and engine.get_authority_snapshot().is_empty(), "carga rechazada: " + label)
+
+
+func _reject(engine: Play, action: Dictionary, label: String, actor: String = "p1") -> void:
+	var before: Dictionary = engine.get_authority_snapshot()
+	var result: Dictionary = engine.submit(actor, action)
+	_expect(not result.ok and before == engine.get_authority_snapshot(), "rechazo atomico: " + label + " " + str(result))
+
+
+func _admission() -> void:
+	var document: Dictionary = F.draft()
+	var checked: Dictionary = Catalog.new().validate(document)
+	_expect(checked.ok and checked.verified.is_empty() and checked.counts.borrador == 1, "descriptor borrador v4 valido: " + str(checked))
+	_expect(Rules.card_supported(document.cartas[0]) and Rules.source_supported(document), "descriptor y fuente exactos")
+	_expect(F.engine().is_supported(), "perfil soportado")
+	_expect(not Play.new(document, {}, {}, {}).is_supported(), "borrador no promovido")
+	_expect(not F.F.engine(F.catalog()).is_supported(), "perfil anterior rechaza carta")
+	for kind: String in ["source", "quantity", "primary", "additional", "metal", "draft", "observer"]:
+		var catalog: Dictionary = F.catalog()
+		match kind:
+			"source": catalog.fuentes[-1].sha256 = "0".repeat(64)
+			"quantity": catalog.cartas[-1].cantidad = 2
+			"primary": catalog.cartas[-1].habilidades[0].efectos[0].cantidad = 3
+			"additional": catalog.cartas[-1].habilidades[1].efectos[1].cantidad = 3
+			"metal": catalog.cartas[-1].metales = ["bronce"]
+			"draft": catalog.cartas[-1].revision.estado = "borrador"
+			"observer": catalog.cartas[8].habilidades[0].efectos = [{"op": "ganar", "recurso": "mision", "cantidad": 1, "objetivo": "propio"}]
+		_expect(not F.engine(catalog).is_supported(), "admision rechaza " + kind)
+	var state: Dictionary = F.snapshot()
+	_expect(not F.engine().load_authority_snapshot(state).ok and not F.engine().restore_match(state.match_id, state).ok, "solo fuente tipada")
+	_bad_load(F.snapshot(3), "tres plazas fuera del perfil")
+	state.turn.number = 2
+	_bad_load(state, "turno posterior fuera del perfil")
+	state = F.snapshot()
+	var second: Dictionary = state.players[0].metals[-1].duplicate(true)
+	second.token_id = "second_bronze"
+	state.players[0].metals.append(second)
+	_bad_load(state, "segunda ficha ordinaria de bronce")
+
+
+func _routes() -> void:
+	for mode: String in ["token", "card", "omit", "cobre", "bronce"]:
+		var state: Dictionary = F.snapshot()
+		var engine: Play = _loaded(state)
+		var payload: Dictionary = F.payload()
+		if mode == "card": payload = F.payload("primaria", true, "c2")
+		if mode == "omit": payload = F.payload("primaria", false, "", null)
+		if mode in ["cobre", "bronce"]: payload = F.payload("metal", true, "", mode)
+		var action: Dictionary = F.intent(state, payload)
+		var result: Dictionary = engine.submit("p1", action)
+		_expect(result.ok, "primera ruta " + mode + " " + str(result))
+		if not result.ok: continue
+		var after: Dictionary = engine.get_authority_snapshot()
+		var paid: bool = mode in ["token", "card"]
+		_expect(after.players[0].turn_resources == {"recursos": 2 if paid else 0, "ataque": 2 if paid else 0, "mision": 0}, "ganancias exactas " + mode)
+		_expect(after.authority.rng_state == state.authority.rng_state and after.missions == state.missions, "sin RNG ni avance automatico")
+		_expect(after.instances.c1.state.ability_uses == {Rules.MARK: 1} and "c1" in after.zones.p1_juego.cards, "cierre primera ruta")
+		_expect(engine.submit("p1", action) == result and after == engine.get_authority_snapshot(), "reenvio primera ruta")
+		_reject(engine, F.intent(after, F.payload(), "repeat"), "segunda primaria")
+		var restored: Play = _loaded(after)
+		_expect(restored.get_authority_snapshot() == after and restored.submit("p1", action) == result, "restauracion primera ruta")
+		if not paid:
+			_reject(engine, F.intent(after, F.payload("adicional", true, "c2"), "extra"), "adicional sin primaria pagada")
+			continue
+		_reject(engine, F.intent(after, F.payload("adicional", true, "bronce_p1" if mode == "token" else "c2"), "reuse"), "fuente anterior no reutilizable")
+		var source: String = "c2" if mode == "token" else "bronce_p1"
+		var extra: Dictionary = F.intent(after, F.payload("adicional", true, source), "extra")
+		var added: Dictionary = engine.submit("p1", extra)
+		_expect(added.ok, "adicional posterior con fuente distinta " + mode + " " + str(added))
+		if not added.ok: continue
+		var final: Dictionary = engine.get_authority_snapshot()
+		_expect(final.players[0].turn_resources == {"recursos": 2, "ataque": 3, "mision": 2}, "total de ambos escalones")
+		_expect(final.instances.c1.state.ability_uses == {Rules.MARK: 1, Rules.ADD_MARK: 2} and final.instances.c2.state.ability_uses.size() == 1, "cierres separados")
+		_expect(final.players[0].metals[-1].used_this_turn and not final.players[0].metals[-1].exhausted and final.players[0].burned.bronce == 1, "una ficha usada sin refrescar")
+		_expect(engine.submit("p1", extra) == added and final == engine.get_authority_snapshot(), "reenvio adicional")
+		restored = _loaded(final)
+		_expect(restored.get_authority_snapshot() == final and restored.submit("p1", extra) == added, "restauracion ambos escalones y reenvio")
+		_reject(engine, F.intent(final, F.payload("adicional", true, source), "extra_again"), "segundo adicional")
+		var view: String = JSON.stringify(engine.get_view("p2"))
+		_expect(not view.contains(Rules.MARK) and not view.contains(Rules.ADD_MARK) and not view.contains("canonical") and not view.contains("rng_state"), "vista sin cierres privados")
+
+
+func _later_additional() -> void:
+	var state: Dictionary = F.snapshot()
+	state.players[0].turn_resources.mision = 1
+	var engine: Play = _loaded(state)
+	_expect(engine.submit("p1", F.intent(state, F.payload())).ok, "primaria antes de otra accion")
+	var after: Dictionary = engine.get_authority_snapshot()
+	_expect(engine.submit("p1", F.F.advance(after, 5, "between")).ok, "avance de mision entre escalones")
+	after = engine.get_authority_snapshot()
+	var before: Dictionary = after.players[0].turn_resources.duplicate(true)
+	_expect(engine.submit("p1", F.intent(after, F.payload("adicional", true, "c2"), "later")).ok, "adicional tras otra accion del turno")
+	var final: Dictionary = engine.get_authority_snapshot()
+	_expect(final.players[0].turn_resources.ataque == before.ataque + 1 and final.players[0].turn_resources.mision == before.mision + 2 and final.players[0].turn_resources.recursos == before.recursos, "solo ganancias adicionales tras otra accion")
+	_expect(_loaded(final).get_authority_snapshot() == final, "restauracion con recibo intermedio")
+
+
+func _rejections() -> void:
+	for kind: String in ["extra", "wrong_metal", "atium", "spent", "exhausted", "limit", "self", "foreign", "zone", "coins", "attack", "phase", "additional_first"]:
+		var state: Dictionary = F.snapshot()
+		var payload: Dictionary = F.payload()
+		match kind:
+			"extra": payload["ganancia"] = 9
+			"wrong_metal": payload.metal = "cobre"
+			"atium": payload.origen.id = "atium_1"
+			"spent": state.players[0].metals[-1].used_this_turn = true; state.players[0].burned["bronce"] = 1
+			"exhausted": state.players[0].metals[-1].exhausted = true
+			"limit": state.players[0].burn_limit = 0
+			"self": payload.origen = {"tipo": "carta", "id": "c1"}
+			"foreign": payload.instance_id = "missing"
+			"zone": state.zones.p1_mano.cards.erase("c1"); state.zones.p1_mazo.cards.append("c1")
+			"coins": state.players[0].turn_resources.recursos = Registry.MAX_INT - 1
+			"attack": state.players[0].turn_resources.ataque = Registry.MAX_INT - 1
+			"phase": state.turn.phase = "inicio"
+			"additional_first": payload.ruta = "adicional"
+		if kind == "limit":
+			state.players[0].burn_limit = 1
+			state.players[0].metals[0].used_this_turn = true
+			state.players[0].burned["cobre"] = 1
+		var engine: Play = _loaded(state)
+		_reject(engine, F.intent(state, payload), kind)
+	var state: Dictionary = F.snapshot()
+	var engine: Play = _loaded(state)
+	_reject(engine, F.intent(state, F.payload()), "plaza ajena", "p2")
+	_expect(engine.submit("p1", F.intent(state, F.payload())).ok, "primaria para rechazos del adicional")
+	var paid: Dictionary = engine.get_authority_snapshot()
+	_reject(engine, F.intent(paid, F.payload("adicional"), "same_token"), "misma ficha no paga dos escalones")
+	_reject(engine, F.intent(paid, F.payload("adicional", false, "", null), "omit_extra"), "omision adicional no consume oportunidad")
+	_reject(engine, F.intent(paid, F.payload("adicional", true, "c1"), "self_extra"), "carta propia no paga su adicional")
+	paid.players[0].turn_resources.mision = Registry.MAX_INT - 1
+	engine = _loaded(paid)
+	_reject(engine, F.intent(paid, F.payload("adicional", true, "c2"), "overflow"), "desbordamiento adicional conserva primaria")
+	engine = _loaded(F.snapshot())
+	engine._handlers[Rules.ACTION] = _forged
+	_reject(engine, F.intent(engine.get_authority_snapshot(), F.payload()), "manejador alterado")
+
+
+func _forged(candidate: Dictionary, _actor: String, _payload: Dictionary, _rng: RandomNumberGenerator) -> String:
+	candidate.players[0].turn_resources.ataque += 99
+	return ""
+
+
+func _restoration() -> void:
+	var engine: Play = _loaded(F.snapshot())
+	_expect(engine.submit("p1", F.intent(engine.get_authority_snapshot(), F.payload())).ok, "primaria restauracion")
+	var state: Dictionary = engine.get_authority_snapshot()
+	_expect(engine.submit("p1", F.intent(state, F.payload("adicional", true, "c2"), "extra")).ok, "adicional restauracion")
+	var confirmed: Dictionary = engine.get_authority_snapshot()
+	for kind: String in ["mark", "receipt", "canonical", "revision", "hand", "used", "exhausted", "unknown", "second", "receipt_id"]:
+		state = confirmed.duplicate(true)
+		match kind:
+			"mark": state.instances.c1.state.ability_uses.erase(Rules.ADD_MARK)
+			"receipt": state.authority.receipts.p1.erase("extra")
+			"canonical": state.authority.receipts.p1.extra.canonical = "invalid"
+			"revision": state.instances.c2.state.ability_uses[Rules.MARK] = 1
+			"hand": state.zones.p1_juego.cards.erase("c2"); state.zones.p1_mano.cards.append("c2")
+			"used": state.players[0].metals[-1].used_this_turn = false; state.players[0].burned.clear()
+			"exhausted": state.players[0].metals[-1].exhausted = true
+			"unknown": state.instances.c2.state.flags["sense"] = true
+			"second": state.instances.c2.definition_id = Rules.CARD
+			"receipt_id":
+				state.authority.receipts.p1["other"] = state.authority.receipts.p1.extra
+				state.authority.receipts.p1.erase("extra")
+		_bad_load(state, kind)
+	engine._catalog.fuentes[-1].sha256 = "0".repeat(64)
+	_reject(engine, F.intent(confirmed, F.payload(), "source_changed"), "fuente cambiada")

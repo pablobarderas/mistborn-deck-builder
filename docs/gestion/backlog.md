@@ -1,5 +1,7 @@
 # Backlog por fases
 
+- E3, Infiltrarse por ID, R2: descriptor borrador y perfil aislado con dos asignaciones de bronce, pruebas y revisión independiente favorables. [Tarea](../specs/011-competitivo-completo/tasks.md#perfil-aislado-de-infiltrarse) · [Evidencia](../specs/011-competitivo-completo/verification.md#infiltrarse--perfil-aislado-por-id). Sin admisión al producto ni issue.
+
 - E3, Informador por ID, R2: borrador y perfil aislado con fuente local, pruebas y revisión independiente favorables. [Contrato](../specs/011-competitivo-completo/informador-perfil-aislado.md) · [Tarea](../specs/011-competitivo-completo/tasks.md#perfil-aislado-de-informador) · [Evidencia](../specs/011-competitivo-completo/verification.md#informador--perfil-aislado-por-id). Sin admisión al producto ni issue.
 
 - E3, confirmación de procedencia entre PC, R2 documental: el propietario vincula las digitalizaciones con distintas huellas; no equivale a igualdad binaria ni admisión de contenido. [Tarea](../specs/011-competitivo-completo/tasks.md#confirmación-de-procedencia-de-digitalizaciones-entre-pcs) · [Evidencia](../specs/011-competitivo-completo/verification.md#confirmación-de-procedencia-entre-pcs). Revisión independiente favorable; sin issue.

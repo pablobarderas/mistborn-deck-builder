@@ -1,5 +1,7 @@
 # Estado actual
 
+Infiltrarse dispone de [borrador por ID y perfil aislado](specs/011-competitivo-completo/verification.md#infiltrarse--perfil-aislado-por-id) con la hoja 8 cotejada, dos escalones de bronce, pruebas y revisión independiente favorables. Sigue fuera del producto; E3 continúa abierta.
+
 Informador dispone de un [borrador por ID y un perfil aislado](specs/011-competitivo-completo/verification.md#informador--perfil-aislado-por-id) con la fuente local actual, pruebas y revisión independiente favorables. La habilidad observa latón ya quemado y permite decidir privadamente sobre la cima. No está admitido al producto; E3 continúa abierta.
 
 El propietario [confirmó que las digitalizaciones de ambos PC son las mismas](specs/011-competitivo-completo/verification.md#confirmación-de-procedencia-entre-pcs). La diferencia de huellas de `mercado.6.png` permanece documentada sin bloquear el ensayo aislado de Informador; admisión y distribución siguen pendientes.

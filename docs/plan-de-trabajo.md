@@ -1,5 +1,7 @@
 # Plan de trabajo por fases
 
+Infiltrarse tiene un [perfil aislado por ID probado y revisado](specs/011-competitivo-completo/verification.md#infiltrarse--perfil-aislado-por-id). Siguiente lote: otro ID/familia del mercado; aún faltan integración con candidato, reglas generales de efectos y puertas de admisión de E3.
+
 Informador tiene un [perfil aislado por ID](specs/011-competitivo-completo/informador-perfil-aislado.md) con fuente local actual, borrador, pruebas y revisión independiente favorables. Siguiente lote: otro ID/familia del mercado. Antes de integrar contenido quedan pendientes el contrato general de efectos de aliado, Riot/Atium, los modos restantes y las puertas de admisión de E3.
 
 Trifulca suma un [perfil aislado probado y revisado](specs/011-competitivo-completo/verification.md#trifulca--primer-perfil-por-id-del-mercado). El candidato completo sigue sujeto a las tres puertas de admisión. El original local de `mercado.6.png` existe y [la lectura de Informador coincide visualmente con E3.2](specs/011-competitivo-completo/verification.md#fuente-local-de-informador-en-este-pc), aunque las huellas difieren. El propietario [confirmó que las digitalizaciones de ambos PC son las mismas](specs/011-competitivo-completo/verification.md#confirmación-de-procedencia-entre-pcs).

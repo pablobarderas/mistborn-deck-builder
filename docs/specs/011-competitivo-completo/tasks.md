@@ -413,3 +413,15 @@ Base publicada/local `913b3ac282bcae5b3dd146be4a65d3cc1c256854`, rama `main`, á
 Plan. Contrastar SRC-001/002 y REG; reutilizar el ensayo de decisión privada con identidad real y registrar descriptor borrador conforme al contrato vigente. Verificar fuente, catálogo, secuencia, proyección y regresiones. Cerrar solo tras evidencia y revisión.
 
 Estado. Perfil aislado implementado, probado y revisado favorablemente en su alcance. [Evidencia y traspaso](verification.md#informador--perfil-aislado-por-id). E3 continúa abierta.
+
+## Perfil aislado de Infiltrarse
+
+2026-11-30. Base publicada/local `3ddc5fdd1c9fe5433d782f38ffe04980b07da10d`, rama `main`, árbol limpio tras obtener GitHub. Objetivo: ensayar por ID `mercado_08_f04_izquierda` la primaria con bronce y su bronce adicional, conservando el borrador fuera del producto. Riesgo R2 por consumo de metales, dos escalones de efecto, saldos y autoridad. El coordinador posee contrato, integración y memoria; `sdd_developer` posee archivos nuevos de perfil/datos/pruebas; `sdd_rules` contrasta SRC-001/002 y lectura de SRC-005 sin editar; `sdd_reviewer` revisa el diff final sin editar. Sin issue ni dispensa.
+
+- INFIL-01. Definir por fuente los dos escalones, omisión, procedencia de metal y límites del ensayo.
+- INFIL-02. Implementar descriptor borrador y perfil aislado por ID con confirmación atómica, rechazo, restauración y reenvío.
+- INFIL-03. Probar ruta básica y adicional, omisiones, casos adversos y regresiones afectadas; comprobar fuente, enlaces y diff, obtener revisión independiente y dejar traspaso. E3 permanece abierta.
+
+Plan: reutilizar la autoridad y pruebas del perfil de Trifulca para la primaria y extenderlo con una segunda asignación de bronce; verificar dos fuentes distintas, los topes y que no se conceda el segundo efecto sin el primero. La hoja local `mercado8.png` coincide con la huella de E3.2. Ejecutar pruebas dirigidas y regresiones pertinentes en serie. No integrar con E2 ni admitir el candidato E3.
+
+Estado. INFIL-01–03 completados en el perfil aislado con pruebas y revisión independiente favorables. [Evidencia y traspaso](verification.md#infiltrarse--perfil-aislado-por-id). E3 continúa abierta.

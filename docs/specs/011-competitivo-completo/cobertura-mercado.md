@@ -88,6 +88,6 @@ Todas las filas tienen ejecución con el candidato pendiente. Los ensayos aislad
 | `mercado_08_f02_derecha` | 2 | Aliados, Combate | Pendiente |
 | `mercado_08_f03_izquierda` | 1 | Recursos, Metales, Aliados | Pendiente |
 | `mercado_08_f03_derecha` | 1 | Recursos, Metales, Pistas | Pendiente |
-| `mercado_08_f04_izquierda` | 1 | Recursos, Metales, Pistas | Pendiente |
+| `mercado_08_f04_izquierda` | 1 | Recursos, Metales, Pistas | [Infiltrarse aislado](verification.md#infiltrarse--perfil-aislado-por-id); candidato pendiente |
 | `mercado_08_f04_derecha` | 2 | Recursos, Metales, Aliados, Selección, Secuencia | Pendiente |
 | `mercado_09_f01_única` | 2 | Recursos, Metales, Zonas, Selección, Secuencia | Pendiente |
