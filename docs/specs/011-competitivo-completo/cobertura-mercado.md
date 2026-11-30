@@ -59,7 +59,7 @@ Todas las filas tienen ejecución con el candidato pendiente. Los ensayos aislad
 | `mercado_04_f04_izquierda` | 2 | Recursos, Metales, Zonas, Selección, Secuencia, Pistas | Pendiente |
 | `mercado_04_f04_derecha` | 1 | Recursos, Metales, Selección, Secuencia, Pistas | Pendiente |
 | `mercado_05_f01_izquierda` | 1 | Recursos, Metales | [Perfil aislado](verification.md#trifulca--primer-perfil-por-id-del-mercado) |
-| `mercado_05_f01_derecha` | 1 | Recursos, Metales, Aliados, Combate | Pendiente |
+| `mercado_05_f01_derecha` | 1 | Recursos, Metales, Aliados, Combate | [Soldado/Defensor aislado](verification.md#defensor-y-soldado--primer-perfil-aislado); candidato pendiente |
 | `mercado_05_f02_izquierda` | 1 | Recursos, Metales, Zonas, Selección, Secuencia | Pendiente |
 | `mercado_05_f02_derecha` | 1 | Recursos, Metales, Zonas, Selección, Secuencia, Pistas | Pendiente |
 | `mercado_05_f03_izquierda` | 1 | Recursos, Metales, Zonas, Selección, Reacción, Pistas | Pendiente |

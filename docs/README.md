@@ -1,5 +1,7 @@
 # Documentación del proyecto
 
+[Primer perfil de Defensor con Soldado](specs/011-competitivo-completo/defensor-soldado-perfil-aislado.md): contrato competitivo aislado 2–4 y [evidencia](specs/011-competitivo-completo/verification.md#defensor-y-soldado--primer-perfil-aislado). No admite la carta al producto.
+
 [Sobrevivir en perfil aislado](specs/011-competitivo-completo/sobrevivir-perfil-aislado.md): borrador por ID, dos pagos de peltre y curación limitada; [pruebas y alcance](specs/011-competitivo-completo/verification.md#sobrevivir--perfil-aislado-por-id). E3 continúa abierta.
 
 [Misiones M1–M8 confirmadas](referencias/misiones-competitivas.md): el propietario cotejó por título casillas, extras y cimas; quedan integración de producto y distribución. El mercado también tiene [cotejo humano documentado](specs/011-competitivo-completo/verification.md#copia-identificada-para-e32).
