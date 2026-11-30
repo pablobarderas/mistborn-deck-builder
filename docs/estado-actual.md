@@ -1,5 +1,7 @@
 # Estado actual
 
+Sobrevivir tiene un [borrador por ID y perfil aislado](specs/011-competitivo-completo/verification.md#sobrevivir--perfil-aislado-por-id) con dos pagos de peltre y curación hasta 40. Su hoja local se vinculó al inventario E3.1 y al cotejo humano E3.2; las huellas de ambas copias siguen diferenciadas. Fuera del producto y del candidato E3.
+
 Infiltrarse dispone de [borrador por ID y perfil aislado](specs/011-competitivo-completo/verification.md#infiltrarse--perfil-aislado-por-id) con la hoja 8 cotejada, dos escalones de bronce, pruebas y revisión independiente favorables. Sigue fuera del producto; E3 continúa abierta.
 
 Informador dispone de un [borrador por ID y un perfil aislado](specs/011-competitivo-completo/verification.md#informador--perfil-aislado-por-id) con la fuente local actual, pruebas y revisión independiente favorables. La habilidad observa latón ya quemado y permite decidir privadamente sobre la cima. No está admitido al producto; E3 continúa abierta.

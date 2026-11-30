@@ -26,7 +26,7 @@ Todas las filas tienen ejecución con el candidato pendiente. Los ensayos aislad
 
 | ID | Copias | Familias | Ensayo por ID |
 | --- | ---: | --- | --- |
-| `mercado_01_f01_izquierda` | 2 | Recursos, Metales | Pendiente |
+| `mercado_01_f01_izquierda` | 2 | Recursos, Metales | [Sobrevivir aislado](verification.md#sobrevivir--perfil-aislado-por-id); candidato pendiente |
 | `mercado_01_f01_derecha` | 2 | Recursos, Metales, Zonas, Selección, Secuencia | Pendiente |
 | `mercado_01_f02_izquierda` | 2 | Metales, Selección, Secuencia, Mercado | Pendiente |
 | `mercado_01_f02_derecha` | 1 | Recursos, Metales, Aliados, Selección, Combate | Pendiente |

@@ -1,5 +1,7 @@
 # Registro de trabajo
 
+- 2026-11-30. E3: Sobrevivir por ID con fuente local cotejada, borrador y perfil aislado de dos pagos de peltre. Prueba dirigida de 157 comprobaciones, cinco regresiones y revisión independiente; ensayo adverso adicional de 17 comprobaciones. Integración, otros modos y admisión pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#sobrevivir--perfil-aislado-por-id).
+
 - 2026-11-30. E3: Infiltrarse por ID con fuente cotejada, borrador y perfil aislado de dos escalones. Prueba dirigida de 141 comprobaciones, cuatro regresiones y revisión independiente favorables; se comprobó además pago con dos cartas. Integración, otros modos y admisión pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#infiltrarse--perfil-aislado-por-id).
 
 - 2026-11-30. E3: Informador por ID con fuente local, borrador y perfil aislado. Prueba dirigida de 96 comprobaciones, seis regresiones y revisión independiente favorables. El perfil observa latón ya quemado, concede misión y ofrece la cima al titular; integración, otros modos y admisión pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#informador--perfil-aislado-por-id).

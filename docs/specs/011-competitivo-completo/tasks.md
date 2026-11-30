@@ -425,3 +425,17 @@ Estado. Perfil aislado implementado, probado y revisado favorablemente en su alc
 Plan: reutilizar la autoridad y pruebas del perfil de Trifulca para la primaria y extenderlo con una segunda asignación de bronce; verificar dos fuentes distintas, los topes y que no se conceda el segundo efecto sin el primero. La hoja local `mercado8.png` coincide con la huella de E3.2. Ejecutar pruebas dirigidas y regresiones pertinentes en serie. No integrar con E2 ni admitir el candidato E3.
 
 Estado. INFIL-01–03 completados en el perfil aislado con pruebas y revisión independiente favorables. [Evidencia y traspaso](verification.md#infiltrarse--perfil-aislado-por-id). E3 continúa abierta.
+
+## Perfil aislado de Sobrevivir
+
+2026-11-30. Base `da4630cd018494f89a67ad6c53a9a652bcf8bb2a`, `main` limpio tras obtener GitHub. Objetivo: ensayar el ID `mercado_01_f01_izquierda` completo en un perfil aislado, sin admitirlo al producto. SRC-005 y su cotejo E3.2 fijan coste 4, dos copias, peltre para 3 de salud, otro peltre para 4 más y uso como peltre o estaño. SRC-001/002 y REG-021–023 rigen activación, umbral y uso como metal. La fuente local actual de la hoja 1 tiene la huella de E3.1; la diferencia binaria con E3.2 se conserva como antecedente, sin inferir igualdad de bytes.
+
+Riesgo R2 por dos consumos independientes de metal, tope de salud, autoridad y procedencia. El coordinador posee contrato, integración documental y publicación; `sdd_developer` posee archivos nuevos de perfil, datos y pruebas y el despachador de pruebas; `sdd_rules` contrasta fuentes sin editar y `sdd_reviewer` revisa el diff final sin editar. Sin issue ni dispensa.
+
+- SOB-01. Borrador por ID y fuente local verificable. Sin PNG en Git, sin catálogo de producto ni E2.
+- SOB-02. Primaria +3 salud y adicional +4 con peltre separado, este último solo tras primaria aplicada; tope 40 sin perdonar el consumo. Permitir omisión, demora y uso como metal peltre o estaño sin curar.
+- SOB-03. Probar éxito, 38→40, 40→40, dos fuentes, orden, omisión, restauración, reenvío, rechazos atómicos y privacidad; ejecutar regresiones afectadas, comprobar enlaces/diff y obtener revisión independiente.
+
+Plan. Reutilizar la estructura aislada de Infiltrarse con identidad propia y ganancia de salud limitada. Contrastar la hoja local y el descriptor, ejecutar prueba dirigida y suites de estado, motor, secuencias y catálogo. Actualizar evidencia y memoria tras revisión. E3 y las puertas de admisión siguen abiertas.
+
+Estado. Perfil aislado implementado, probado y revisado favorablemente. [Evidencia y traspaso](verification.md#sobrevivir--perfil-aislado-por-id). E3 permanece abierta.

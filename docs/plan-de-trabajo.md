@@ -1,5 +1,7 @@
 # Plan de trabajo por fases
 
+Sobrevivir dispone de un [perfil aislado por ID](specs/011-competitivo-completo/verification.md#sobrevivir--perfil-aislado-por-id) para sus dos pagos de peltre, curación limitada y uso como metal. Próximo lote propuesto de E3: la familia Defensor y Soldado, que requiere combate contra aliados; no se infiere admisión ni integración de los perfiles aislados.
+
 Infiltrarse tiene un [perfil aislado por ID probado y revisado](specs/011-competitivo-completo/verification.md#infiltrarse--perfil-aislado-por-id). Siguiente lote: otro ID/familia del mercado; aún faltan integración con candidato, reglas generales de efectos y puertas de admisión de E3.
 
 Informador tiene un [perfil aislado por ID](specs/011-competitivo-completo/informador-perfil-aislado.md) con fuente local actual, borrador, pruebas y revisión independiente favorables. Siguiente lote: otro ID/familia del mercado. Antes de integrar contenido quedan pendientes el contrato general de efectos de aliado, Riot/Atium, los modos restantes y las puertas de admisión de E3.
