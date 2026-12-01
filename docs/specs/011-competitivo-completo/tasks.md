@@ -18,6 +18,12 @@ Aceptación: (1) el contrato distingue lo ya probado de lo propuesto; (2) identi
 
 Estado: contrato redactado y revisado, con correcciones de fuentes, orígenes de peltre y final verificable. [Evidencia](verification.md#contrato-del-primer-corte-integrado-de-combate). La implementación funcional es el siguiente objetivo y sigue pendiente.
 
+## Implementación del primer corte integrado de combate
+
+2026-12-01. Base publicada/local `3ffbb2853d0020748196190586146786f837c44c`, `main` limpia tras `fetch`. Se continúa en este chat por la instrucción humana registrada en el contrato anterior; la dispensa conserva solo ese alcance de sesión. Objetivo funcional: ejecutar el [contrato](integracion-combate-competitivo.md) con una autoridad única y contenido de ensayo delimitado. R2 por estado, combate, privacidad, identidad y restauración. Coordinador: integración, pruebas y memoria; `sdd_planner`: segunda opinión de arquitectura, solo lectura; `sdd_reviewer`: revisión final independiente, solo lectura. Sin issue ni nueva dispensa de controles.
+
+Aceptación: preparar y recorrer 2–4 plazas con E2 y ambos Defensores por ID; probar adquisición/ciclo, los cuatro orígenes permitidos de peltre cuando sean alcanzables, protección, Target, limpieza, victoria por último superviviente, vistas, rechazo atómico, reenvío y restauración. Preservar pruebas E2 y perfiles previos. Plan: fijar perfil y fixture versionados sin admitir catálogo, conectar handlers en un solo motor, añadir prueba integrada, ejecutar regresiones afectadas, revisar código/fuentes, cerrar memoria y publicar solo si todos los criterios pasan. Estado: ruta funcional local completada y probada; [evidencia](verification.md#implementación-del-primer-corte-integrado-de-combate). E3, admisión y distribución permanecen abiertas.
+
 ## Inventario E3.1
 
 2026-11-24. Recuperación: `main`, HEAD y `origin/main` en `5cb60011410d855304a0c2616487cee92a91aada`, árbol limpio tras `fetch`. E2 está publicada; E1 conserva el cotejo humano pendiente. Objetivo acotado por esa dependencia: registrar los 65 diseños y 82 copias del mercado con ID estable, localizador y huella de fuente local, sin transcribir efectos ni admitir cartas al producto.

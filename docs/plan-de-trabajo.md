@@ -1,5 +1,7 @@
 # Plan de trabajo por fases
 
+El [corte integrado de combate](specs/011-competitivo-completo/verification.md#implementación-del-primer-corte-integrado-de-combate) une E2 con Soldado/Brazo en un perfil de ensayo 2–4, con ruta hasta victoria y restauración. Siguiente lote E3: integrar otra familia del mercado con fuentes cotejadas, guardias de contenido y pruebas sobre la misma autoridad. A1–A6, admisión y distribución continúan pendientes.
+
 El [contrato del primer corte integrado de combate](specs/011-competitivo-completo/integracion-combate-competitivo.md) está listo para implementar y revisar. Siguiente objetivo funcional: ejecutar la ruta E2 + Soldado/Brazo en una autoridad y una identidad de ensayo, con pruebas 2–4. E3 y admisión siguen abiertas.
 
 La [auditoría de transición de Target heredada](specs/011-competitivo-completo/verification.md#auditoría-de-transición-de-target-heredada) corrigió cuatro resolutores y verificó los cinco ofensivos. Siguiente lote E3: conectar una familia de combate ya probada con el candidato integrado y demostrar una ruta completa sin promover todavía contenido no admitido. Persisten las puertas de admisión y distribución.

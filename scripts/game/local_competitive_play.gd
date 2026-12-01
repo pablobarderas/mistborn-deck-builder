@@ -45,7 +45,7 @@ func _init(catalog: Dictionary, manifest: Dictionary) -> void:
 		_content = checked.cards.duplicate(true)
 		_supported = _closed_content()
 	if _supported:
-		_identity = "local_competitive_" + Funding._canonical_content([PROGRAM, _catalog, _manifest]).sha256_text()
+		_identity = _expected_identity()
 	super(_content, _identity, {Funding.ACTION_ID: _funding, PLAY: _play_card, CHARACTER: _character,
 		"jugar_accion": _play_card, "comprar_carta": _buy, "avanzar_mision": _mission,
 		"comprar_boxing": _buy_boxing, "canjear_boxing": _redeem_boxing,
@@ -72,7 +72,11 @@ func catalog_identity() -> String:
 func _profile_intact() -> bool:
 	return _supported and _state._definitions == _content and _advance._definitions == _content \
 		and _state._catalog_id == _identity and _advance._catalog_id == _identity \
-		and _identity == "local_competitive_" + Funding._canonical_content([PROGRAM, _catalog, _manifest]).sha256_text()
+		and _identity == _expected_identity()
+
+
+func _expected_identity() -> String:
+	return "local_competitive_" + Funding._canonical_content([PROGRAM, _catalog, _manifest]).sha256_text()
 
 
 func load_authority_snapshot(_document: Variant) -> Dictionary:
@@ -381,9 +385,9 @@ func _buy(candidate: Dictionary, owner: String, payload: Dictionary, rng: Random
 	card.owner_id = owner
 	zone(candidate, "descarte", owner).cards.append(payload.instance_id)
 	if payload.nivel_ii:
-		var gains: Array = MARKET[definition.id]
-		if not _gain(player, gains[0], gains[1], gains[2], 0):
-			return "estado_invalido"
+		var error: String = _purchase_primary(candidate, owner, definition)
+		if not error.is_empty():
+			return error
 		player.ability_uses["e2_nivel_2"] = candidate.revision + 1
 		zone(candidate, "descarte", owner).cards.erase(payload.instance_id)
 		zone(candidate, "eliminadas", null).cards.append(payload.instance_id)
@@ -400,6 +404,11 @@ func _buy(candidate: Dictionary, owner: String, payload: Dictionary, rng: Random
 		Cycle.new(_content, _identity)._shuffle(deck.cards, rng)
 	market.cards.append(deck.cards.pop_back())
 	return ""
+
+
+func _purchase_primary(candidate: Dictionary, owner: String, definition: Dictionary) -> String:
+	var gains: Array = MARKET[definition.id]
+	return "" if _gain(Funding._funding_player(candidate, owner), gains[0], gains[1], gains[2], 0) else "estado_invalido"
 
 
 func _mission(candidate: Dictionary, owner: String, payload: Dictionary, rng: RandomNumberGenerator) -> String:
@@ -673,11 +682,7 @@ func _closed_content() -> bool:
 	for id: Variant in _manifest.get("market_cards", []):
 		if not id is String or not _content.has(id) or _content[id].tipo not in ["accion", "aliado"]:
 			return false
-		if id not in MARKET or _content[id].tipo != "accion" or _content[id].coste_compra != 2 or _content[id].metales != ["peltre", "estano"]:
-			return false
-		var gains: Array = MARKET[id]
-		var primary: Dictionary = {"id": "primaria", "momento": "al_jugar", "condicion": {"op": "metal_asignado", "metales": ["peltre"]}, "limite_por_turno": null, "efectos": _effects(gains[0], gains[1], gains[2], 0)}
-		if not _content[id].rasgos.is_empty() or not Funding._same_descriptor(_content[id].habilidades, [primary]):
+		if not _market_definition_supported(_content[id]):
 			return false
 		allowed[id] = true
 	for id: Variant in _manifest.get("missions", []):
@@ -687,6 +692,14 @@ func _closed_content() -> bool:
 			return false
 		allowed[id] = true
 	return allowed.size() == _content.size()
+
+
+func _market_definition_supported(definition: Dictionary) -> bool:
+	if definition.id not in MARKET or definition.tipo != "accion" or definition.coste_compra != 2 or definition.metales != ["peltre", "estano"]:
+		return false
+	var gains: Array = MARKET[definition.id]
+	var primary: Dictionary = {"id": "primaria", "momento": "al_jugar", "condicion": {"op": "metal_asignado", "metales": ["peltre"]}, "limite_por_turno": null, "efectos": _effects(gains[0], gains[1], gains[2], 0)}
+	return definition.rasgos.is_empty() and Funding._same_descriptor(definition.habilidades, [primary])
 
 
 static func _primary_gains(id: String) -> Array:

@@ -1,5 +1,7 @@
 # Registro de trabajo
 
+- 2026-12-01. E3: primer perfil integrado local de combate E2 + Soldado/Brazo, con compra, ciclo, peltre, Defensores, limpieza y victoria 2–4 en una autoridad. Godot: 2415 comprobaciones dirigidas y cinco regresiones aprobadas; revisión independiente detectó y corrigió doble conteo de fulguración. E3/admisión/distribución pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#implementación-del-primer-corte-integrado-de-combate).
+
 - 2026-12-01. E3: contrato revisado del primer corte integrado de combate E2 + Soldado/Brazo, con estado único, orígenes de peltre, Target, restauración y final 2–4. Solo documento; implementación y admisión pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#contrato-del-primer-corte-integrado-de-combate).
 
 - 2026-12-01. E3: auditada la transición de Target tras eliminar al portador. Cuatro perfiles heredados corregidos y quinto ya protegido; ocho suites Godot aprobadas. Revisión independiente detectó y verificó la corrección de Nube. Integración, admisión y distribución pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#auditoría-de-transición-de-target-heredada).
