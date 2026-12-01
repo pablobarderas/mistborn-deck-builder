@@ -1,6 +1,8 @@
 # Plan de trabajo por fases
 
-El [perfil aislado de varios Defensores](specs/011-competitivo-completo/verification.md#varios-defensores--combate-ordinario-aislado) verifica selección, defensa individual y protección conjunta en 2–4 plazas. Siguiente lote de E3: reacción de Nube de cobre desde la mano ante daño a un jugador, con fuente individual contrastada y ventana reanudable. El orden de varios Defensores en las ramas automáticas de Target propio y la prioridad entre varios reactores siguen sin regla acordada; no se infieren. Admisión, distribución e integración E3 pendientes.
+El [ensayo aislado de Nube de cobre](specs/011-competitivo-completo/verification.md#nube-de-cobre--reacción-aislada-ante-daño-a-jugador) cubre la reducción de daño a un jugador y ventanas privadas de 2–4 plazas. Siguiente lote de E3: Esconderse ante derrota de aliado, con fuente individual, DEC-054 y ventana reanudable. Múltiples reactores y el orden de varios Defensores con Target propio siguen sin resolverse; la integración, admisión y distribución E3 permanecen pendientes.
+
+El [perfil aislado de varios Defensores](specs/011-competitivo-completo/verification.md#varios-defensores--combate-ordinario-aislado) verifica selección, defensa individual y protección conjunta en 2–4 plazas. Su siguiente lote, Nube de cobre, ya tiene ensayo separado; la interacción con múltiples reactores y el candidato E3 siguen pendientes.
 
 El [primer perfil aislado de Defensor con Soldado](specs/011-competitivo-completo/verification.md#defensor-y-soldado--primer-perfil-aislado) cubre el combate competitivo 2–4 con un solo Defensor y sin Cloud. Próximo lote propuesto de E3: ampliar la familia a varios Defensores y la reacción Cloud antes de ejecutar la ruta con el candidato completo. Admisión y distribución siguen pendientes.
 

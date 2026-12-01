@@ -1,6 +1,8 @@
 # Estado actual
 
-El [ensayo de varios Defensores](specs/011-competitivo-completo/verification.md#varios-defensores--combate-ordinario-aislado) permite elegir y derrotar individualmente a Soldado y a un Defensor ficticio, conservando la protección mientras quede alguno. Pruebas y revisión independientes favorables. El reparto de Target propio con varios Defensores queda bloqueado por orden no resuelto; Nube de cobre y el candidato E3 siguen pendientes.
+El [perfil aislado de Nube de cobre](specs/011-competitivo-completo/verification.md#nube-de-cobre--reacción-aislada-ante-daño-a-jugador) verifica una reacción privada desde la mano que reduce hasta 3 el daño a un jugador, con Target, restauración y rechazo probados en 2–4 plazas. Pruebas y revisión independientes favorables tras corregir una filtración de la vista. Solo admite un reactor en el ensayo; Esconderse, múltiples reactores, integración E3 y admisión siguen pendientes.
+
+El [ensayo de varios Defensores](specs/011-competitivo-completo/verification.md#varios-defensores--combate-ordinario-aislado) permite elegir y derrotar individualmente a Soldado y a un Defensor ficticio, conservando la protección mientras quede alguno. Pruebas y revisión independientes favorables. El reparto de Target propio con varios Defensores queda bloqueado por orden no resuelto; el candidato E3 sigue pendiente.
 
 Soldado y la primera ruta de Defensor disponen de un [perfil aislado competitivo 2–4](specs/011-competitivo-completo/verification.md#defensor-y-soldado--primer-perfil-aislado), con activación por peltre, protección, combate contra el aliado y Target probados. Cloud, otros Defensores y la integración E3 siguen pendientes; la carta no está admitida al producto.
 

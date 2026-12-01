@@ -1,6 +1,8 @@
 # Documentación del proyecto
 
-[Varios Defensores en perfil aislado](specs/011-competitivo-completo/varios-defensores-perfil-aislado.md): Soldado y un Defensor ficticio, selección y defensa individuales en 2–4 plazas; [pruebas y límites](specs/011-competitivo-completo/verification.md#varios-defensores--combate-ordinario-aislado). Target propio con varios Defensores, Nube de cobre y admisión al producto siguen pendientes.
+[Nube de cobre en perfil aislado](specs/011-competitivo-completo/nube-cobre-perfil-aislado.md): reacción privada que reduce daño a un jugador; [pruebas y límites](specs/011-competitivo-completo/verification.md#nube-de-cobre--reacción-aislada-ante-daño-a-jugador). Un único reactor de ensayo, sin admisión al producto.
+
+[Varios Defensores en perfil aislado](specs/011-competitivo-completo/varios-defensores-perfil-aislado.md): Soldado y un Defensor ficticio, selección y defensa individuales en 2–4 plazas; [pruebas y límites](specs/011-competitivo-completo/verification.md#varios-defensores--combate-ordinario-aislado). Target propio con varios Defensores y admisión al producto siguen pendientes.
 
 [Primer perfil de Defensor con Soldado](specs/011-competitivo-completo/defensor-soldado-perfil-aislado.md): contrato competitivo aislado 2–4 y [evidencia](specs/011-competitivo-completo/verification.md#defensor-y-soldado--primer-perfil-aislado). No admite la carta al producto.
 

@@ -1,5 +1,7 @@
 # Registro de trabajo
 
+- 2026-12-01. E3: Nube de cobre por ID en perfil aislado de reacción privada para daño a jugador. Godot 4.7.2: 507 comprobaciones dirigidas y cinco regresiones correctas; revisión independiente favorable tras corregir filtración de la vista. Esconderse, múltiples reactores, integración y admisión pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#nube-de-cobre--reacción-aislada-ante-daño-a-jugador).
+
 - 2026-11-30. E3: varios Defensores en perfil aislado 2–4, Soldado más un Defensor ficticio; selección y defensa individuales, guarda de Target propio ambiguo. Godot: 561 comprobaciones dirigidas y cuatro regresiones correctas; revisión independiente favorable. Nube de cobre, Target propio múltiple, integración y admisión siguen pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#varios-defensores--combate-ordinario-aislado).
 
 - 2026-11-30. E3: primer perfil aislado de Defensor con Soldado, 2–4 plazas, activación por peltre y combate con Target. Prueba dirigida de 203 comprobaciones, cinco regresiones y revisión independiente favorable tras corregir omisión del ataque; fuentes locales de E2 repuestas tras comprobar seis huellas. Cloud, varios Defensores, candidato y admisión pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#defensor-y-soldado--primer-perfil-aislado).

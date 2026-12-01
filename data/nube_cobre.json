@@ -1,0 +1,45 @@
+{
+  "version_esquema": 5,
+  "id_catalogo": "mistborn_es_nube_cobre_perfil_aislado",
+  "idioma": "es",
+  "fuentes": [{
+    "id": "src_005_mercado_6_local",
+    "tipo": "carta_fisica",
+    "descripcion": "SRC-005, hoja local española de mercado 6; procedencia confirmada entre PCs",
+    "ruta": "res://evidencia_local/src_005/actual/mercado.6.png",
+    "url": null,
+    "sha256": "2fbcd077c4a783288da6eadac6948a21b41990902f984f5ce2ca6c10893f4e96"
+  }],
+  "cartas": [{
+    "id": "mercado_06_f01_izquierda",
+    "nombre": "Nube de cobre",
+    "tipo": "accion",
+    "cantidad": 2,
+    "coste_compra": 2,
+    "texto_original": "[Texto original reservado; ensayo mecánico aislado sin admisión de distribución.]",
+    "resumen": {"recurso": 1, "ataque": 0},
+    "metales": ["cobre", "bronce"],
+    "ruta_imagen": null,
+    "fuentes": [{"id": "src_005_mercado_6_local", "localizador": "mercado.6.png, fila 1 izquierda; cotejo E3.2 y copia local actual"}],
+    "revision": {
+      "estado": "borrador",
+      "idioma_verificado": true,
+      "dudas": ["Admisión y distribución pendientes; primaria y uso como metal fuera del ensayo. La reacción solo se ejecuta en el perfil cerrado por ID."]
+    },
+    "vinculos": [],
+    "rasgos": {"escudos": 2},
+    "habilidades": [{
+      "id": "principal_cobre",
+      "momento": "al_jugar",
+      "condicion": {"op": "metal_asignado", "metales": ["cobre"]},
+      "limite_por_turno": null,
+      "efectos": [{"op": "pendiente", "nota": "Ganar 1 moneda; robar una carta si el marcador propio es el más bajo en al menos una misión. Fuera de este ensayo."}]
+    }, {
+      "id": "reaccion_reducir_dano",
+      "momento": "reaccion",
+      "condicion": {"op": "pendiente", "nota": "Fuera de turno, antes de que el titular u otro jugador sufra daño."},
+      "limite_por_turno": null,
+      "efectos": [{"op": "pendiente", "nota": "Descartar esta instancia desde la mano para reducir en 3 el daño a un jugador; ejecución cerrada en perfil aislado."}]
+    }]
+  }]
+}
