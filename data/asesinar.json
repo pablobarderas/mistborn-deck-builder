@@ -1,0 +1,85 @@
+{
+  "version_esquema": 5,
+  "id_catalogo": "mistborn_es_asesinar_perfil_aislado",
+  "idioma": "es",
+  "fuentes": [
+    {
+      "id": "src_005_mercado_2_local",
+      "tipo": "carta_fisica",
+      "descripcion": "SRC-005, hoja local de mercado 2 cotejada por el propietario",
+      "ruta": "res://evidencia_local/src_005/actual/mercado.2.png",
+      "url": null,
+      "sha256": "cf6f1482eb2a5fb02e943b14ee23ce27762280b28eef80cb2804afd95286f0c0"
+    }
+  ],
+  "cartas": [
+    {
+      "id": "mercado_02_f03_izquierda",
+      "nombre": "Asesinar",
+      "tipo": "accion",
+      "cantidad": 1,
+      "coste_compra": 3,
+      "texto_original": "[Texto original reservado; ensayo mecánico aislado sin admisión de distribución.]",
+      "resumen": {
+        "recurso": 0,
+        "ataque": 3
+      },
+      "metales": [
+        "acero",
+        "hierro"
+      ],
+      "ruta_imagen": null,
+      "fuentes": [
+        {
+          "id": "src_005_mercado_2_local",
+          "localizador": "mercado.2.png, fila 3 izquierda; cotejo E3.2 lote 2"
+        }
+      ],
+      "revision": {
+        "estado": "borrador",
+        "idioma_verificado": true,
+        "dudas": [
+          "Ensayo competitivo cerrado. Admisión, distribución y modos con rival pendientes."
+        ]
+      },
+      "vinculos": [],
+      "rasgos": {},
+      "habilidades": [
+        {
+          "id": "principal_acero",
+          "momento": "al_jugar",
+          "condicion": {
+            "op": "metal_asignado",
+            "metales": [
+              "acero"
+            ]
+          },
+          "limite_por_turno": null,
+          "efectos": [
+            {
+              "op": "pendiente",
+              "nota": "3 de combate y Empujar 1 opcional: eliminar una carta del Mercado y reponer inmediatamente."
+            }
+          ]
+        },
+        {
+          "id": "adicional_acero",
+          "momento": "al_jugar",
+          "condicion": {
+            "op": "metal_asignado",
+            "metales": [
+              "acero"
+            ]
+          },
+          "limite_por_turno": null,
+          "efectos": [
+            {
+              "op": "pendiente",
+              "nota": "Tras la primaria, otro acero derrota a un aliado rival. DEC-053/054."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

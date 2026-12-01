@@ -1,5 +1,7 @@
 # Documentación del proyecto
 
+[Asesinar en perfil aislado](specs/011-competitivo-completo/asesinar-perfil-aislado.md): primaria de acero con Empujar opcional, derrota directa con Defensores y Esconderse; [pruebas y límites](specs/011-competitivo-completo/verification.md#asesinar--perfil-aislado-con-defensores-y-esconderse). E3 continúa abierta.
+
 [Esconderse en perfil aislado](specs/011-competitivo-completo/esconderse-perfil-aislado.md): reacción privada ante derrota de un aliado y [evidencia](specs/011-competitivo-completo/verification.md#esconderse--reacción-aislada-ante-derrota-de-aliado). No admite la carta al producto.
 
 [Nube de cobre en perfil aislado](specs/011-competitivo-completo/nube-cobre-perfil-aislado.md): reacción privada que reduce daño a un jugador; [pruebas y límites](specs/011-competitivo-completo/verification.md#nube-de-cobre--reacción-aislada-ante-daño-a-jugador). Un único reactor de ensayo, sin admisión al producto.

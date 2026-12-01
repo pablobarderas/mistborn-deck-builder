@@ -481,3 +481,15 @@ Plan: contrastar fuentes y registrar el contrato preciso; extender un perfil cer
 - ESC-03. Rechazar sin cambios actores, cartas, fases y decisiones inválidos; conservar privacidad, revisión, RNG, recibos y restauración. Probar 2–4 plazas, reenvío, objetivos propios/ajenos, defensores y regresiones pertinentes; revisión independiente. Mantener fuera el candidato E3, modos restantes, admisión y distribución.
 
 Plan: contrastar fuentes y registrar el contrato; ampliar un perfil cerrado de combate con ventana privada y payloads validados; ejecutar pruebas dirigidas y regresiones de estado, motor, secuencias y catálogo; revisar diff, enlaces y fuentes; cerrar memoria solo con evidencia y revisión favorable. Estado: ESC-01–03 completados en alcance aislado, con pruebas y revisión técnica independiente favorables. [Evidencia y traspaso](verification.md#esconderse--reacción-aislada-ante-derrota-de-aliado). E3 permanece abierta; siguiente lote Asesinar por ID.
+
+## Asesinar · perfil aislado con Defensores y Esconderse
+
+2026-12-01. Base publicada/local `108b2a1efcedf2915026fd1876a7f4972a3423c2`, `main` limpio tras consultar GitHub. Objetivo: ejecutar Asesinar por ID en un perfil competitivo cerrado, sustituyendo el disparador ficticio de derrota directa para comprobar DEC-053/054 junto a Defensores y Esconderse, sin admitir la carta a E3. [Contrato](asesinar-perfil-aislado.md). Riesgo R2 por gasto de metales, selección protegida, Mercado, reacción privada, autoridad y restauración. Coordinador: contrato, integración, memoria y publicación; `sdd_rules`: contraste de SRC-001/002/005 y REG sin edición; `sdd_developer`: datos, código, pruebas y despachador; `sdd_reviewer`: revisión final de solo lectura. Sin issue ni dispensa.
+
+- ASE-01. Descriptor borrador por ID, una copia y hoja 2 local cotejada; original fuera de Git y sin promoción al producto.
+- ASE-02. Primaria de acero con 3 de combate y Empujar 1 opcional (eliminación y reposición de Mercado); segundo acero para derrotar un aliado rival. Proteger aliados no Defensores por propietario, seleccionar entre dos Defensores y abrir Esconderse ante derrota directa. No gastar combate por la secundaria.
+- ASE-03. Rechazo atómico, privacidad, revisión, RNG, recibos, reenvío y restauración; 2–4 plazas, pruebas dirigidas y regresiones afectadas, revisión independiente.
+
+Plan: contrastar el alcance con fuentes y operaciones existentes; fijar fixture y datos cerrados; implementar primaria, secundaria y reacción con servicios de autoridad; ejecutar prueba dirigida y regresiones de estado, motor, secuencias y catálogo; revisar diff, enlaces y fuentes. E3 y las puertas de admisión/distribución siguen abiertas.
+
+Estado: ASE-01–03 completados en alcance aislado, con pruebas y revisión independiente favorables tras corregir reciclado de Mercado. [Evidencia y traspaso](verification.md#asesinar--perfil-aislado-con-defensores-y-esconderse). E3 permanece abierta; siguiente lote propuesto Lanzamonedas por ID.

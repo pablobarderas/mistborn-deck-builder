@@ -1,5 +1,7 @@
 # Plan de trabajo por fases
 
+El [perfil aislado de Asesinar](specs/011-competitivo-completo/verification.md#asesinar--perfil-aislado-con-defensores-y-esconderse) cubre el pago escalonado de acero, Empujar y la selección de aliados frente a Defensores y Esconderse. Próximo lote propuesto E3: perfilar Lanzamonedas por ID para contrastar DEC-053/054 en su propio efecto. Siguen pendientes varios reactores, Target propio con varios Defensores, integración, admisión y distribución.
+
 El [ensayo aislado de Esconderse](specs/011-competitivo-completo/verification.md#esconderse--reacción-aislada-ante-derrota-de-aliado) cubre el rescate de un aliado frente a combate ordinario y derrotas directas cerradas. Siguiente lote E3: perfilar Asesinar por ID para sustituir su disparador ficticio y verificar junto a Esconderse la selección de objetivos con Defensores conforme a DEC-053/054. Integración, admisión y distribución permanecen pendientes.
 
 El [ensayo aislado de Nube de cobre](specs/011-competitivo-completo/verification.md#nube-de-cobre--reacción-aislada-ante-daño-a-jugador) cubre la reducción de daño a un jugador y ventanas privadas de 2–4 plazas. Esconderse ya tiene otro perfil aislado. Múltiples reactores y el orden de varios Defensores con Target propio siguen sin resolverse; la integración, admisión y distribución E3 permanecen pendientes.
