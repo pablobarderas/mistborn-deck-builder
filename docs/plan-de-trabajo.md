@@ -1,6 +1,8 @@
 # Plan de trabajo por fases
 
-El [perfil aislado de Lanzamonedas](specs/011-competitivo-completo/verification.md#lanzamonedas--perfil-aislado-con-defensores-y-esconderse) cubre el aliado que observa acero quemado, incluso antes de entrar, y la derrota directa con Defensores y Esconderse. Próximo lote propuesto E3: Brazo de peltre por ID para ampliar Defensores y la activación de aliados. Varios reactores, Target propio con varios Defensores, integración, admisión y distribución siguen pendientes.
+El [perfil aislado de Brazo de peltre](specs/011-competitivo-completo/verification.md#brazo-de-peltre--perfil-aislado-de-defensor) ensaya Defensor permanente y peltre observado, con pruebas y revisión independientes favorables. Próximo lote propuesto E3: Esconderse ante la derrota de Brazo de peltre en combate ordinario. El orden de Target propio con varios Defensores sigue sin resolver; integración, admisión y distribución siguen pendientes.
+
+El [perfil aislado de Lanzamonedas](specs/011-competitivo-completo/verification.md#lanzamonedas--perfil-aislado-con-defensores-y-esconderse) cubre el aliado que observa acero quemado, incluso antes de entrar, y la derrota directa con Defensores y Esconderse. Brazo de peltre ya tiene un ensayo separado; varios reactores, Target propio con varios Defensores, integración, admisión y distribución siguen pendientes.
 
 El [perfil aislado de Asesinar](specs/011-competitivo-completo/verification.md#asesinar--perfil-aislado-con-defensores-y-esconderse) cubre el pago escalonado de acero, Empujar y la selección de aliados frente a Defensores y Esconderse. Próximo lote propuesto E3: perfilar Lanzamonedas por ID para contrastar DEC-053/054 en su propio efecto. Siguen pendientes varios reactores, Target propio con varios Defensores, integración, admisión y distribución.
 

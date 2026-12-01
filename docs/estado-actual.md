@@ -1,5 +1,7 @@
 # Estado actual
 
+El [perfil aislado de Brazo de peltre](specs/011-competitivo-completo/verification.md#brazo-de-peltre--perfil-aislado-de-defensor) verifica en competitivo 2–4 su Defensor permanente de Defensa 3 y la activación de 2 de combate al observar peltre quemado. La prueba dirigida pasó con descriptores LF y CRLF y siete regresiones; revisión independiente favorable. Es un ensayo por ID; reacciones, otros orígenes de peltre, integración E3, admisión y distribución siguen pendientes.
+
 El [perfil aislado de Lanzamonedas](specs/011-competitivo-completo/verification.md#lanzamonedas--perfil-aislado-con-defensores-y-esconderse) verifica en competitivo 2–4 sus umbrales de acero observado, 2 de combate y derrota directa con Defensores y Esconderse. Tras corregir entradas mal tipadas, pruebas y revisión independientes son favorables. Es un ensayo por ID; otros orígenes de acero, varios reactores, integración E3, admisión y distribución siguen pendientes.
 
 El [perfil aislado de Asesinar](specs/011-competitivo-completo/verification.md#asesinar--perfil-aislado-con-defensores-y-esconderse) verifica en competitivo 2–4 su primaria de acero, Empujar opcional con reposición y reciclado del Mercado, y derrota directa con Defensores y Esconderse. Tras corregir un fallo de reciclado, pruebas y revisión independientes son favorables. Es un ensayo por ID; uso como metal, varios reactores, integración E3, otros modos, admisión y distribución siguen pendientes.

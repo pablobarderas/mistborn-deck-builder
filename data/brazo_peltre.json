@@ -1,0 +1,85 @@
+{
+  "version_esquema": 5,
+  "id_catalogo": "mistborn_es_brazo_peltre_perfil_aislado",
+  "idioma": "es",
+  "fuentes": [
+    {
+      "id": "src_005_mercado_2",
+      "tipo": "carta_fisica",
+      "descripcion": "SRC-005, hoja de mercado 2; cotejo E3.2",
+      "ruta": "res://evidencia_local/src_005/actual/mercado.2.png",
+      "url": null,
+      "sha256": "cf6f1482eb2a5fb02e943b14ee23ce27762280b28eef80cb2804afd95286f0c0"
+    }
+  ],
+  "cartas": [
+    {
+      "id": "mercado_02_f04_derecha",
+      "nombre": "Brazo de peltre",
+      "tipo": "aliado",
+      "cantidad": 1,
+      "coste_compra": 5,
+      "texto_original": "[Texto original reservado; ensayo mecánico aislado sin admisión de distribución.]",
+      "resumen": {
+        "recurso": 0,
+        "ataque": 0
+      },
+      "metales": [
+        "peltre"
+      ],
+      "ruta_imagen": null,
+      "fuentes": [
+        {
+          "id": "src_005_mercado_2",
+          "localizador": "mercado.2.png, fila 4 derecha; cotejo E3.2"
+        }
+      ],
+      "revision": {
+        "estado": "borrador",
+        "idioma_verificado": true,
+        "dudas": [
+          "Admision y distribucion pendientes; Defensor solo en perfil cerrado por ID."
+        ]
+      },
+      "vinculos": [],
+      "rasgos": {
+        "escudos": 3
+      },
+      "habilidades": [
+        {
+          "id": "peltre_combate",
+          "momento": "metal_quemado",
+          "condicion": {
+            "op": "metales_quemados",
+            "metales": [
+              "peltre"
+            ]
+          },
+          "limite_por_turno": 1,
+          "efectos": [
+            {
+              "op": "ganar",
+              "recurso": "ataque",
+              "cantidad": 2,
+              "objetivo": "propio"
+            }
+          ]
+        },
+        {
+          "id": "defensor_permanente",
+          "momento": "continuo",
+          "condicion": {
+            "op": "siempre"
+          },
+          "limite_por_turno": null,
+          "efectos": [
+            {
+              "op": "pendiente",
+              "nota": "Defensor permanente; perfil aislado por ID, sin ampliar contrato compartido."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

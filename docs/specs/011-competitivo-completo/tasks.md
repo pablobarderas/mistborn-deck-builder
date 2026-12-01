@@ -505,3 +505,15 @@ Estado: ASE-01–03 completados en alcance aislado, con pruebas y revisión inde
 Plan: contrastar fuentes y operaciones actuales; fijar contrato y fixture cerrado; implementar activaciones y reacción por autoridad; ejecutar prueba dirigida y regresiones de estado, motor, secuencias, catálogo, Asesinar y Esconderse cuando afectadas; revisar diff, enlaces y fuentes. E3 y admisión/distribución siguen abiertas.
 
 Estado: LAN-01–03 completados solo en el perfil aislado. Prueba dirigida y regresiones favorables, revisión independiente favorable tras corregir dos entradas mal tipadas que rompían el rechazo atómico y la restauración. [Evidencia y traspaso](verification.md#lanzamonedas--perfil-aislado-con-defensores-y-esconderse). E3 permanece abierta; siguiente lote propuesto: Brazo de peltre por ID para ampliar Defensores y aliados que observan metal quemado.
+
+## Brazo de peltre · perfil aislado de Defensor
+
+2026-12-01. Base publicada/local `8784c1e12b7313051197cd730363d2881106733c`, `main` limpia tras consultar GitHub. Objetivo: ensayar por ID `mercado_02_f04_derecha` la protección permanente y la activación por peltre observado, sin admitir la carta al producto. [Contrato](brazo-peltre-perfil-aislado.md). Riesgo R2 por regla de Defensor, combate, Target, autoridad y restauración. Coordinador: contrato, integración, memoria y publicación; `sdd_rules`: contraste de SRC-001/002/005 sin edición; `sdd_developer`: datos, código, pruebas y despachador; `sdd_reviewer`: revisión final independiente sin edición. Sin issue ni dispensa.
+
+- BRA-01. Descriptor borrador trazado a la hoja 2: aliado, una copia, coste 5 y Defensa 3; fuente física fuera de Git.
+- BRA-02. Defensor permanente desde que entra en juego, sin exigir peltre. Activación única por turno al observar peltre ya quemado por su titular, aun antes de entrar: concede 2 de combate sin quemar una ficha adicional. Contrastar protección y combate con uno o varios Defensores en 2–4 plazas, sin resolver por inferencia el orden de Target propio con varios Defensores.
+- BRA-03. Rechazo atómico, privacidad, recibos, reenvío y restauración; prueba dirigida, regresiones afectadas y revisión independiente.
+
+Plan: contrastar fuentes y contratos de Soldado/varios Defensores; fijar descriptor y fixture cerrado; implementar por autoridad con identificación de instancia; ejecutar prueba dirigida y regresiones de estado, motor, secuencias, catálogo y combate afectadas; revisar diff, fuentes y enlaces; actualizar memoria y publicar solo al cierre satisfactorio. E3 y admisión/distribución siguen abiertas.
+
+Estado: BRA-01–03 completados solo en el perfil aislado. Pruebas y revisión independiente favorables tras corregir portabilidad LF/CRLF del descriptor. [Evidencia y traspaso](verification.md#brazo-de-peltre--perfil-aislado-de-defensor). E3 permanece abierta; siguiente lote propuesto: Esconderse ante derrota de Brazo de peltre en combate ordinario. El orden de Target propio con varios Defensores sigue pendiente de contrato.
