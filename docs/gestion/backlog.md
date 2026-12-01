@@ -1,5 +1,7 @@
 # Backlog por fases
 
+- E3, contrato de Sobrevivir integrado, R2 documental: dos copias, pagos distintos, curación y nivel II definidos y revisados; implementación pendiente. [Tarea](../specs/011-competitivo-completo/tasks.md#contrato-de-sobrevivir-en-el-corte-integrado) · [Contrato](../specs/011-competitivo-completo/integracion-sobrevivir.md) · [Evidencia](../specs/011-competitivo-completo/verification.md#contrato-de-sobrevivir-en-el-corte-integrado). Sin issue ni admisión.
+
 - E3, primer corte integrado de combate, R2: perfil local E2 + Soldado/Brazo con tres partidas 2–4 hasta victoria; prueba dirigida y cinco regresiones aprobadas. [Tarea](../specs/011-competitivo-completo/tasks.md#implementación-del-primer-corte-integrado-de-combate) · [Evidencia](../specs/011-competitivo-completo/verification.md#implementación-del-primer-corte-integrado-de-combate). Solo ensayo; siguiente familia y admisión pendientes, sin issue.
 
 - E3, primer corte integrado de combate, R2 documental: contrato E2 + Soldado/Brazo revisado; implementación funcional pendiente. [Tarea](../specs/011-competitivo-completo/tasks.md#contrato-del-primer-corte-integrado-de-combate) · [Contrato](../specs/011-competitivo-completo/integracion-combate-competitivo.md) · [Evidencia](../specs/011-competitivo-completo/verification.md#contrato-del-primer-corte-integrado-de-combate). Sin issue ni admisión.

@@ -1,5 +1,7 @@
 # Estado actual
 
+El [contrato de Sobrevivir integrado](specs/011-competitivo-completo/integracion-sobrevivir.md) propone añadir sus dos copias cotejadas al corte competitivo local con dos pagos de peltre, curación, nivel II y observación por Defensores. Revisión documental favorable tras corregir el cupo de quema; no hay implementación integrada ni admisión de esta carta.
+
 El [primer corte integrado de combate](specs/011-competitivo-completo/verification.md#implementación-del-primer-corte-integrado-de-combate) ejecuta en una sola autoridad E2 con Soldado y Brazo de peltre: tres partidas locales de ensayo 2–4 completan compra, ciclo, peltre, dos Defensores y victoria. Prueba dirigida y cinco regresiones aprobadas. Solo se promocionan dos descriptores en memoria; E3, las otras familias, admisión, interfaz y distribución siguen pendientes.
 
 El [contrato propuesto del primer corte integrado de combate](specs/011-competitivo-completo/integracion-combate-competitivo.md) define una sola autoridad para enlazar turnos E2 con Soldado y Brazo de peltre, más pruebas 2–4 de peltre, Target, ciclo, restauración y victoria. Revisado documentalmente; aún no implementado ni admitido al candidato E3.

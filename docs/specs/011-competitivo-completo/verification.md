@@ -1,5 +1,11 @@
 # E3.1 — Verificación y traspaso
 
+## Contrato de Sobrevivir en el corte integrado
+
+2026-12-01. Base publicada/local `7c38a8e157e0bab54914e235b397f6dc0a74712d`, `main` limpia tras `fetch`. [Tarea](tasks.md#contrato-de-sobrevivir-en-el-corte-integrado) · [contrato](integracion-sobrevivir.md). R2 documental: define un perfil nuevo que conserva el corte previo, sustituye dos fixtures por las dos copias cotejadas de Sobrevivir y exige primaria/adicional con pagos distintos, salud máxima, combustible, nivel II, observación de Defensores y continuidad hasta victoria. Separa el manifiesto provisional de admisión y distribución E3; no cambia código, catálogo ni motor.
+
+`sdd_reviewer` (GPT-6.1 Sol, alto), solo lectura, detectó un P2 de reglas: el texto inicial restringía por cupo también carta y fulguración, contrario a REG-014/016. Se corrigió para limitarlo a quema ordinaria de ficha/Atium y se añadió caso con cupo lleno. También se aclaró identidad nueva y ubicación de las dos copias entre mazo/mercado. Enlaces locales, anclas y diff comprobados; no se ejecutó Godot porque es solo contrato. Coordinador: especificación y memoria; un revisor independiente, ninguna dispensa de controles. Continúa la instrucción humana limitada de varios objetivos en este chat, registrada en tasks; tokens/coste no disponibles. Siguiente paso: implementar y probar el perfil Sobrevivir integrado antes de otra familia.
+
 ## Implementación del primer corte integrado de combate
 
 2026-12-01. Base publicada/local `3ffbb2853d0020748196190586146786f837c44c`, `main` limpia tras `fetch`. [Tarea](tasks.md#implementación-del-primer-corte-integrado-de-combate) · [contrato](integracion-combate-competitivo.md). R2 por autoridad, combate, identidad y restauración. El perfil nuevo extiende E2 mediante hooks de identidad, validación cerrada de mercado y primaria de compra; conserva E2 sin cambio de resultado. Un solo `GameEngine` y un solo estado reciben los 80 fixtures de mercado E2 más una copia de Soldado y otra de Brazo, promocionadas exclusivamente en memoria. Se vinculan los descriptores y huellas físicas ya cotejados; la habilidad pendiente de Defensor se sustituye en la copia de prueba por `rasgos.escudos` y un resolutor cerrado. El original y los borradores no se distribuyen.
