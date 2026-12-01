@@ -1,5 +1,7 @@
 # Documentación del proyecto
 
+[Lanzamonedas en perfil aislado](specs/011-competitivo-completo/lanzamonedas-perfil-aislado.md): aliado que observa acero quemado y puede derrotar directamente con Defensores y Esconderse; [pruebas y límites](specs/011-competitivo-completo/verification.md#lanzamonedas--perfil-aislado-con-defensores-y-esconderse). E3 continúa abierta.
+
 [Asesinar en perfil aislado](specs/011-competitivo-completo/asesinar-perfil-aislado.md): primaria de acero con Empujar opcional, derrota directa con Defensores y Esconderse; [pruebas y límites](specs/011-competitivo-completo/verification.md#asesinar--perfil-aislado-con-defensores-y-esconderse). E3 continúa abierta.
 
 [Esconderse en perfil aislado](specs/011-competitivo-completo/esconderse-perfil-aislado.md): reacción privada ante derrota de un aliado y [evidencia](specs/011-competitivo-completo/verification.md#esconderse--reacción-aislada-ante-derrota-de-aliado). No admite la carta al producto.

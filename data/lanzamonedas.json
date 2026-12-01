@@ -1,0 +1,88 @@
+{
+  "version_esquema": 5,
+  "id_catalogo": "mistborn_es_lanzamonedas_perfil_aislado",
+  "idioma": "es",
+  "fuentes": [
+    {
+      "id": "src_005_mercado_1",
+      "tipo": "carta_fisica",
+      "descripcion": "SRC-005, hoja española de mercado 1; copia local E3.1, cotejo humano E3.2 con otra huella",
+      "ruta": "res://evidencia_local/src_005/actual/mercado.1.png",
+      "url": null,
+      "sha256": "4988d13646fd6da47bf6241cb97a76dec6298741a9a043fbd1d92bce2d1644cc"
+    }
+  ],
+  "cartas": [
+    {
+      "id": "mercado_01_f02_derecha",
+      "nombre": "Lanzamonedas",
+      "tipo": "aliado",
+      "cantidad": 1,
+      "coste_compra": 5,
+      "texto_original": "[Texto original reservado; ensayo mecánico aislado sin admisión de distribución.]",
+      "resumen": {
+        "recurso": 0,
+        "ataque": 0
+      },
+      "metales": [
+        "acero"
+      ],
+      "ruta_imagen": null,
+      "fuentes": [
+        {
+          "id": "src_005_mercado_1",
+          "localizador": "mercado.1.png, fila 2 derecha; cotejo E3.2 lote 1"
+        }
+      ],
+      "revision": {
+        "estado": "borrador",
+        "idioma_verificado": true,
+        "dudas": [
+          "Ensayo competitivo cerrado. Admision, distribucion y modos con rival pendientes."
+        ]
+      },
+      "vinculos": [],
+      "rasgos": {
+        "escudos": 3
+      },
+      "habilidades": [
+        {
+          "id": "primaria_acero",
+          "momento": "metal_quemado",
+          "condicion": {
+            "op": "metales_quemados",
+            "metales": [
+              "acero"
+            ]
+          },
+          "limite_por_turno": 1,
+          "efectos": [
+            {
+              "op": "ganar",
+              "recurso": "ataque",
+              "cantidad": 2,
+              "objetivo": "propio"
+            }
+          ]
+        },
+        {
+          "id": "secundaria_acero",
+          "momento": "metal_quemado",
+          "condicion": {
+            "op": "metales_quemados",
+            "metales": [
+              "acero"
+            ]
+          },
+          "limite_por_turno": 1,
+          "efectos": [
+            {
+              "op": "pendiente",
+              "nota": "Tras la primaria, observar dos aceros quemados permite derrotar a un aliado rival; DEC-053/054. Sin asignar un pago propio al aliado."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

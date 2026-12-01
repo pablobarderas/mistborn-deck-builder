@@ -1,5 +1,7 @@
 # Estado actual
 
+El [perfil aislado de Lanzamonedas](specs/011-competitivo-completo/verification.md#lanzamonedas--perfil-aislado-con-defensores-y-esconderse) verifica en competitivo 2–4 sus umbrales de acero observado, 2 de combate y derrota directa con Defensores y Esconderse. Tras corregir entradas mal tipadas, pruebas y revisión independientes son favorables. Es un ensayo por ID; otros orígenes de acero, varios reactores, integración E3, admisión y distribución siguen pendientes.
+
 El [perfil aislado de Asesinar](specs/011-competitivo-completo/verification.md#asesinar--perfil-aislado-con-defensores-y-esconderse) verifica en competitivo 2–4 su primaria de acero, Empujar opcional con reposición y reciclado del Mercado, y derrota directa con Defensores y Esconderse. Tras corregir un fallo de reciclado, pruebas y revisión independientes son favorables. Es un ensayo por ID; uso como metal, varios reactores, integración E3, otros modos, admisión y distribución siguen pendientes.
 
 El [perfil aislado de Esconderse](specs/011-competitivo-completo/verification.md#esconderse--reacción-aislada-ante-derrota-de-aliado) verifica una ventana privada ante derrota de un aliado en 2–4 plazas, combate gastado, reataque y disparadores cerrados de derrota directa, incluida la continuación de Vorágine. Es un ensayo por ID con un reactor; integración E3, múltiples reactores, admisión y distribución siguen pendientes.

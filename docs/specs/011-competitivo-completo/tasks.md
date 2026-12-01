@@ -493,3 +493,15 @@ Plan: contrastar fuentes y registrar el contrato; ampliar un perfil cerrado de c
 Plan: contrastar el alcance con fuentes y operaciones existentes; fijar fixture y datos cerrados; implementar primaria, secundaria y reacción con servicios de autoridad; ejecutar prueba dirigida y regresiones de estado, motor, secuencias y catálogo; revisar diff, enlaces y fuentes. E3 y las puertas de admisión/distribución siguen abiertas.
 
 Estado: ASE-01–03 completados en alcance aislado, con pruebas y revisión independiente favorables tras corregir reciclado de Mercado. [Evidencia y traspaso](verification.md#asesinar--perfil-aislado-con-defensores-y-esconderse). E3 permanece abierta; siguiente lote propuesto Lanzamonedas por ID.
+
+## Lanzamonedas · perfil aislado con Defensores y Esconderse
+
+2026-12-01. Base publicada/local `3030dd6f280073269afda0116b21925b7d8184fc`, `main` limpia tras consultar GitHub. Objetivo: ensayar por ID `mercado_01_f02_derecha` la activación de Lanzamonedas y su derrota directa junto a Defensores y Esconderse, sin admitir la carta al producto. Riesgo R2 por observación de metales quemados, selección protegida, reacción privada, autoridad y restauración. Coordinador: contrato, integración, comprobaciones, memoria y publicación; `sdd_rules`: contraste de SRC-001/002/005 y REG sin edición; `sdd_developer`: datos, código, pruebas y despachador; `sdd_reviewer`: revisión final independiente sin edición. Máximo dos subagentes simultáneos, sin issue ni dispensa.
+
+- LAN-01. Descriptor borrador trazado a la hoja 1: aliado, una copia, coste 5, Defensa 3; dos activaciones sucesivas de acero.
+- LAN-02. Observar los aceros ya quemados globalmente por el titular, sin asignar un pago propio al aliado: el primer umbral concede 2 de combate; el segundo, solo después de la primaria, derrota directamente a un aliado rival elegible según DEC-053, con ventana de Esconderse según DEC-054. La derrota directa no consume combate. Distinguir al aliado Lanzamonedas en juego de una acción jugada desde la mano.
+- LAN-03. Rechazo atómico, privacidad, recibos, reenvío y restauración en 2–4 plazas; pruebas dirigidas y regresiones afectadas, revisión independiente.
+
+Plan: contrastar fuentes y operaciones actuales; fijar contrato y fixture cerrado; implementar activaciones y reacción por autoridad; ejecutar prueba dirigida y regresiones de estado, motor, secuencias, catálogo, Asesinar y Esconderse cuando afectadas; revisar diff, enlaces y fuentes. E3 y admisión/distribución siguen abiertas.
+
+Estado: LAN-01–03 completados solo en el perfil aislado. Prueba dirigida y regresiones favorables, revisión independiente favorable tras corregir dos entradas mal tipadas que rompían el rechazo atómico y la restauración. [Evidencia y traspaso](verification.md#lanzamonedas--perfil-aislado-con-defensores-y-esconderse). E3 permanece abierta; siguiente lote propuesto: Brazo de peltre por ID para ampliar Defensores y aliados que observan metal quemado.
