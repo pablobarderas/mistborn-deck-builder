@@ -1,5 +1,11 @@
 # E3.1 — Verificación y traspaso
 
+## Contrato del primer corte integrado de combate
+
+2026-12-01. Base publicada/local `7c545114f741fd3844ad52a3a152b4c9f4336060`, `main` limpia tras `fetch`. [Tarea](tasks.md#contrato-del-primer-corte-integrado-de-combate) · [contrato](integracion-combate-competitivo.md). R2 documental por arquitectura de autoridad y reglas de combate. Se delimitó una ruta local E2 + Soldado/Brazo con estado único, fuentes de peltre alcanzables, protección, Target, ciclo y victoria por último superviviente 2–4. El contrato identifica que E2 rechaza un manifiesto con aliados reales y que los perfiles aislados no forman una partida integrada. No cambia código, datos ni admisión; la implementación es posterior.
+
+`sdd_reviewer` (GPT-6.1 Sol, alto), solo lectura, detectó tres precisiones: DUD-006 ya estaba resuelta por DEC-032, faltaban orígenes de peltre y «final de prueba» era ambiguo. Se corrigieron y se revisó el delta. Enlaces locales y anclas del contrato comprobados; diff sin errores de formato. Sin pruebas Godot por ser solo contrato. Coordinador: especificación, comprobación y memoria; un revisor independiente, ninguna delegación de implementación ni dispensa de controles. La instrucción humana de continuar en este chat dispensa solo la frontera de una entrega por sesión, registrada en la tarea. Tokens/coste no disponibles. Siguiente paso: implementar el corte con perfil/versionado propios y pruebas 2–4, conservando E2 y las puertas A1–A6 abiertas.
+
 ## Auditoría de transición de Target heredada
 
 2026-12-01. Base publicada/local `85eba0cb2421c61ea3276b904711a8ebc6315e86`, rama `main`, árbol inicial limpio tras `fetch`. [Tarea](tasks.md#auditoría-de-transición-de-target-heredada), R2. SRC-001 p. 16, SRC-002 «Combat», REG-040/041 y el contrato SOLBRA sustentan que, si el atacante toma Target tras eliminar al portador, la reserva asignada debe ser íntegra. No se introduce una decisión nueva.

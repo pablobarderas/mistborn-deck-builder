@@ -1,5 +1,7 @@
 # Backlog por fases
 
+- E3, primer corte integrado de combate, R2 documental: contrato E2 + Soldado/Brazo revisado; implementación funcional pendiente. [Tarea](../specs/011-competitivo-completo/tasks.md#contrato-del-primer-corte-integrado-de-combate) · [Contrato](../specs/011-competitivo-completo/integracion-combate-competitivo.md) · [Evidencia](../specs/011-competitivo-completo/verification.md#contrato-del-primer-corte-integrado-de-combate). Sin issue ni admisión.
+
 - E3, auditoría de Target heredado, R2: Soldado, Brazo, E2 y Nube corregidos; Soldado+Brazo ya protegido. Ocho suites y revisión independiente favorables. [Tarea](../specs/011-competitivo-completo/tasks.md#auditoría-de-transición-de-target-heredada) · [Evidencia](../specs/011-competitivo-completo/verification.md#auditoría-de-transición-de-target-heredada). Sin issue ni admisión; siguiente lote, integración de familia de combate.
 
 - E3, Soldado y Brazo de peltre juntos, R2: dos Defensores reales en perfil aislado 2–4 y activaciones individuales tras una quema. Prueba dirigida, cinco regresiones y revisión independiente favorables tras corregir transición de Target solo en este perfil. [Contrato](../specs/011-competitivo-completo/soldado-brazo-perfil-aislado.md) · [Tarea](../specs/011-competitivo-completo/tasks.md#soldado-y-brazo-de-peltre--dos-defensores-reales-aislados) · [Evidencia](../specs/011-competitivo-completo/verification.md#soldado-y-brazo-de-peltre--dos-defensores-reales-aislados). Sin admisión ni issue; auditar perfiles anteriores.

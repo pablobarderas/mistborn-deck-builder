@@ -8,6 +8,16 @@ Aceptación: identificar los resolutores afectados; rechazar atómicamente la el
 
 Estado: guardias añadidas a Soldado, Brazo, E2 y Nube de cobre; Soldado+Brazo ya las tenía. La revisión detectó y reprodujo la vía de Nube antes de corregirla. Pruebas y revisión favorables; [evidencia](verification.md#auditoría-de-transición-de-target-heredada). E3 y sus puertas de integración, admisión y distribución permanecen abiertas.
 
+## Contrato del primer corte integrado de combate
+
+2026-12-01. Base publicada/local `7c545114f741fd3844ad52a3a152b4c9f4336060`, `main` limpia tras `fetch`. Encargo humano vigente: continuar con el siguiente objetivo en este mismo chat tras cerrar el anterior, hasta el límite de tokens. Dispensa explícita y limitada de la regla «un objetivo por sesión principal» de AGENTS y [sesiones y traspaso](../../gestion/agentes-sdd.md#sesiones-y-traspaso); se mantienen recuperación, fuentes, pruebas, revisión y publicación por entrega. No se extiende a futuros chats.
+
+Objetivo documental verificable: fijar un primer corte ejecutable que una la partida local competitiva de E2 con Soldado y Brazo de peltre sobre una sola autoridad, sin confundirlo con la admisión del catálogo E3. Riesgo R2 por arquitectura de estado, reglas de combate, identidad y privacidad. Coordinador: contrato, fuentes, memoria y publicación; `sdd_reviewer`: revisión independiente de solo lectura. Sin issue.
+
+Aceptación: (1) el contrato distingue lo ya probado de lo propuesto; (2) identifica estado/autoridad, IDs, límites de contenido y dependencia del candidato; (3) fija acciones y rutas positivas/adversas para 2–4 plazas, Target, peltre, limpieza, restauración y privacidad; (4) lista pruebas y puertas que aún bloquean E3; (5) enlaces locales, coherencia documental y revisión independiente favorables. Plan: contrastar E2, perfiles de Defensor, auditoría de Target y lote E3; redactar el corte y los pasos de implementación; comprobar enlaces y diff; solicitar revisión; actualizar memoria. [Contrato](integracion-combate-competitivo.md).
+
+Estado: contrato redactado y revisado, con correcciones de fuentes, orígenes de peltre y final verificable. [Evidencia](verification.md#contrato-del-primer-corte-integrado-de-combate). La implementación funcional es el siguiente objetivo y sigue pendiente.
+
 ## Inventario E3.1
 
 2026-11-24. Recuperación: `main`, HEAD y `origin/main` en `5cb60011410d855304a0c2616487cee92a91aada`, árbol limpio tras `fetch`. E2 está publicada; E1 conserva el cotejo humano pendiente. Objetivo acotado por esa dependencia: registrar los 65 diseños y 82 copias del mercado con ID estable, localizador y huella de fuente local, sin transcribir efectos ni admitir cartas al producto.

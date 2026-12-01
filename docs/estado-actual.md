@@ -1,5 +1,7 @@
 # Estado actual
 
+El [contrato propuesto del primer corte integrado de combate](specs/011-competitivo-completo/integracion-combate-competitivo.md) define una sola autoridad para enlazar turnos E2 con Soldado y Brazo de peltre, más pruebas 2–4 de peltre, Target, ciclo, restauración y victoria. Revisado documentalmente; aún no implementado ni admitido al candidato E3.
+
 La [auditoría de Target heredado](specs/011-competitivo-completo/verification.md#auditoría-de-transición-de-target-heredada) cerró la vía de asignación parcial al elegir al atacante como nuevo portador en Soldado, Brazo, E2 y Nube de cobre; Soldado+Brazo ya la protegía. Ocho suites dirigidas y de regresión pasaron, con revisión independiente favorable tras reproducir y corregir un fallo en Nube. E3, admisión y distribución permanecen abiertas.
 
 El [ensayo conjunto de Soldado y Brazo de peltre](specs/011-competitivo-completo/verification.md#soldado-y-brazo-de-peltre--dos-defensores-reales-aislados) verifica dos Defensores reales con defensas 2/3 y activaciones independientes +1/+2 tras una quema de peltre en competitivo 2–4. La dirigida y cinco regresiones pasaron; revisión independiente favorable tras corregir en este perfil una transición de Target que aceptaba daño parcial. El mismo riesgo en perfiles anteriores queda pendiente de auditoría. E3, admisión y distribución siguen abiertas.
