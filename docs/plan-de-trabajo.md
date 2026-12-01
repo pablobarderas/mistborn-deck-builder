@@ -1,5 +1,7 @@
 # Plan de trabajo por fases
 
+El [perfil combinado de Brazo de peltre y Esconderse](specs/011-competitivo-completo/verification.md#brazo-de-peltre-y-esconderse--combate-ordinario-aislado) verifica el rescate ante combate ordinario sin devolver el pago y conserva la protección del Defensor salvado. Próximo lote E3: seleccionar otra interacción/familia pendiente de la matriz o integrar una familia ya verificada con el candidato. Múltiples reactores y el reparto automático de Target propio entre varios Defensores siguen sin contrato; la admisión y distribución permanecen pendientes.
+
 El [perfil aislado de Brazo de peltre](specs/011-competitivo-completo/verification.md#brazo-de-peltre--perfil-aislado-de-defensor) ensaya Defensor permanente y peltre observado, con pruebas y revisión independientes favorables. Próximo lote propuesto E3: Esconderse ante la derrota de Brazo de peltre en combate ordinario. El orden de Target propio con varios Defensores sigue sin resolver; integración, admisión y distribución siguen pendientes.
 
 El [perfil aislado de Lanzamonedas](specs/011-competitivo-completo/verification.md#lanzamonedas--perfil-aislado-con-defensores-y-esconderse) cubre el aliado que observa acero quemado, incluso antes de entrar, y la derrota directa con Defensores y Esconderse. Brazo de peltre ya tiene un ensayo separado; varios reactores, Target propio con varios Defensores, integración, admisión y distribución siguen pendientes.

@@ -517,3 +517,15 @@ Estado: LAN-01–03 completados solo en el perfil aislado. Prueba dirigida y reg
 Plan: contrastar fuentes y contratos de Soldado/varios Defensores; fijar descriptor y fixture cerrado; implementar por autoridad con identificación de instancia; ejecutar prueba dirigida y regresiones de estado, motor, secuencias, catálogo y combate afectadas; revisar diff, fuentes y enlaces; actualizar memoria y publicar solo al cierre satisfactorio. E3 y admisión/distribución siguen abiertas.
 
 Estado: BRA-01–03 completados solo en el perfil aislado. Pruebas y revisión independiente favorables tras corregir portabilidad LF/CRLF del descriptor. [Evidencia y traspaso](verification.md#brazo-de-peltre--perfil-aislado-de-defensor). E3 permanece abierta; siguiente lote propuesto: Esconderse ante derrota de Brazo de peltre en combate ordinario. El orden de Target propio con varios Defensores sigue pendiente de contrato.
+
+## Brazo de peltre y Esconderse · combate ordinario aislado
+
+2026-12-01. Base publicada/local `1eefbb3d87051a9168593e38125f3b171e5bd6b4`, `main` limpia tras consultar GitHub. Objetivo: ejecutar conjuntamente los dos perfiles ya cotejados cuando un ataque ordinario derrota a Brazo de peltre, sin admitir cartas al candidato E3. [Contrato](brazo-esconderse-perfil-aislado.md). Riesgo R2 por defensa, pago irreversible de combate, reacción privada, autoridad y restauración. Coordinador: contrato, integración, memoria y publicación; `sdd_rules`: contraste de SRC-001/002/005 y DEC-054 sin edición; `sdd_developer`: código y pruebas del perfil aislado y despachador; `sdd_reviewer`: revisión final independiente sin edición. Sin issue ni dispensa.
+
+- BRAESC-01. Con Brazo en juego como Defensor, ataque legal con Defensa 3 y combate suficiente abre una ventana privada de Esconderse antes del traslado. Uso salva Brazo y descarta Esconderse; omisión derrota Brazo. El combate ya pagado permanece gastado en ambos casos. El Defensor continúa protegiendo si se salva; otro ataque exige nuevo pago.
+- BRAESC-02. Verificar 2–4 plazas, único reactor elegible, propietario propio o tercero, protección de otro aliado y rechazo de ataque ilegal. Admitir ataque explícito contra un Defensor con cualquier portador de Target; rechazar el reparto automático de Target propio entre varios Defensores. No decidir prioridad entre varios reactores.
+- BRAESC-03. Rechazo atómico, privacidad, revisión, RNG, recibos, reenvío y restauración antes y después de la reacción; pruebas dirigidas y regresiones afectadas, revisión independiente.
+
+Plan: reutilizar las definiciones y operaciones cerradas de ambos ensayos sin modificar E2 ni el catálogo de producto; agregar perfil propio y pruebas. Contrastar fuentes, ejecutar Godot e inspeccionar diff y enlaces. El cierre exige los tres criterios y revisión favorable. E3, admisión y distribución permanecen abiertos.
+
+Estado: BRAESC-01–03 completados solo en el perfil aislado, con prueba dirigida, cinco regresiones y revisión independiente favorable. [Evidencia y traspaso](verification.md#brazo-de-peltre-y-esconderse--combate-ordinario-aislado). E3 permanece abierta.

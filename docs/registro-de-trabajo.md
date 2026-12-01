@@ -1,5 +1,7 @@
 # Registro de trabajo
 
+- 2026-12-01. E3: Brazo de peltre y Esconderse juntos en perfil aislado de combate ordinario. Dirigida Godot 4.7.2 con 1115 comprobaciones y cinco regresiones correctas; revisión independiente alternativa favorable tras límite del revisor Sol. Reacción, gasto, privacidad y restauración probados. Integración, varios reactores y admisión pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#brazo-de-peltre-y-esconderse--combate-ordinario-aislado).
+
 - 2026-12-01. E3: Brazo de peltre por ID en perfil aislado competitivo, Defensor permanente Defensa 3 y 2 combate al observar peltre quemado. Godot 4.7.2: 675 comprobaciones dirigidas tanto LF como CRLF y siete regresiones correctas; revisión independiente favorable tras corregir portabilidad del descriptor. Reacciones, integración y admisión pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#brazo-de-peltre--perfil-aislado-de-defensor).
 
 - 2026-12-01. E3: Lanzamonedas por ID en perfil aislado competitivo, con dos umbrales observados de acero, Defensores y Esconderse. Godot 4.7.2: 885 comprobaciones dirigidas, siete regresiones e importación correctas; revisión independiente favorable tras corregir rechazo/restauración con tipos inválidos. Brazo de peltre, integración y admisión pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#lanzamonedas--perfil-aislado-con-defensores-y-esconderse).
