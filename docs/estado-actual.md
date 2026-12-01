@@ -1,5 +1,7 @@
 # Estado actual
 
+El [ensayo conjunto de Soldado y Brazo de peltre](specs/011-competitivo-completo/verification.md#soldado-y-brazo-de-peltre--dos-defensores-reales-aislados) verifica dos Defensores reales con defensas 2/3 y activaciones independientes +1/+2 tras una quema de peltre en competitivo 2–4. La dirigida y cinco regresiones pasaron; revisión independiente favorable tras corregir en este perfil una transición de Target que aceptaba daño parcial. El mismo riesgo en perfiles anteriores queda pendiente de auditoría. E3, admisión y distribución siguen abiertas.
+
 El [ensayo conjunto de Brazo de peltre y Esconderse](specs/011-competitivo-completo/verification.md#brazo-de-peltre-y-esconderse--combate-ordinario-aislado) verifica en competitivo 2–4 el ataque ordinario a Brazo como Defensor, gasto de combate, rescate privado y nuevo ataque, con restauración y rechazos. La dirigida y cinco regresiones pasaron; revisión independiente favorable. Es un perfil aislado: varios reactores, integración E3, admisión y distribución siguen pendientes.
 
 El [perfil aislado de Brazo de peltre](specs/011-competitivo-completo/verification.md#brazo-de-peltre--perfil-aislado-de-defensor) verifica en competitivo 2–4 su Defensor permanente de Defensa 3 y la activación de 2 de combate al observar peltre quemado. La prueba dirigida pasó con descriptores LF y CRLF y siete regresiones; revisión independiente favorable. Es un ensayo por ID; reacciones, otros orígenes de peltre, integración E3, admisión y distribución siguen pendientes.

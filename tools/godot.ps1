@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('run', 'editor', 'import', 'test', 'preview', 'network', 'test-network', 'preview-network', 'board', 'preview-board', 'preview-local', 'test-catalog', 'test-initial-content', 'test-initial-play', 'test-local-competitive', 'test-missions', 'test-perseguir', 'test-state', 'test-engine', 'test-setup', 'test-cycle', 'test-cleanup', 'test-sequence', 'test-deferred', 'test-set-aside', 'test-finalization', 'test-integrated-trial', 'test-funding', 'test-training', 'test-start', 'test-mission-advance', 'test-permanents', 'test-m8', 'test-m1', 'test-m2', 'test-integrated-missions', 'test-infiltrarse', 'test-sobrevivir', 'test-soldado', 'test-brazo-peltre', 'test-brazo-esconderse', 'test-nube-cobre', 'test-esconderse', 'test-lanzamonedas', 'test-asesinar', 'test-perseguir-play', 'build-runtime-catalog', 'test-runtime-catalog', 'test-runtime-authoring')]
+    [ValidateSet('run', 'editor', 'import', 'test', 'preview', 'network', 'test-network', 'preview-network', 'board', 'preview-board', 'preview-local', 'test-catalog', 'test-initial-content', 'test-initial-play', 'test-local-competitive', 'test-missions', 'test-perseguir', 'test-state', 'test-engine', 'test-setup', 'test-cycle', 'test-cleanup', 'test-sequence', 'test-deferred', 'test-set-aside', 'test-finalization', 'test-integrated-trial', 'test-funding', 'test-training', 'test-start', 'test-mission-advance', 'test-permanents', 'test-m8', 'test-m1', 'test-m2', 'test-integrated-missions', 'test-infiltrarse', 'test-sobrevivir', 'test-soldado', 'test-brazo-peltre', 'test-soldado-brazo', 'test-brazo-esconderse', 'test-nube-cobre', 'test-esconderse', 'test-lanzamonedas', 'test-asesinar', 'test-perseguir-play', 'build-runtime-catalog', 'test-runtime-catalog', 'test-runtime-authoring')]
     [string]$Action = 'run',
     [string]$GodotPath = $env:GODOT_BIN
 )
@@ -58,7 +58,7 @@ function Invoke-ProjectGodot {
     if ($engineText -match '(?m)^SCRIPT ERROR:') {
         throw "Godot contiene errores de script en '$LogName', aunque su proceso haya devuelto codigo 0."
     }
-    if ($LogName -in @('import', 'test-initial-content', 'test-initial-play', 'test-local-competitive', 'test-state', 'test-engine', 'test-setup', 'test-cycle', 'test-cleanup', 'test-sequence', 'test-deferred', 'test-set-aside', 'test-finalization', 'test-integrated-trial', 'test-funding', 'test-training', 'test-start', 'test-mission-advance', 'test-permanents', 'test-m8', 'test-m1', 'test-m2', 'test-integrated-missions', 'test-infiltrarse', 'test-sobrevivir', 'test-soldado', 'test-brazo-peltre', 'test-brazo-esconderse', 'test-nube-cobre', 'test-esconderse', 'test-lanzamonedas', 'test-asesinar', 'test-perseguir-play', 'build-runtime-catalog', 'test-runtime-catalog', 'test-runtime-authoring') -and ($engineText -match '(?m)^(SCRIPT ERROR|ERROR):')) {
+    if ($LogName -in @('import', 'test-initial-content', 'test-initial-play', 'test-local-competitive', 'test-state', 'test-engine', 'test-setup', 'test-cycle', 'test-cleanup', 'test-sequence', 'test-deferred', 'test-set-aside', 'test-finalization', 'test-integrated-trial', 'test-funding', 'test-training', 'test-start', 'test-mission-advance', 'test-permanents', 'test-m8', 'test-m1', 'test-m2', 'test-integrated-missions', 'test-infiltrarse', 'test-sobrevivir', 'test-soldado', 'test-brazo-peltre', 'test-soldado-brazo', 'test-brazo-esconderse', 'test-nube-cobre', 'test-esconderse', 'test-lanzamonedas', 'test-asesinar', 'test-perseguir-play', 'build-runtime-catalog', 'test-runtime-catalog', 'test-runtime-authoring') -and ($engineText -match '(?m)^(SCRIPT ERROR|ERROR):')) {
         throw "La accion $LogName contiene errores. Revisa tmp/godot/$LogName.log."
     }
     foreach ($marker in @{ 'build-runtime-catalog' = 'P08_RUNTIME_BUILD_OK'; 'test-runtime-catalog' = 'P08_RUNTIME_CATALOG_OK'; 'test-runtime-authoring' = 'P08_RUNTIME_AUTHORING_OK' }.GetEnumerator()) {
@@ -141,6 +141,7 @@ function Invoke-ProjectGodot {
     if ($LogName -eq 'test-esconderse' -and $engineText -notmatch 'E3_ESCONDERSE_OK') { throw 'Esconderse no alcanzo su marca final.' }
     if ($LogName -eq 'test-nube-cobre' -and $engineText -notmatch 'E3_NUBE_COBRE_OK') { throw 'Nube de cobre no alcanzo su marca final.' }
     if ($LogName -eq 'test-brazo-esconderse' -and $engineText -notmatch 'E3_BRAZO_ESCONDERSE_OK') { throw 'El ensayo combinado no alcanzo su marca final.' }
+    if ($LogName -eq 'test-soldado-brazo' -and $engineText -notmatch 'E3_SOLDADO_BRAZO_OK') { throw 'Soldado y Brazo no alcanzaron su marca final.' }
     if ($LogName -eq 'test-brazo-peltre' -and $engineText -notmatch 'E3_BRAZO_PELTRE_OK') { throw 'Brazo de peltre no alcanzo su marca final.' }
     if ($LogName -eq 'test-soldado' -and $engineText -notmatch 'E3_SOLDADO_OK') { throw 'Soldado no alcanzo su marca final.' }
     if ($LogName -eq 'test-sobrevivir' -and $engineText -notmatch 'E3_SOBREVIVIR_OK') { throw 'Sobrevivir no alcanzo su marca final.' }
@@ -171,7 +172,7 @@ function Invoke-ProjectGodot {
     }
 }
 
-if ($Action -in @('run', 'import', 'test', 'preview', 'network', 'test-network', 'preview-network', 'board', 'preview-board', 'test-catalog', 'test-initial-content', 'test-initial-play', 'test-local-competitive', 'test-missions', 'test-perseguir', 'test-state', 'test-engine', 'test-setup', 'test-cycle', 'test-cleanup', 'test-sequence', 'test-deferred', 'test-set-aside', 'test-finalization', 'test-integrated-trial', 'test-funding', 'test-training', 'test-start', 'test-mission-advance', 'test-permanents', 'test-m8', 'test-m1', 'test-m2', 'test-integrated-missions', 'test-infiltrarse', 'test-sobrevivir', 'test-soldado', 'test-brazo-peltre', 'test-brazo-esconderse', 'test-nube-cobre', 'test-esconderse', 'test-lanzamonedas', 'test-asesinar', 'test-perseguir-play', 'build-runtime-catalog', 'test-runtime-catalog', 'test-runtime-authoring')) {
+if ($Action -in @('run', 'import', 'test', 'preview', 'network', 'test-network', 'preview-network', 'board', 'preview-board', 'test-catalog', 'test-initial-content', 'test-initial-play', 'test-local-competitive', 'test-missions', 'test-perseguir', 'test-state', 'test-engine', 'test-setup', 'test-cycle', 'test-cleanup', 'test-sequence', 'test-deferred', 'test-set-aside', 'test-finalization', 'test-integrated-trial', 'test-funding', 'test-training', 'test-start', 'test-mission-advance', 'test-permanents', 'test-m8', 'test-m1', 'test-m2', 'test-integrated-missions', 'test-infiltrarse', 'test-sobrevivir', 'test-soldado', 'test-brazo-peltre', 'test-soldado-brazo', 'test-brazo-esconderse', 'test-nube-cobre', 'test-esconderse', 'test-lanzamonedas', 'test-asesinar', 'test-perseguir-play', 'build-runtime-catalog', 'test-runtime-catalog', 'test-runtime-authoring')) {
     Invoke-ProjectGodot -EngineArguments @('--headless', '--editor', '--import') -LogName 'import'
 }
 switch ($Action) {
@@ -207,6 +208,7 @@ switch ($Action) {
     'test-esconderse' { Invoke-ProjectGodot -EngineArguments @('--headless', '--script', 'res://tests/esconderse_test.gd') -LogName 'test-esconderse' }
     'test-nube-cobre' { Invoke-ProjectGodot -EngineArguments @('--headless', '--script', 'res://tests/nube_cobre_test.gd') -LogName 'test-nube-cobre' }
     'test-brazo-esconderse' { Invoke-ProjectGodot -EngineArguments @('--headless', '--script', 'res://tests/brazo_esconderse_test.gd') -LogName 'test-brazo-esconderse' }
+    'test-soldado-brazo' { Invoke-ProjectGodot -EngineArguments @('--headless', '--script', 'res://tests/soldado_brazo_test.gd') -LogName 'test-soldado-brazo' }
     'test-brazo-peltre' { Invoke-ProjectGodot -EngineArguments @('--headless', '--script', 'res://tests/brazo_peltre_test.gd') -LogName 'test-brazo-peltre' }
     'test-soldado' { Invoke-ProjectGodot -EngineArguments @('--headless', '--script', 'res://tests/soldado_test.gd') -LogName 'test-soldado' }
     'test-sobrevivir' { Invoke-ProjectGodot -EngineArguments @('--headless', '--script', 'res://tests/sobrevivir_test.gd') -LogName 'test-sobrevivir' }
