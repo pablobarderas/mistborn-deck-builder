@@ -122,6 +122,8 @@ static func apply(s: Dictionary, actor: String, kind: String, payload: Dictionar
 			elif not choices.is_empty() and choices[0] in ids:
 				s.target_id = choices.pop_front()
 				if s.target_id == actor:
+					if amount != p.turn_resources.ataque:
+						return "accion_ilegal"
 					if ambiguous_branches(s, actor, remaining):
 						return "accion_ilegal"
 					for rival: String in ids:

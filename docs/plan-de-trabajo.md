@@ -1,5 +1,7 @@
 # Plan de trabajo por fases
 
+La [auditoría de transición de Target heredada](specs/011-competitivo-completo/verification.md#auditoría-de-transición-de-target-heredada) corrigió cuatro resolutores y verificó los cinco ofensivos. Siguiente lote E3: conectar una familia de combate ya probada con el candidato integrado y demostrar una ruta completa sin promover todavía contenido no admitido. Persisten las puertas de admisión y distribución.
+
 El [perfil combinado de Soldado y Brazo de peltre](specs/011-competitivo-completo/verification.md#soldado-y-brazo-de-peltre--dos-defensores-reales-aislados) verifica dos Defensores por ID y sus activaciones tras una quema. Próximo lote E3: auditar la transición de Target tras eliminar al portador en los perfiles de combate heredados y corregir los afectados antes de reutilizarlos en el candidato. El orden automático de varios Defensores con Target propio, integración, admisión y distribución siguen pendientes.
 
 El [perfil combinado de Brazo de peltre y Esconderse](specs/011-competitivo-completo/verification.md#brazo-de-peltre-y-esconderse--combate-ordinario-aislado) verifica el rescate ante combate ordinario sin devolver el pago y conserva la protección del Defensor salvado. Múltiples reactores y el reparto automático de Target propio entre varios Defensores siguen sin contrato; la admisión y distribución permanecen pendientes.

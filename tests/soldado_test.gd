@@ -32,6 +32,18 @@ func make(count: int = 3, owner: String = "p2", target: Variant = "p2", in_hand:
 	check(e.prepare_match("soldado_test", count, owner, target, in_hand, scenario, multiple_defenders).ok, "SOLD-02 escenario preparado")
 	return e
 
+func test_target_transition() -> void:
+	for count: int in [4]:
+		var e: Play = make(count, "p2", "p3", false, "final")
+		check(act(e, "entrar_combate").ok, "TARGET-01 combate preparado")
+		for amount: int in [3, 4]:
+			reject(e, intent(e, "resolver_combate", {"damage": amount, "target_order": ["p1"]}))
+		var copy: Play = Play.new()
+		check(copy.restore_match("soldado_test", Source.new(e.export_authority_entry())).ok, "TARGET-01 rechazo restaurable")
+		check(act(e, "resolver_combate", {"damage": 30, "target_order": ["p1"]}).ok, "TARGET-01 reserva íntegra legal")
+	var three: Play = make(3, "p2", "p3", false, "final")
+	check(act(three, "entrar_combate").ok and act(three, "resolver_combate", {"damage": 3, "target_order": []}).ok and three.get_authority_snapshot().target_id == null, "TARGET-01 sin relevo con dos supervivientes")
+
 func intent(e: Play, kind: String, payload: Dictionary = {}, id: String = "") -> Dictionary:
 	var s: Dictionary = e.get_authority_snapshot()
 	return {"version_accion": 1, "match_id": s.match_id, "action_id": id if not id.is_empty() else "a%d" % s.revision, "expected_revision": s.revision, "tipo": kind, "payload": payload}
@@ -142,6 +154,7 @@ func test_multiple_defenders() -> void:
 	check(not Play.new().restore_match("soldado_test", source).ok and source.calls == 1, "DEF2-03 entrada v1 adulterada no activa fallback")
 
 func _initialize() -> void:
+	test_target_transition()
 	test_multiple_defenders()
 	var doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/soldado.json"))
 	check(Catalog.new().validate(doc).ok, "SOLD-01 descriptor borrador válido")

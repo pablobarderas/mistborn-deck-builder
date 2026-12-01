@@ -1,5 +1,15 @@
 # E3.1 — Registro trazable del mercado competitivo
 
+## Auditoría de transición de Target heredada
+
+2026-12-01. Base publicada y local `85eba0cb2421c61ea3276b904711a8ebc6315e86`, rama `main`, árbol limpio tras `fetch`. Objetivo: cerrar en los perfiles de combate heredados la vía por la que una asignación parcial pasa Target al atacante tras eliminar al portador y elude el reparto del remanente. Riesgo R2 por resultado de combate, autoridad y restauración. Fuentes: SRC-001 p. 16, SRC-002 «Combat», REG-040/041 y el contrato SOLBRA ya revisado. Sin nueva decisión de reglas.
+
+Aceptación: identificar los resolutores afectados; rechazar atómicamente la elección de Target propio tras una asignación parcial; conservar el reparto íntegro cuando la asignación consume la reserva y el cierre legal de los demás casos. Verificar 3/4 plazas, rechazo, reenvío/restauración y regresiones afectadas. Plan: auditar rutas; aplicar la misma guardia del perfil nuevo a los resolutores heredados; añadir casos dirigidos; probar, revisar diff y pedir revisión independiente del resultado final. Coordinador: código, pruebas e integración. `sdd_reviewer`: revisión de solo lectura. Sin dispensa ni issue.
+
+Estado: guardias añadidas a Soldado, Brazo, E2 y Nube de cobre; Soldado+Brazo ya las tenía. La revisión detectó y reprodujo la vía de Nube antes de corregirla. Pruebas y revisión favorables; [evidencia](verification.md#auditoría-de-transición-de-target-heredada). E3 y sus puertas de integración, admisión y distribución permanecen abiertas.
+
+## Inventario E3.1
+
 2026-11-24. Recuperación: `main`, HEAD y `origin/main` en `5cb60011410d855304a0c2616487cee92a91aada`, árbol limpio tras `fetch`. E2 está publicada; E1 conserva el cotejo humano pendiente. Objetivo acotado por esa dependencia: registrar los 65 diseños y 82 copias del mercado con ID estable, localizador y huella de fuente local, sin transcribir efectos ni admitir cartas al producto.
 
 Riesgo R2: el registro será entrada del futuro manifiesto y un recuento o vínculo erróneo puede contaminar la partida. Responsable de registro, herramienta y memoria: coordinador. Revisión independiente obligatoria, solo lectura, tras la implementación. Ninguna dispensa.

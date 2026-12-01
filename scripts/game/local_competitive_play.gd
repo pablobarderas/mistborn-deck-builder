@@ -486,6 +486,8 @@ func _combat(candidate: Dictionary, owner: String, payload: Dictionary, _rng: Ra
 				candidate.target_id = choices.pop_front()
 				# Elegirse a sí mismo cambia el remanente a daño a todos los rivales.
 				if candidate.target_id == owner:
+					if payload.damage != player.turn_resources.ataque:
+						return "accion_ilegal"
 					for id: String in alive:
 						if id != owner:
 							_damage(candidate, id, remaining)

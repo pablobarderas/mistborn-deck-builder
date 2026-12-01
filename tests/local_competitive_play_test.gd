@@ -53,6 +53,7 @@ func _run() -> void:
 	_target_game(3)
 	print("E2_STAGE target4")
 	_target_game(4)
+	_target_transition_guard()
 	_expect(primaries.size() == 16, "Las dieciséis primarias se ejecutan jugando turnos legales.")
 	_expect(signatures.size() == 4, "Las cuatro firmas de personaje se activan.")
 	_expect(saw_ii and saw_iii and saw_recycle and saw_market_recycle and saw_flare and saw_card_fuel and saw_refresh and saw_target, "Rutas II/III, reciclaje, fulguración, combustible, refresco y Target alcanzadas.")
@@ -509,6 +510,17 @@ func _target_game(count: int) -> void:
 		_send(engine, Play.CLEANUP_ACTION, {"turn_number": state.turn.number})
 	_expect(engine.get_authority_snapshot().lifecycle == "finalizada", "Partida Target %dp alcanza último superviviente." % count)
 	_restore(engine)
+
+
+func _target_transition_guard() -> void:
+	for count: int in [4]:
+		var engine: RefCounted = _engine(count)
+		var state: Dictionary = engine.get_authority_snapshot()
+		state.turn.phase = "combate"
+		state.target_id = "p2"
+		state.players[0].turn_resources.ataque = 5
+		state.players[1].health = 1
+		_expect(engine._combat(state, "p1", {"damage": 1, "target_order": ["p1"], "pass_target_id": null}, null) == "accion_ilegal", "Target propio tras portador exige reserva completa %dp." % count)
 
 
 func _expect(condition: bool, message: String) -> void:

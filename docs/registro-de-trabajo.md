@@ -1,5 +1,7 @@
 # Registro de trabajo
 
+- 2026-12-01. E3: auditada la transición de Target tras eliminar al portador. Cuatro perfiles heredados corregidos y quinto ya protegido; ocho suites Godot aprobadas. Revisión independiente detectó y verificó la corrección de Nube. Integración, admisión y distribución pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#auditoría-de-transición-de-target-heredada).
+
 - 2026-12-01. E3: Soldado y Brazo de peltre juntos en perfil aislado competitivo 2–4, con dos Defensores y activaciones individuales tras una quema. Godot 4.7.2: 1074 comprobaciones dirigidas y cinco regresiones correctas; revisión independiente favorable tras corregir una transición de Target en el perfil nuevo. Perfiles anteriores pendientes de auditoría; candidato E3, admisión y distribución pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#soldado-y-brazo-de-peltre--dos-defensores-reales-aislados).
 
 - 2026-12-01. E3: Brazo de peltre y Esconderse juntos en perfil aislado de combate ordinario. Dirigida Godot 4.7.2 con 1115 comprobaciones y cinco regresiones correctas; revisión independiente alternativa favorable tras límite del revisor Sol. Reacción, gasto, privacidad y restauración probados. Integración, varios reactores y admisión pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#brazo-de-peltre-y-esconderse--combate-ordinario-aislado).

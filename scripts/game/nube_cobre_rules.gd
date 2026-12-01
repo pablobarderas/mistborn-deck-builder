@@ -40,6 +40,8 @@ static func apply(s: Dictionary, actor: String, kind: String, payload: Dictionar
 			return "accion_ilegal"
 		if payload.target_id not in Combat.alive(s):
 			return "eleccion_invalida"
+		if payload.target_id == actor and Combat.player(s, actor).turn_resources.ataque != 0:
+			return "accion_ilegal"
 		s.target_id = payload.target_id
 		if payload.target_id == actor:
 			c.n_aoe = 1

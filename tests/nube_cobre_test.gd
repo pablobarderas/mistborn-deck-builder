@@ -197,6 +197,12 @@ func test_elimination() -> void:
 	check(act(e, "elegir_target", {"target_id": "p1"}).ok, "NUBE-02 resto convertido en ramas por Target propio")
 	check(react(e).ok and e.get_authority_snapshot().players[2].health == 2 and e.get_authority_snapshot().players[3].eliminated, "NUBE-02 reducción propia y otra rama letal independientes")
 	e = restored(e)
+	e = make(4, "p2", "p3", "final", "descarte")
+	check(act(e, "entrar_combate").ok and act(e, "resolver_combate", {"damage": 4}).ok, "TARGET-01 elección pendiente tras eliminar portador")
+	check(e.get_authority_snapshot().turn.counters.n_stage == 2, "TARGET-01 elección reanudable")
+	reject(e, intent(e, "elegir_target", {"target_id": "p1"}))
+	e = restored(e)
+	check(act(e, "elegir_target", {"target_id": "p4"}).ok, "TARGET-01 otro portador sigue permitido")
 
 func test_defender_and_atomicity() -> void:
 	var e: Play = make(3, "p3", "p2", "defensor")

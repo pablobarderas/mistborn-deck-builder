@@ -1,5 +1,13 @@
 # E3.1 — Verificación y traspaso
 
+## Auditoría de transición de Target heredada
+
+2026-12-01. Base publicada/local `85eba0cb2421c61ea3276b904711a8ebc6315e86`, rama `main`, árbol inicial limpio tras `fetch`. [Tarea](tasks.md#auditoría-de-transición-de-target-heredada), R2. SRC-001 p. 16, SRC-002 «Combat», REG-040/041 y el contrato SOLBRA sustentan que, si el atacante toma Target tras eliminar al portador, la reserva asignada debe ser íntegra. No se introduce una decisión nueva.
+
+La auditoría localizó cinco rutas ofensivas: Soldado, Brazo, Soldado+Brazo, E2 y Nube de cobre. Soldado+Brazo ya tenía la guardia. Se añadieron guardias a las otras cuatro y pruebas dirigidas para rechazar la asignación parcial con Target propio. Soldado y Brazo conservan el estado exportado tras el rechazo y prueban restauración; E2 prueba la guardia sobre un candidato sintético además de su partida completa; Nube prueba la ventana pública, el rechazo atómico, restauración y elección de otro portador. El caso de tres plazas conserva la retirada de Target al quedar dos supervivientes. No se modifican catálogo, reglas de otros efectos ni producto.
+
+Godot 4.7.2, código 0 y sin `SCRIPT ERROR`: Soldado **573**, Brazo **688**, E2 **4081** y Nube **516** comprobaciones; regresiones Soldado+Brazo **1074**, Brazo+Esconderse **1115**, estado **2075** y motor **102**. Logs `tmp/target-audit-test-*.log`. Diff sin errores de formato. `sdd_reviewer` reprodujo un P1 adicional en Nube mediante la API pública antes de corregirlo (`tmp/review-target-nube.log`), revisó las cinco rutas y el delta posterior, y dictaminó favorable sujeto a ejecutar Nube; la dirigida final pasó. Coordinador en código/pruebas/memoria; un revisor independiente de solo lectura; ninguna dispensa. Cierre del alcance de auditoría, no de E3. Siguiente paso: conectar una familia ya verificada con el candidato E3 y comprobar la ruta integrada, manteniendo las puertas de admisión y distribución.
+
 ## Soldado y Brazo de peltre · dos Defensores reales aislados
 
 2026-12-01. Base local y publicada `e30697ac820a9e5d3d7e349c636d5b33a4f201a1`, rama `main` limpia tras `fetch`. [SOLBRA-01–03](tasks.md#soldado-y-brazo-de-peltre--dos-defensores-reales-aislados) y [contrato](soldado-brazo-perfil-aislado.md), R2 por defensa, peltre compartido, Target, autoridad y restauración. SRC-001 pp. 9/11/15–17, SRC-002 «Combat» y «Player abilities & allies», SRC-005 hojas 2/5 y REG-025/026/036–041 contrastados por `sdd_rules` (GPT-6.1 Sol, alto). Las huellas locales coinciden con los contratos: Brazo `cf6f1482eb2a5fb02e943b14ee23ce27762280b28eef80cb2804afd95286f0c0`, Soldado `28ff8c3acbda27158525a162067c9384a2d81fd17e114be53e237044e9cb9573`. Ambos descriptores siguen en borrador y sus originales fuera de Git.
