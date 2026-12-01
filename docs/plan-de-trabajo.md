@@ -1,6 +1,8 @@
 # Plan de trabajo por fases
 
-El [ensayo aislado de Nube de cobre](specs/011-competitivo-completo/verification.md#nube-de-cobre--reacción-aislada-ante-daño-a-jugador) cubre la reducción de daño a un jugador y ventanas privadas de 2–4 plazas. Siguiente lote de E3: Esconderse ante derrota de aliado, con fuente individual, DEC-054 y ventana reanudable. Múltiples reactores y el orden de varios Defensores con Target propio siguen sin resolverse; la integración, admisión y distribución E3 permanecen pendientes.
+El [ensayo aislado de Esconderse](specs/011-competitivo-completo/verification.md#esconderse--reacción-aislada-ante-derrota-de-aliado) cubre el rescate de un aliado frente a combate ordinario y derrotas directas cerradas. Siguiente lote E3: perfilar Asesinar por ID para sustituir su disparador ficticio y verificar junto a Esconderse la selección de objetivos con Defensores conforme a DEC-053/054. Integración, admisión y distribución permanecen pendientes.
+
+El [ensayo aislado de Nube de cobre](specs/011-competitivo-completo/verification.md#nube-de-cobre--reacción-aislada-ante-daño-a-jugador) cubre la reducción de daño a un jugador y ventanas privadas de 2–4 plazas. Esconderse ya tiene otro perfil aislado. Múltiples reactores y el orden de varios Defensores con Target propio siguen sin resolverse; la integración, admisión y distribución E3 permanecen pendientes.
 
 El [perfil aislado de varios Defensores](specs/011-competitivo-completo/verification.md#varios-defensores--combate-ordinario-aislado) verifica selección, defensa individual y protección conjunta en 2–4 plazas. Su siguiente lote, Nube de cobre, ya tiene ensayo separado; la interacción con múltiples reactores y el candidato E3 siguen pendientes.
 

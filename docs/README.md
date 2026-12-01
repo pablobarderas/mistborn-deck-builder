@@ -1,5 +1,7 @@
 # Documentación del proyecto
 
+[Esconderse en perfil aislado](specs/011-competitivo-completo/esconderse-perfil-aislado.md): reacción privada ante derrota de un aliado y [evidencia](specs/011-competitivo-completo/verification.md#esconderse--reacción-aislada-ante-derrota-de-aliado). No admite la carta al producto.
+
 [Nube de cobre en perfil aislado](specs/011-competitivo-completo/nube-cobre-perfil-aislado.md): reacción privada que reduce daño a un jugador; [pruebas y límites](specs/011-competitivo-completo/verification.md#nube-de-cobre--reacción-aislada-ante-daño-a-jugador). Un único reactor de ensayo, sin admisión al producto.
 
 [Varios Defensores en perfil aislado](specs/011-competitivo-completo/varios-defensores-perfil-aislado.md): Soldado y un Defensor ficticio, selección y defensa individuales en 2–4 plazas; [pruebas y límites](specs/011-competitivo-completo/verification.md#varios-defensores--combate-ordinario-aislado). Target propio con varios Defensores y admisión al producto siguen pendientes.

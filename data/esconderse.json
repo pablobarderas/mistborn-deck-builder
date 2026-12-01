@@ -1,0 +1,98 @@
+{
+  "version_esquema": 5,
+  "id_catalogo": "mistborn_es_esconderse_perfil_aislado",
+  "idioma": "es",
+  "fuentes": [
+    {
+      "id": "src_005_mercado_3_local",
+      "tipo": "carta_fisica",
+      "descripcion": "SRC-005, hoja local histórica de mercado 3; distinta huella de E3.2",
+      "ruta": "res://evidencia_local/src_005/mercado.3.png",
+      "url": null,
+      "sha256": "747a01d7ebbf69e8272c052c81a40beaa5ef67fff853c1c4e1e8c69b49a105cb"
+    }
+  ],
+  "cartas": [
+    {
+      "id": "mercado_03_f02_izquierda",
+      "nombre": "Esconderse",
+      "tipo": "accion",
+      "cantidad": 2,
+      "coste_compra": 4,
+      "texto_original": "[Texto original reservado; ensayo mecánico aislado sin admisión de distribución.]",
+      "resumen": {
+        "recurso": 0,
+        "ataque": 0
+      },
+      "metales": [
+        "cobre",
+        "bronce"
+      ],
+      "ruta_imagen": null,
+      "fuentes": [
+        {
+          "id": "src_005_mercado_3_local",
+          "localizador": "mercado.3.png, fila 2 izquierda; cotejo E3.2, huella histórica local"
+        }
+      ],
+      "revision": {
+        "estado": "borrador",
+        "idioma_verificado": true,
+        "dudas": [
+          "Admisión y distribución pendientes. Primaria y Savant fuera del ensayo; reacción cerrada por ID."
+        ]
+      },
+      "vinculos": [],
+      "rasgos": {},
+      "habilidades": [
+        {
+          "id": "principal_cobre",
+          "momento": "al_jugar",
+          "condicion": {
+            "op": "metal_asignado",
+            "metales": [
+              "cobre"
+            ]
+          },
+          "limite_por_turno": null,
+          "efectos": [
+            {
+              "op": "pendiente",
+              "nota": "3 de salud. Fuera del ensayo."
+            }
+          ]
+        },
+        {
+          "id": "reaccion_evitar_derrota",
+          "momento": "reaccion",
+          "condicion": {
+            "op": "pendiente",
+            "nota": "Fuera de turno, antes de la derrota de un aliado en juego."
+          },
+          "limite_por_turno": null,
+          "efectos": [
+            {
+              "op": "pendiente",
+              "nota": "Descartar esta instancia para evitar una derrota de aliado; el combate gastado se conserva. DEC-054 cubre derrota directa."
+            }
+          ]
+        },
+        {
+          "id": "savant",
+          "momento": "al_jugar",
+          "condicion": {
+            "op": "pendiente",
+            "nota": "Savant como cobre o bronce."
+          },
+          "limite_por_turno": null,
+          "efectos": [
+            {
+              "op": "pendiente",
+              "nota": "2 de combate. Fuera del ensayo."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

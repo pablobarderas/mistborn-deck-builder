@@ -1,6 +1,8 @@
 # Backlog por fases
 
-- E3, Nube de cobre por ID, R2: descriptor borrador y reacción aislada con una sola carta elegible, pruebas y revisión independiente favorables. [Contrato](../specs/011-competitivo-completo/nube-cobre-perfil-aislado.md) · [Tarea](../specs/011-competitivo-completo/tasks.md#nube-de-cobre--reacción-aislada-ante-daño-a-jugador) · [Evidencia](../specs/011-competitivo-completo/verification.md#nube-de-cobre--reacción-aislada-ante-daño-a-jugador). Sin admisión ni issue; siguiente lote Esconderse.
+- E3, Esconderse por ID, R2: descriptor borrador y reacción aislada ante derrota de aliado, con combate gastado, derrota directa cerrada, pruebas y revisión independiente. [Contrato](../specs/011-competitivo-completo/esconderse-perfil-aislado.md) · [Tarea](../specs/011-competitivo-completo/tasks.md#esconderse--reacción-aislada-ante-derrota-de-aliado) · [Evidencia](../specs/011-competitivo-completo/verification.md#esconderse--reacción-aislada-ante-derrota-de-aliado). Sin admisión ni issue; siguiente lote Asesinar por ID.
+
+- E3, Nube de cobre por ID, R2: descriptor borrador y reacción aislada con una sola carta elegible, pruebas y revisión independiente favorables. [Contrato](../specs/011-competitivo-completo/nube-cobre-perfil-aislado.md) · [Tarea](../specs/011-competitivo-completo/tasks.md#nube-de-cobre--reacción-aislada-ante-daño-a-jugador) · [Evidencia](../specs/011-competitivo-completo/verification.md#nube-de-cobre--reacción-aislada-ante-daño-a-jugador). Sin admisión ni issue; Esconderse ya tiene un perfil separado.
 
 - E3, Infiltrarse por ID, R2: descriptor borrador y perfil aislado con dos asignaciones de bronce, pruebas y revisión independiente favorables. [Tarea](../specs/011-competitivo-completo/tasks.md#perfil-aislado-de-infiltrarse) · [Evidencia](../specs/011-competitivo-completo/verification.md#infiltrarse--perfil-aislado-por-id). Sin admisión al producto ni issue.
 

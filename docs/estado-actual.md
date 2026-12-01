@@ -1,6 +1,8 @@
 # Estado actual
 
-El [perfil aislado de Nube de cobre](specs/011-competitivo-completo/verification.md#nube-de-cobre--reacción-aislada-ante-daño-a-jugador) verifica una reacción privada desde la mano que reduce hasta 3 el daño a un jugador, con Target, restauración y rechazo probados en 2–4 plazas. Pruebas y revisión independientes favorables tras corregir una filtración de la vista. Solo admite un reactor en el ensayo; Esconderse, múltiples reactores, integración E3 y admisión siguen pendientes.
+El [perfil aislado de Esconderse](specs/011-competitivo-completo/verification.md#esconderse--reacción-aislada-ante-derrota-de-aliado) verifica una ventana privada ante derrota de un aliado en 2–4 plazas, combate gastado, reataque y disparadores cerrados de derrota directa, incluida la continuación de Vorágine. Es un ensayo por ID con un reactor; integración E3, múltiples reactores, admisión y distribución siguen pendientes.
+
+El [perfil aislado de Nube de cobre](specs/011-competitivo-completo/verification.md#nube-de-cobre--reacción-aislada-ante-daño-a-jugador) verifica una reacción privada desde la mano que reduce hasta 3 el daño a un jugador, con Target, restauración y rechazo probados en 2–4 plazas. Pruebas y revisión independientes favorables tras corregir una filtración de la vista. Solo admite un reactor en el ensayo; Esconderse tiene otro perfil aislado. Múltiples reactores, integración E3 y admisión siguen pendientes.
 
 El [ensayo de varios Defensores](specs/011-competitivo-completo/verification.md#varios-defensores--combate-ordinario-aislado) permite elegir y derrotar individualmente a Soldado y a un Defensor ficticio, conservando la protección mientras quede alguno. Pruebas y revisión independientes favorables. El reparto de Target propio con varios Defensores queda bloqueado por orden no resuelto; el candidato E3 sigue pendiente.
 
