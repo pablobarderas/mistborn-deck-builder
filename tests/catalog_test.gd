@@ -93,6 +93,7 @@ func _run() -> void:
 	_mission_point_cases(validator)
 	_metal_link_cases(validator)
 	_initial_content_cases(validator)
+	_esconderse_reaction_model_cases(validator)
 	var database: Node = root.get_node("Database")
 	_expect(database.is_loaded and database.get_verified_definitions().is_empty(), "Autoload filtra muestras.")
 	var definition: Dictionary = database.get_definition("kelsier")
@@ -438,6 +439,41 @@ func _initial_atium_condition_cases(validator: RefCounted) -> void:
 	_expect(validator.validate(nested).ok, "Atium conserva contexto de personaje en condiciones anidadas.")
 	nested.cartas[0].tipo = "entrenamiento"
 	_assert_rejected(validator.validate(nested), ".condiciones.metales")
+
+
+func _esconderse_reaction_model_cases(validator: RefCounted) -> void:
+	var document: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/esconderse.json"))
+	_expect(document is Dictionary, "Descriptor Esconderse es JSON válido.")
+	if not document is Dictionary:
+		return
+	var card: Dictionary = document.cartas[0]
+	_expect(card.revision.estado == "borrador" and card.habilidades.size() == 3, "Esconderse conserva borrador con tres rutas.")
+	_expect(validator.validate(document).ok, "Primaria, reacción y Savant estructurados válidos.")
+	var reviewed: Dictionary = document.duplicate(true)
+	reviewed.cartas[0].revision = {"estado": "verificada", "idioma_verificado": true, "dudas": []}
+	var report: Dictionary = validator.validate(reviewed)
+	_expect(report.ok and report.verified.has(card.id), "Copia verificada de ensayo sin pendientes estructurales.")
+	for change: Dictionary in [
+		{"field": "condicion", "value": {"op": "derrota_aliado_pendiente", "nota": "extra"}, "error": ".condicion"},
+		{"field": "condicion", "value": {"op": "siempre"}, "error": ".efectos"},
+		{"field": "efectos", "value": [{"op": "evitar_derrota", "objetivo": "jugador"}], "error": ".objetivo"},
+		{"field": "efectos", "value": [{"op": "evitar_derrota", "objetivo": "aliado", "cantidad": 1}], "error": ".efectos"},
+		{"field": "efectos", "value": [{"op": "evitar_derrota", "objetivo": "aliado"}, {"op": "curar", "cantidad": 1, "objetivo": "propio"}], "error": ".efectos"},
+	]:
+		var malformed: Dictionary = document.duplicate(true)
+		malformed.cartas[0].habilidades[1][change.field] = change.value
+		_assert_rejected(validator.validate(malformed), change.error)
+	for moment: String in ["al_jugar", "al_comprar", "metal_quemado"]:
+		var wrong_moment: Dictionary = document.duplicate(true)
+		wrong_moment.cartas[0].habilidades[1].momento = moment
+		_assert_rejected(validator.validate(wrong_moment), ".condicion.op")
+	for card_type: String in ["aliado", "entrenamiento"]:
+		var wrong_type: Dictionary = document.duplicate(true)
+		wrong_type.cartas[0].tipo = card_type
+		_assert_rejected(validator.validate(wrong_type), ".condicion.op")
+	var legacy: Dictionary = document.duplicate(true)
+	legacy.version_esquema = 4
+	_assert_rejected(validator.validate(legacy), ".condicion.op")
 
 
 func _replace_field(document: Dictionary, path: Array, value: Variant) -> void:

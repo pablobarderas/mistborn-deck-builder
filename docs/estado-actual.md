@@ -1,5 +1,7 @@
 # Estado actual
 
+El [modelo estructurado de Esconderse](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-la-reacción-de-esconderse) declara primaria, reacción y Savant en el borrador y valida la pareja de operaciones de derrota de aliado en catálogo v5. Pasaron catálogo y dos perfiles aislados, con revisión independiente favorable. Una regresión adicional del catálogo runtime quedó sin resultado tras interrumpir su ejecución prolongada. El modelo no ejecuta Esconderse en el corte integrado ni admite la carta.
+
 El [contrato revisado de Esconderse integrado](specs/011-competitivo-completo/integracion-esconderse.md) define dos copias, primaria de cobre, Savant y reacción ante derrota ordinaria sobre el corte con Defensores y Sobrevivir. Revisión documental favorable. La prioridad entre titulares y la continuación automática de Target propio siguen pendientes; no hay implementación integrada de Esconderse ni admisión de la carta.
 
 El [ensayo integrado de Sobrevivir](specs/011-competitivo-completo/verification.md#implementación-de-sobrevivir-en-el-corte-integrado) añade dos copias cotejadas al corte competitivo local con dos pagos de peltre, curación, nivel II y observación por Defensores. La dirigida de 1736 comprobaciones, 113 bordes finales y seis regresiones pasaron; revisión independiente favorable. E3 y la admisión de contenido siguen abiertas.

@@ -39,7 +39,7 @@
         "estado": "borrador",
         "idioma_verificado": true,
         "dudas": [
-          "Admisión y distribución pendientes. Primaria y Savant fuera del ensayo; reacción cerrada por ID."
+          "Admisión y distribución pendientes. Operaciones estructuradas aún sin ejecución integrada."
         ]
       },
       "vinculos": [],
@@ -57,8 +57,9 @@
           "limite_por_turno": null,
           "efectos": [
             {
-              "op": "pendiente",
-              "nota": "3 de salud. Fuera del ensayo."
+              "op": "curar",
+              "cantidad": 3,
+              "objetivo": "propio"
             }
           ]
         },
@@ -66,29 +67,30 @@
           "id": "reaccion_evitar_derrota",
           "momento": "reaccion",
           "condicion": {
-            "op": "pendiente",
-            "nota": "Fuera de turno, antes de la derrota de un aliado en juego."
+            "op": "derrota_aliado_pendiente"
           },
           "limite_por_turno": null,
           "efectos": [
             {
-              "op": "pendiente",
-              "nota": "Descartar esta instancia para evitar una derrota de aliado; el combate gastado se conserva. DEC-054 cubre derrota directa."
+              "op": "evitar_derrota",
+              "objetivo": "aliado"
             }
           ]
         },
         {
           "id": "savant",
-          "momento": "al_jugar",
+          "momento": "metal_quemado",
           "condicion": {
-            "op": "pendiente",
-            "nota": "Savant como cobre o bronce."
+            "op": "esta_carta_como_metal",
+            "metales": ["cobre", "bronce"]
           },
           "limite_por_turno": null,
           "efectos": [
             {
-              "op": "pendiente",
-              "nota": "2 de combate. Fuera del ensayo."
+              "op": "ganar",
+              "cantidad": 2,
+              "objetivo": "propio",
+              "recurso": "ataque"
             }
           ]
         }

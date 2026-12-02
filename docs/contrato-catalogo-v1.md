@@ -54,6 +54,7 @@ Condiciones admitidas:
 - {"op":"siempre"}.
 - {"op":"metales_quemados","metales":["cobre","bronce"]}: todos los metales enumerados; no valida por sí misma el evento o la frecuencia.
 - {"op":"todas","condiciones":[...]} y {"op":"alguna","condiciones":[...]}.
+- {"op":"derrota_aliado_pendiente"}: solo raíz de habilidad de Acción v5 con momento reacción; exige el efecto vinculado descrito abajo.
 - {"op":"pendiente","nota":"Motivo que falta contrastar"}.
 
 Los efectos son arrays en orden de resolución. No se analiza texto_original ni se deserializan objetos/scripts. Gramática inicial:
@@ -67,9 +68,12 @@ Los efectos son arrays en orden de resolución. No se analiza texto_original ni 
 | avanzar | cantidad positiva, objetivo, pista (entrenamiento/mision/dominacion). |
 | mover_carta | cantidad positiva, objetivo, origen y destino (mano/mazo/descarte/juego/mercado/eliminadas). |
 | refrescar_metal | cantidad positiva, objetivo, metal ordinario. |
+| evitar_derrota | objetivo `aliado`, como único efecto de una Acción v5 con condición raíz `derrota_aliado_pendiente` y momento reacción. |
 | elegir | min no negativo, max positivo, opciones (array de secuencias de efectos); min ≤ max ≤ número de opciones. |
 
 Objetivos: propio, jugador, oponente, oponentes, rival, adversario, aliado. Son clases de selector para el motor futuro, no autorización de una acción concreta; legalidad, selección exacta, costes, multiplicadores y resolución se implementarán en P07–P09.
+
+En v5, una Acción puede declarar `momento: "reaccion"`, condición exacta `{"op":"derrota_aliado_pendiente"}` y un único efecto `{"op":"evitar_derrota","objetivo":"aliado"}`. La condición identifica una **instancia** de aliado en juego cuya derrota ya es legal pero aún no se ha confirmado; comprende ataque ordinario y derrota directa. `objetivo:"aliado"` vincula esa instancia, no abre otra selección. Para Esconderse, el titular debe estar vivo, fuera de su turno y tener la carta en mano; usar la reacción descarta inmediatamente esa instancia sin quemar metal, curar ni conceder Savant. El combate ya pagado se conserva; una derrota directa no crea pago. El validador solo comprueba la forma y el contexto Acción/reacción, no ejecuta la ventana, no resuelve prioridad entre reactores ni acredita los disparadores de derrota directa. Cualquier otro momento, tipo, condición o efecto combinado se rechaza para esta pareja de operaciones.
 
 Ejemplo exclusivamente estructural, sin atribuirlo a ninguna carta:
 

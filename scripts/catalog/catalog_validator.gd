@@ -169,7 +169,11 @@ func _validate_card(value: Variant, at: String, mission_version: bool, mission_p
 			var may_gain_mission: bool = mission_points_version and value["tipo"] == "accion" and ability["momento"] in ["al_jugar", "metal_quemado"]
 			if initial_content_version and ((value["tipo"] == "entrenamiento" and ability["momento"] == "al_jugar") or (value["tipo"] == "personaje" and ability["momento"] == "metal_quemado")):
 				may_gain_mission = true
-			_effects(ability["efectos"], ability_at + ".efectos", 0, may_gain_mission)
+			var prevent_defeat: bool = initial_content_version and value["tipo"] == "accion" and ability["momento"] == "reaccion" \
+				and ability["condicion"] is Dictionary and ability["condicion"].get("op") == "derrota_aliado_pendiente"
+			_effects(ability["efectos"], ability_at + ".efectos", 0, may_gain_mission, prevent_defeat)
+			if prevent_defeat and (not ability["efectos"] is Array or ability["efectos"] != [{"op": "evitar_derrota", "objetivo": "aliado"}]):
+				_error(ability_at + ".efectos", "la reacción de derrota exige solo evitar_derrota del aliado pendiente")
 	if not _shape(value["revision"], ["estado", "idioma_verificado", "dudas"], [], at + ".revision"):
 		return
 	var review: Dictionary = value["revision"]
@@ -356,6 +360,10 @@ func _condition(value: Variant, at: String, depth: int, metal_link_version: bool
 		"pendiente":
 			if _shape(value, ["op", "nota"], [], at):
 				_text(value["nota"], at + ".nota", 2000)
+		"derrota_aliado_pendiente":
+			if not initial_content_version or card_type != "accion" or moment != "reaccion" or depth != 0:
+				_error(at + ".op", "derrota pendiente requiere acción v5 de reacción directa")
+			_shape(value, ["op"], [], at)
 		"metales_quemados":
 			var may_use_atium: bool = initial_content_version and card_type == "personaje" and moment == "metal_quemado"
 			var allowed_metals: Array[String] = METALS.duplicate()
@@ -387,7 +395,7 @@ func _condition(value: Variant, at: String, depth: int, metal_link_version: bool
 			_error(at + ".op", "condición desconocida")
 
 
-func _effects(value: Variant, at: String, depth: int, may_gain_mission: bool = false) -> void:
+func _effects(value: Variant, at: String, depth: int, may_gain_mission: bool = false, prevent_defeat: bool = false) -> void:
 	if depth > MAX_DEPTH:
 		_error(at, "profundidad máxima excedida")
 		return
@@ -402,6 +410,11 @@ func _effects(value: Variant, at: String, depth: int, may_gain_mission: bool = f
 		match effect["op"]:
 			"sin_efecto":
 				_shape(effect, ["op"], [], effect_at)
+			"evitar_derrota":
+				if not prevent_defeat or depth != 0:
+					_error(effect_at + ".op", "evitar_derrota requiere reacción a derrota pendiente de aliado")
+				if _shape(effect, ["op", "objetivo"], [], effect_at):
+					_enum(effect["objetivo"], ["aliado"], effect_at + ".objetivo")
 			"pendiente":
 				if _shape(effect, ["op", "nota"], [], effect_at):
 					_text(effect["nota"], effect_at + ".nota", 2000)
@@ -436,7 +449,7 @@ func _effects(value: Variant, at: String, depth: int, may_gain_mission: bool = f
 					if not _integer(effect["min"], 0, effect["opciones"].size()) or not _integer(effect["max"], 1, effect["opciones"].size()) or effect["min"] > effect["max"]:
 						_error(effect_at, "límites de elección inválidos")
 					for option: Variant in effect["opciones"]:
-						_effects(option, effect_at + ".opciones", depth + 1, may_gain_mission)
+						_effects(option, effect_at + ".opciones", depth + 1, may_gain_mission, prevent_defeat)
 			_:
 				_error(effect_at + ".op", "operación desconocida; declarar pendiente si falta modelarla")
 

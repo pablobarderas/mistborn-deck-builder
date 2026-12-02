@@ -5,7 +5,7 @@ const Rules = preload("res://scripts/game/esconderse_rules.gd")
 const LocalState = preload("res://scripts/game/local_competitive_state.gd")
 const Catalog = preload("res://scripts/catalog/catalog_validator.gd")
 const PROFILE: String = "esconderse_aislado_v1_snapshot8"
-const DESCRIPTOR_HASH: String = "edf0d752fa9aad7237fb046cb3d69cb4b1e2baf4f8c6e70c5f831b252d4f5441"
+const DESCRIPTOR_HASH: String = "e53da4bcc63254055aff9338c8e6fad1b8ffd0342f423253533e2f1c85cbbab5"
 const KINDS: Array[String] = ["entrar_combate", "atacar_aliado", "reaccionar_esconderse", "ensayo_asesinar", "ensayo_lanzamonedas", "ensayo_voragine"]
 class SnapshotSource extends RefCounted:
 	func latest(_match_id: String, _profile_id: String) -> Dictionary:
@@ -18,7 +18,7 @@ var _thread: int = OS.get_thread_caller_id()
 var _busy: bool = false
 
 func _init() -> void:
-	var text: String = FileAccess.get_file_as_string("res://data/esconderse.json")
+	var text: String = _descriptor_text()
 	var document: Variant = JSON.parse_string(text)
 	_supported = text.sha256_text() == DESCRIPTOR_HASH and document is Dictionary and Catalog.new().validate(document).ok
 	_identity = PROFILE + "_" + text.sha256_text()
@@ -32,7 +32,10 @@ func profile_identity() -> String:
 	return _identity
 
 func _intact() -> bool:
-	return _supported and _state._definitions == Setup.definitions() and _state._catalog_id == _identity and _identity == PROFILE + "_" + DESCRIPTOR_HASH and FileAccess.get_file_as_string("res://data/esconderse.json").sha256_text() == DESCRIPTOR_HASH
+	return _supported and _state._definitions == Setup.definitions() and _state._catalog_id == _identity and _identity == PROFILE + "_" + DESCRIPTOR_HASH and _descriptor_text().sha256_text() == DESCRIPTOR_HASH
+
+static func _descriptor_text() -> String:
+	return FileAccess.get_file_as_string("res://data/esconderse.json").replace("\r\n", "\n")
 
 func load_authority_snapshot(_document: Variant) -> Dictionary:
 	return {"ok": false}

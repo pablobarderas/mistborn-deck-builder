@@ -1,5 +1,7 @@
 # Documentación del proyecto
 
+[Modelo de reacción de Esconderse](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-la-reacción-de-esconderse): condición y efecto estructurados en catálogo v5, con primaria y Savant descritos en el borrador; ejecución integrada pendiente.
+
 [Contrato propuesto de Esconderse integrado](specs/011-competitivo-completo/integracion-esconderse.md): dos copias, primaria, Savant y reacción ante derrota ordinaria en la misma autoridad local; prioridad entre titulares y admisión pendientes.
 
 [Sobrevivir en el corte integrado](specs/011-competitivo-completo/integracion-sobrevivir.md): dos copias en el ensayo competitivo local junto a Soldado y Brazo de peltre; [verificación y límites](specs/011-competitivo-completo/verification.md#implementación-de-sobrevivir-en-el-corte-integrado). E3 continúa abierta.

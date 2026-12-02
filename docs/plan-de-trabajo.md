@@ -1,5 +1,7 @@
 # Plan de trabajo por fases
 
+El [modelo de reacción de Esconderse](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-la-reacción-de-esconderse) está implementado en catálogo y descriptor borrador, con pruebas previstas y revisión independiente favorables. Siguiente paso: ejecutar el [contrato integrado](specs/011-competitivo-completo/integracion-esconderse.md), sin asumir prioridad entre titulares ni continuación automática de Target propio. La regresión runtime adicional quedó sin resultado y no forma parte del cierre acreditado.
+
 El [contrato de Esconderse integrado](specs/011-competitivo-completo/integracion-esconderse.md) está revisado. Siguiente paso: definir la operación estructurada de reacción y ejecutar el ensayo local 2–4 con pruebas de privacidad y restauración. Prioridad entre titulares, Target propio automático, derrota directa, E3 y admisión quedan pendientes.
 
 El [perfil integrado de Sobrevivir](specs/011-competitivo-completo/verification.md#implementación-de-sobrevivir-en-el-corte-integrado) está verificado en ensayo local. Siguiente paso propuesto: contratar otra familia cotejada para integrarla con Sobrevivir y Defensores en la misma autoridad. E3 y admisión siguen abiertas.

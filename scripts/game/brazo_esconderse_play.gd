@@ -5,7 +5,7 @@ const Rules = preload("res://scripts/game/brazo_esconderse_rules.gd")
 const LocalState = preload("res://scripts/game/local_competitive_state.gd")
 const Catalog = preload("res://scripts/catalog/catalog_validator.gd")
 const PROFILE: String = "brazo_esconderse_aislado_v1_snapshot8"
-const REACTION_HASH: String = "c97a8fa25c2cf54ddaa9745ad7918c8f15e65b133eaf33934c7b17c53bad490a"
+const REACTION_HASH: String = "e53da4bcc63254055aff9338c8e6fad1b8ffd0342f423253533e2f1c85cbbab5"
 const DESCRIPTOR_HASH: String = "60691958fd2c0d587282959f4587c389a74a83ebab7c2e68df67ec2e0c72687b"
 const KINDS: Array[String] = ["entrar_combate", "atacar_aliado", "reaccionar_esconderse"]
 class SnapshotSource extends RefCounted:

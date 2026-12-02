@@ -1,5 +1,9 @@
 # Registro de decisiones
 
+## DEC-057 — Operación estructurada de reacción a derrota de aliado
+
+2026-12-02. Decisión técnica aplicada al contrato v5 de catálogo para el borrador Esconderse. Una Acción con `momento: reaccion` puede declarar condición raíz `derrota_aliado_pendiente` y un único efecto `evitar_derrota` con objetivo `aliado`. La condición señala una instancia de aliado cuya derrota ya es legal y aún no se confirma; el efecto la conserva en juego y consume la instancia de la carta reactiva desde la mano de un titular vivo y fuera de su turno mediante descarte inmediato. En combate ordinario no se devuelve el pago; una derrota directa no crea pago. La validación no ejecuta la ventana, no resuelve prioridad entre titulares ni incorpora por sí sola Asesinar, Lanzamonedas o Vorágine. Se contrasta con SRC-001 pp. 9–10/15–16, SRC-005, REG-024/037/038/051 y DEC-054. La localización del descriptor sigue en borrador y la admisión permanece pendiente. [Contrato](contrato-catalogo-v1.md#habilidades-condiciones-y-efectos) · [tarea](specs/011-competitivo-completo/tasks.md#modelo-estructurado-de-la-reacción-de-esconderse).
+
 ## DEC-056 — Confirmación de cierre de secuencia en el ensayo E3
 
 2026-11-27. Decisión técnica aplicada en FIN-01–03. El motor protege el resultado durante la secuencia y permite que la confirmación de autoridad del cierre indique un error. Ese error aborta la transacción antes de publicar el candidato. El perfil de ensayo usa la confirmación para registrar la llegada y el resultado junto con el recibo. [Contrato](specs/011-competitivo-completo/finalizacion.md) · [Evidencia](specs/011-competitivo-completo/verification.md#ensayo-de-finalización).
