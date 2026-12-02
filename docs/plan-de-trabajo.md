@@ -1,6 +1,8 @@
 # Plan de trabajo por fases
 
-El [modelo estructurado de Asesinar](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-asesinar) valida su primaria, dependencia de dos aceros, Empujar y derrota directa en catálogo v5; mantiene el descriptor borrador. Siguiente entrega funcional: integrarlo por ID en la autoridad local con Esconderse y Defensores, cubriendo compra/ciclo, Empujar, nivel II y victoria 2–4. E3 y admisión siguen abiertas.
+El [ensayo integrado de Asesinar](specs/011-competitivo-completo/verification.md#integración-de-asesinar-en-el-corte-competitivo-local) añade una copia cotejada al perfil local E2 + Defensores + Sobrevivir + Esconderse. Dirigidas, naturales 2–4 y ocho regresiones aprobaron; revisión final independiente favorable. Siguiente entrega propuesta: contratar otra familia cotejada en la misma autoridad y mantener las puertas de admisión E3. Prioridad entre titulares, Target propio automático con Defensor, otros modos y distribución permanecen abiertos.
+
+El [modelo estructurado de Asesinar](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-asesinar) valida su primaria, dependencia de dos aceros, Empujar y derrota directa en catálogo v5; mantiene el descriptor borrador. Su ejecución integrada de ensayo se describe arriba. E3 y admisión siguen abiertas.
 
 El [ensayo integrado de Esconderse](specs/011-competitivo-completo/verification.md#implementación-de-esconderse-en-el-corte-integrado) reúne E2, Soldado/Brazo, Sobrevivir y dos Esconderse en una autoridad local. Dirigida, casos focales, siete regresiones y revisión independiente favorables. Siguiente lote E3: integrar una familia cotejada cuya interacción de combate y ventanas esté contratada, manteniendo prioridad entre titulares y admisión pendientes.
 

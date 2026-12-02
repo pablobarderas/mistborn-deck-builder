@@ -1,6 +1,8 @@
 # Documentación del proyecto
 
-[Modelo estructurado de Asesinar](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-asesinar): primaria, Empujar opcional y derrota directa condicionada a dos aceros en borrador v5; integración funcional y admisión pendientes.
+[Asesinar en el corte integrado](specs/011-competitivo-completo/verification.md#integración-de-asesinar-en-el-corte-competitivo-local): copia cotejada en autoridad competitiva local con E2, Defensores, Sobrevivir y Esconderse; compra, Empujar, segunda quema, reacción y victoria 2–4 verificadas. E3 y admisión pendientes.
+
+[Modelo estructurado de Asesinar](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-asesinar): primaria, Empujar opcional y derrota directa condicionada a dos aceros en borrador v5; la ejecución local de ensayo figura arriba.
 
 [Esconderse en el corte integrado](specs/011-competitivo-completo/verification.md#implementación-de-esconderse-en-el-corte-integrado): dos copias en el ensayo competitivo local con E2, Soldado/Brazo y Sobrevivir; compra, Savant, reacción y victoria 2–4 verificadas. Prioridad entre titulares, admisión y distribución pendientes.
 

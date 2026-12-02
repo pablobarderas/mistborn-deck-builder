@@ -8,7 +8,7 @@ var _hide_registry: Registry
 
 func _init(catalog: Dictionary, manifest: Dictionary) -> void:
 	super(catalog, manifest)
-	_hide_registry = Registry.new(_registration())
+	_hide_registry = Registry.new(_sequence_registration())
 	_state = LocalState.new(_content, _identity, _hide_registry)
 	_advance = Training.new(_content, _identity, {"catalog_id": _identity, "track_id": "pista_entrenamiento",
 		"definition": _content.get("pista_entrenamiento", {}), "marks": Training.PANEL.duplicate()}, _hide_registry)
@@ -53,7 +53,7 @@ func _market_definition_supported(definition: Dictionary) -> bool:
 func _profile_intact() -> bool:
 	if not super._profile_intact() or _hide_registry == null:
 		return false
-	var expected: Registry = Registry.new(_registration())
+	var expected: Registry = Registry.new(_sequence_registration())
 	return _hide_registry.is_valid() and _hide_registry._operations == expected._operations and _hide_registry._programs == expected._programs \
 		and _state._registry == _hide_registry and _advance._registry == _hide_registry
 
@@ -69,17 +69,17 @@ func _state_error(state: Dictionary) -> String:
 	plain.authority.completed_sequences = {}
 	if not super._state_error(plain).is_empty() or not _hide_registry.is_valid() or not _state.validate_candidate(state).ok:
 		return "estado_invalido"
-	if state.resolution != null and state.resolution.program_id != HIDE_PROGRAM:
+	if state.resolution != null and not _sequence_program_allowed(state.resolution.program_id):
 		return "estado_invalido"
 	for closed: Dictionary in state.authority.completed_sequences.values():
-		if closed.program_id != HIDE_PROGRAM:
+		if not _sequence_program_allowed(closed.program_id):
 			return "estado_invalido"
 	return ""
 
 func _matches_action_candidate(candidate: Dictionary, current: Dictionary) -> bool:
 	var route: Variant = Route.DIRECT
-	if _intent.get("tipo") == "atacar_aliado" and current.resolution == null:
-		route = _select_hide_route(current, _actor, _intent.get("payload", {}))
+	if _selectors.has(_intent.get("tipo")) and current.resolution == null:
+		route = _selectors[_intent.tipo].call(current, _actor, _intent.get("payload", {}))
 	if (_intent.get("tipo") != "responder" or current.resolution == null) and route != Route.SEQUENCE:
 		return super._matches_action_candidate(candidate, current)
 	var expected: Dictionary = current.duplicate(true)
@@ -90,7 +90,7 @@ func _matches_action_candidate(candidate: Dictionary, current: Dictionary) -> bo
 	if _intent.tipo == "responder":
 		result = _resolver.resume(expected, _intent.payload.options, rng)
 	else:
-		var request: Variant = _start_hide_attack(current, _actor, _intent.payload)
+		var request: Variant = _starters[_intent.tipo].call(current, _actor, _intent.payload)
 		if not request is Dictionary:
 			return false
 		result = _resolver.begin(expected, _actor, request, rng)
@@ -182,7 +182,7 @@ func get_view(recipient_id: String) -> Dictionary:
 	if view.is_empty():
 		return view
 	var snapshot: Dictionary = get_authority_snapshot()
-	if snapshot.resolution != null and snapshot.resolution.program_id == HIDE_PROGRAM \
+	if snapshot.resolution != null and _sequence_program_allowed(snapshot.resolution.program_id) \
 		and recipient_id not in snapshot.resolution.pending.recipients:
 		view.resolution = {"kind": "reaccion", "pending_recipients": []}
 	return view
@@ -297,3 +297,9 @@ static func _resolve_reaction(state: Dictionary, context: Dictionary, _params: D
 	state.zones[context.reactor_id + "_mano"].cards.erase(id)
 	state.zones[context.reactor_id + "_descarte"].cards.append(id)
 	return true
+
+func _sequence_registration() -> Dictionary:
+	return _registration()
+
+func _sequence_program_allowed(id: String) -> bool:
+	return id == HIDE_PROGRAM
