@@ -429,7 +429,7 @@ func _mission(candidate: Dictionary, owner: String, payload: Dictionary, rng: Ra
 		candidate.outcome = {"winner_id": owner, "reason": "tres_misiones", "mission_id": payload.mission_id, "turn_number": candidate.turn.number}
 		return ""
 	var cell: Dictionary = _content[mission.definition_id].rasgos.recorridos[0].casillas[position - 1]
-	var helper: RefCounted = Mission.new(_content, _identity, {"catalog_id": _identity, "track_id": "pista_entrenamiento", "definition": _content.pista_entrenamiento, "marks": Training.PANEL.duplicate()})
+	var helper: RefCounted = Mission.new(_content, _identity, {"catalog_id": _identity, "track_id": "pista_entrenamiento", "definition": _content.pista_entrenamiento, "marks": Training.PANEL.duplicate()}, false, false, _mission_registry())
 	for group: String in ["normal", "primero"]:
 		if group == "primero" and mission.first_arrivals[cell.id] != owner:
 			continue
@@ -573,13 +573,25 @@ func _cleanup(candidate: Dictionary, owner: String, payload: Dictionary, rng: Ra
 	for instance: Dictionary in candidate.instances.values():
 		if instance.owner_id == owner:
 			instance.state.flags.clear()
-	var result: Dictionary = Cleanup.new(_content, _identity).finish_cleanup(candidate, owner, rng)
+	var result: Dictionary = Cleanup.new(_content, _identity, _cleanup_registry()).finish_cleanup(candidate, owner, rng)
 	return "" if result.ok else result.codigo
+
+
+func _cleanup_registry() -> Registry:
+	return null
+
+
+func _mission_registry() -> Registry:
+	return null
 
 
 func _protected_fields(candidate: Dictionary, current: Dictionary) -> bool:
 	if not super._protected_fields(candidate, current) or not _profile_intact():
 		return false
+	return _matches_action_candidate(candidate, current)
+
+
+func _matches_action_candidate(candidate: Dictionary, current: Dictionary) -> bool:
 	var expected: Dictionary = current.duplicate(true)
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = current.authority.rng_seed

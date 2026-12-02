@@ -1,0 +1,28 @@
+extends RefCounted
+## Ensayo en memoria: 76 fixtures E2, dos Defensores, dos Sobrevivir y dos Esconderse.
+const Base = preload("res://tests/integrated_survive_fixtures.gd")
+const CARD: String = "mercado_03_f02_izquierda"
+
+static func catalog() -> Dictionary:
+	var result: Dictionary = Base.catalog()
+	result.id_catalogo = "e3_esconderse_integrado_fixture"
+	var document: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/esconderse.json"))
+	if not document is Dictionary:
+		return {}
+	result.fuentes.append(document.fuentes[0].duplicate(true))
+	var card: Dictionary = document.cartas[0].duplicate(true)
+	card.revision = {"estado": "verificada", "idioma_verificado": true, "dudas": []}
+	result.cartas.append(card)
+	return result
+
+static func manifest() -> Dictionary:
+	var result: Dictionary = Base.manifest()
+	var replaced: int = 0
+	for index: int in result.market_cards.size():
+		if result.market_cards[index] == "e2_mision" and replaced < 2:
+			result.market_cards[index] = CARD
+			replaced += 1
+	return result
+
+static func seats(count: int) -> Array:
+	return Base.seats(count)

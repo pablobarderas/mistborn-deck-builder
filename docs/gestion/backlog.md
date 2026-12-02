@@ -1,5 +1,7 @@
 # Backlog por fases
 
+- E3, Esconderse integrado, R2: perfil competitivo local E2 + Defensores + Sobrevivir + dos Esconderse, con compra/ciclo, primaria, Savant, reacción y victoria natural 2–4. Dirigida, casos focales y siete regresiones aprobados; revisión independiente favorable. [Tarea](../specs/011-competitivo-completo/tasks.md#implementación-de-esconderse-en-el-corte-integrado) · [Evidencia](../specs/011-competitivo-completo/verification.md#implementación-de-esconderse-en-el-corte-integrado). Sin admisión ni issue.
+
 - E3, modelo estructurado de Esconderse, R2: condición/efecto de reacción v5, primaria y Savant en borrador, perfiles aislados con huella actualizada; catálogo, dos regresiones y revisión independiente favorables. [Tarea](../specs/011-competitivo-completo/tasks.md#modelo-estructurado-de-la-reacción-de-esconderse) · [Evidencia](../specs/011-competitivo-completo/verification.md#modelo-estructurado-de-la-reacción-de-esconderse). Sin ejecución integrada ni admisión.
 
 - E3, contrato de Esconderse integrado, R2 documental: dos copias, primaria, Savant y reacción en una autoridad con Defensores y Sobrevivir; revisión independiente favorable. [Tarea](../specs/011-competitivo-completo/tasks.md#contrato-de-esconderse-en-el-corte-integrado) · [Contrato](../specs/011-competitivo-completo/integracion-esconderse.md) · [Evidencia](../specs/011-competitivo-completo/verification.md#contrato-de-esconderse-en-el-corte-integrado). Sin implementación ni admisión.

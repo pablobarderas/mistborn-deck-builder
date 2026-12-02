@@ -1,5 +1,7 @@
 # Registro de trabajo
 
+- 2026-12-02. E3: Esconderse integrada en ensayo local E2 + Defensores + Sobrevivir, con dos copias, primaria, Savant, reacción privada, limpieza, misión y victoria natural 2–4. Godot 4.7.2: 1933 comprobaciones dirigidas, 39 focales y siete regresiones aprobadas. Contraste de reglas y revisión independiente favorables tras corregir Target adquirido y continuidad del registro de secuencias. Catálogo E3, prioridad entre titulares, otros modos, admisión y distribución siguen pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#implementación-de-esconderse-en-el-corte-integrado).
+
 - 2026-12-02. E3: Esconderse modelado en catálogo v5 con reacción estructurada y borrador de autoría con primaria/Savant; no ejecuta aún la carta integrada. Catálogo 1149 y perfiles aislados 503/1115 aprobados, revisión independiente favorable. La prueba runtime adicional se interrumpió sin resultado tras ejecución prolongada. [Evidencia](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-la-reacción-de-esconderse).
 
 - 2026-12-02. E3: contrato revisado de Esconderse integrado con dos copias, primaria de cobre, Savant y reacción ordinaria. Contraste de reglas y revisión independiente favorables tras precisar limpieza, Target propio, privacidad y descriptor incompleto. Implementación, admisión y distribución pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#contrato-de-esconderse-en-el-corte-integrado).

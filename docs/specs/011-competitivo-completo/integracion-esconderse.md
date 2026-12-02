@@ -1,4 +1,6 @@
-# Esconderse en el corte integrado — contrato propuesto
+# Esconderse en el corte integrado — contrato del ensayo
+
+Estado: el perfil local de ensayo está implementado en `integrated_hide_play.gd` y verificado según [la evidencia de integración](verification.md#implementación-de-esconderse-en-el-corte-integrado). Las expresiones en futuro que siguen conservan los criterios de aceptación fijados antes de implementarlo. El catálogo E3 y la admisión de la carta permanecen pendientes.
 
 ## Fuente y frontera
 

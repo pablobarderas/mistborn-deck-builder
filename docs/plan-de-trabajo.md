@@ -1,8 +1,10 @@
 # Plan de trabajo por fases
 
-El [modelo de reacción de Esconderse](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-la-reacción-de-esconderse) está implementado en catálogo y descriptor borrador, con pruebas previstas y revisión independiente favorables. Siguiente paso: ejecutar el [contrato integrado](specs/011-competitivo-completo/integracion-esconderse.md), sin asumir prioridad entre titulares ni continuación automática de Target propio. La regresión runtime adicional quedó sin resultado y no forma parte del cierre acreditado.
+El [ensayo integrado de Esconderse](specs/011-competitivo-completo/verification.md#implementación-de-esconderse-en-el-corte-integrado) reúne E2, Soldado/Brazo, Sobrevivir y dos Esconderse en una autoridad local. Dirigida, casos focales, siete regresiones y revisión independiente favorables. Siguiente lote E3: integrar una familia cotejada cuya interacción de combate y ventanas esté contratada, manteniendo prioridad entre titulares y admisión pendientes.
 
-El [contrato de Esconderse integrado](specs/011-competitivo-completo/integracion-esconderse.md) está revisado. Siguiente paso: definir la operación estructurada de reacción y ejecutar el ensayo local 2–4 con pruebas de privacidad y restauración. Prioridad entre titulares, Target propio automático, derrota directa, E3 y admisión quedan pendientes.
+El [modelo de reacción de Esconderse](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-la-reacción-de-esconderse) está implementado en catálogo y descriptor borrador, con pruebas y revisión independiente favorables. Su contrato ya se usa en el ensayo integrado. La regresión runtime adicional quedó sin resultado y no forma parte del cierre acreditado.
+
+El [contrato de Esconderse integrado](specs/011-competitivo-completo/integracion-esconderse.md) está revisado y ejecutado en el perfil local de ensayo. La prioridad entre titulares, la continuación automática de Target propio capaz de derrotar un Defensor, la derrota directa, E3 y admisión quedan pendientes.
 
 El [perfil integrado de Sobrevivir](specs/011-competitivo-completo/verification.md#implementación-de-sobrevivir-en-el-corte-integrado) está verificado en ensayo local. Siguiente paso propuesto: contratar otra familia cotejada para integrarla con Sobrevivir y Defensores en la misma autoridad. E3 y admisión siguen abiertas.
 
