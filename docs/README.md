@@ -1,5 +1,7 @@
 # Documentación del proyecto
 
+[Contrato propuesto de Esconderse integrado](specs/011-competitivo-completo/integracion-esconderse.md): dos copias, primaria, Savant y reacción ante derrota ordinaria en la misma autoridad local; prioridad entre titulares y admisión pendientes.
+
 [Sobrevivir en el corte integrado](specs/011-competitivo-completo/integracion-sobrevivir.md): dos copias en el ensayo competitivo local junto a Soldado y Brazo de peltre; [verificación y límites](specs/011-competitivo-completo/verification.md#implementación-de-sobrevivir-en-el-corte-integrado). E3 continúa abierta.
 
 [Soldado y Brazo de peltre juntos](specs/011-competitivo-completo/soldado-brazo-perfil-aislado.md): dos Defensores reales y activaciones individuales tras una quema en perfil aislado; [pruebas y límite](specs/011-competitivo-completo/verification.md#soldado-y-brazo-de-peltre--dos-defensores-reales-aislados). E3 continúa abierta.

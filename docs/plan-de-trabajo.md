@@ -1,5 +1,7 @@
 # Plan de trabajo por fases
 
+El [contrato de Esconderse integrado](specs/011-competitivo-completo/integracion-esconderse.md) está revisado. Siguiente paso: definir la operación estructurada de reacción y ejecutar el ensayo local 2–4 con pruebas de privacidad y restauración. Prioridad entre titulares, Target propio automático, derrota directa, E3 y admisión quedan pendientes.
+
 El [perfil integrado de Sobrevivir](specs/011-competitivo-completo/verification.md#implementación-de-sobrevivir-en-el-corte-integrado) está verificado en ensayo local. Siguiente paso propuesto: contratar otra familia cotejada para integrarla con Sobrevivir y Defensores en la misma autoridad. E3 y admisión siguen abiertas.
 
 El [corte integrado de combate](specs/011-competitivo-completo/verification.md#implementación-del-primer-corte-integrado-de-combate) une E2 con Soldado/Brazo en un perfil de ensayo 2–4, con ruta hasta victoria y restauración. Siguiente lote E3: integrar otra familia del mercado con fuentes cotejadas, guardias de contenido y pruebas sobre la misma autoridad. A1–A6, admisión y distribución continúan pendientes.

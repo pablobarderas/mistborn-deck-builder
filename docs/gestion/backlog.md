@@ -1,5 +1,7 @@
 # Backlog por fases
 
+- E3, contrato de Esconderse integrado, R2 documental: dos copias, primaria, Savant y reacción en una autoridad con Defensores y Sobrevivir; revisión independiente favorable. [Tarea](../specs/011-competitivo-completo/tasks.md#contrato-de-esconderse-en-el-corte-integrado) · [Contrato](../specs/011-competitivo-completo/integracion-esconderse.md) · [Evidencia](../specs/011-competitivo-completo/verification.md#contrato-de-esconderse-en-el-corte-integrado). Sin implementación ni admisión.
+
 - E3, Sobrevivir integrado, R2: perfil local con dos copias y Defensores verificado; dirigida 2–4, bordes y seis regresiones aprobadas, revisión independiente favorable. [Tarea](../specs/011-competitivo-completo/tasks.md#implementación-de-sobrevivir-en-el-corte-integrado) · [Contrato](../specs/011-competitivo-completo/integracion-sobrevivir.md) · [Evidencia](../specs/011-competitivo-completo/verification.md#implementación-de-sobrevivir-en-el-corte-integrado). Sin issue ni admisión.
 
 - E3, contrato de Sobrevivir integrado, R2 documental: dos copias, pagos distintos, curación y nivel II definidos y revisados; antecedente del ensayo funcional. [Tarea](../specs/011-competitivo-completo/tasks.md#contrato-de-sobrevivir-en-el-corte-integrado) · [Contrato](../specs/011-competitivo-completo/integracion-sobrevivir.md) · [Evidencia](../specs/011-competitivo-completo/verification.md#contrato-de-sobrevivir-en-el-corte-integrado). Sin issue ni admisión.

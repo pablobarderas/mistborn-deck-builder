@@ -1,5 +1,11 @@
 # E3.1 — Verificación y traspaso
 
+## Contrato de Esconderse en el corte integrado
+
+2026-12-02. Base publicada/local `27acc5ee6c9154b7652a8f198d5afb00e16f60fb`, `main` limpia tras `fetch`. [Tarea](tasks.md#contrato-de-esconderse-en-el-corte-integrado) · [contrato](integracion-esconderse.md). R2 documental: define un perfil futuro con dos Esconderse junto a E2, Soldado, Brazo y Sobrevivir, manteniendo 82 copias y una autoridad. Contrata compra/ciclo, primaria cobre, Savant, reacción a derrota ordinaria, nivel II, identidad, privacidad y restauración. Separa los disparadores de derrota directa todavía ausentes, la prioridad de varios titulares y la continuación automática de Target propio; no añade código ni admite el mercado E3.
+
+`sdd_rules` (GPT-6.1 Sol, alto), solo lectura, contrastó SRC-001/002/005, FAQ actual, REG y DEC-031/054. `sdd_reviewer` (GPT-6.1 Sol, alto), solo lectura, detectó cuatro límites omitidos: limpieza de mano, Defensor derrotado automáticamente por Target propio, inferencia de manos al rechazar múltiples titulares y condición/efecto `pendiente` de reacción. Se corrigieron junto con la hora de robo, y emitió dictamen documental final favorable. Enlaces locales, anclas, rutas y diff comprobados. No se ejecutó Godot porque esta entrega solo modifica documentos. Sin issue ni dispensa de controles; continúa la dispensa humana limitada de frontera de sesión registrada en tasks. No hay medición de tokens/coste. Primer paso siguiente: especificar la representación estructurada de la reacción, implementar y probar este perfil con los límites explícitos; E3, admisión y distribución permanecen abiertas.
+
 ## Implementación de Sobrevivir en el corte integrado
 
 2026-12-02. Base publicada/local `2dfe00961f98b31872a8dd7a2029731e5d7805ef`, `main` con cambios locales propios tras `fetch`; [tarea](tasks.md#implementación-de-sobrevivir-en-el-corte-integrado) y [contrato](integracion-sobrevivir.md). El perfil nuevo conserva una sola autoridad E2 + Soldado/Brazo y sustituye dos fixtures por las dos copias cotejadas de Sobrevivir, promocionadas solo en memoria. Vincula las fuentes y descriptores a un hash normalizado fijo y mantiene en su identidad la dependencia heredada de Soldado/Brazo. No cambia el catálogo ni admite la carta al producto.

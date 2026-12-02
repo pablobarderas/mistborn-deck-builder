@@ -1,5 +1,7 @@
 # Estado actual
 
+El [contrato revisado de Esconderse integrado](specs/011-competitivo-completo/integracion-esconderse.md) define dos copias, primaria de cobre, Savant y reacción ante derrota ordinaria sobre el corte con Defensores y Sobrevivir. Revisión documental favorable. La prioridad entre titulares y la continuación automática de Target propio siguen pendientes; no hay implementación integrada de Esconderse ni admisión de la carta.
+
 El [ensayo integrado de Sobrevivir](specs/011-competitivo-completo/verification.md#implementación-de-sobrevivir-en-el-corte-integrado) añade dos copias cotejadas al corte competitivo local con dos pagos de peltre, curación, nivel II y observación por Defensores. La dirigida de 1736 comprobaciones, 113 bordes finales y seis regresiones pasaron; revisión independiente favorable. E3 y la admisión de contenido siguen abiertas.
 
 El [primer corte integrado de combate](specs/011-competitivo-completo/verification.md#implementación-del-primer-corte-integrado-de-combate) ejecuta en una sola autoridad E2 con Soldado y Brazo de peltre: tres partidas locales de ensayo 2–4 completan compra, ciclo, peltre, dos Defensores y victoria. Prueba dirigida y cinco regresiones aprobadas. Solo se promocionan dos descriptores en memoria; E3, las otras familias, admisión, interfaz y distribución siguen pendientes.

@@ -1,5 +1,7 @@
 # Registro de trabajo
 
+- 2026-12-02. E3: contrato revisado de Esconderse integrado con dos copias, primaria de cobre, Savant y reacción ordinaria. Contraste de reglas y revisión independiente favorables tras precisar limpieza, Target propio, privacidad y descriptor incompleto. Implementación, admisión y distribución pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#contrato-de-esconderse-en-el-corte-integrado).
+
 - 2026-12-02. E3: Sobrevivir integrado en ensayo local competitivo con dos copias, doble pago de peltre, curación, Defensores y nivel II. Dirigida Godot 4.7.2 con 1736 comprobaciones, 113 bordes finales y seis regresiones correctas; revisión independiente favorable tras corregir identidad y prueba de desbordamiento. E3, admisión y distribución siguen abiertas. [Evidencia](specs/011-competitivo-completo/verification.md#implementación-de-sobrevivir-en-el-corte-integrado).
 
 - 2026-12-01. E3: contrato revisado para integrar Sobrevivir con dos copias, doble pago de peltre, curación y nivel II sobre el corte de Defensores. Corregida la regla de cupo para cartas/fulguración. Implementación y admisión pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#contrato-de-sobrevivir-en-el-corte-integrado).
