@@ -33,13 +33,16 @@ func _closed_content() -> bool:
 	var counts: Dictionary = {}
 	for id: String in _manifest.market_cards:
 		counts[id] = counts.get(id, 0) + 1
-	for id: String in MARKET:
-		if counts.get(id, 0) != 20:
+	var expected: Dictionary = _market_counts()
+	for id: String in expected:
+		if counts.get(id, 0) != expected[id]:
 			return false
-	for id: String in ALLIES:
-		if counts.get(id, 0) != 1:
-			return false
-	return counts.size() == MARKET.size() + ALLIES.size()
+	return counts.size() == expected.size()
+
+
+func _market_counts() -> Dictionary:
+	return {"e2_mision": 20, "e2_combate": 20, "e2_monedas": 20, "e2_equilibrio": 20,
+		"mercado_05_f01_derecha": 1, "mercado_02_f04_derecha": 1}
 
 
 func _market_definition_supported(definition: Dictionary) -> bool:

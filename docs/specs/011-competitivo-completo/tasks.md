@@ -32,6 +32,12 @@ Aceptación: ID y fuente cotejados, manifiesto 82 copias, dos pagos distintos, s
 
 Estado: contrato documental completado y corregido tras revisión de cupo, identidad y suministro. [Evidencia](verification.md#contrato-de-sobrevivir-en-el-corte-integrado). Implementación y admisión pendientes.
 
+## Implementación de Sobrevivir en el corte integrado
+
+2026-12-01. Base publicada/local `2dfe00961f98b31872a8dd7a2029731e5d7805ef`, `main` limpia tras `fetch`. Se continúa por instrucción humana expresa de avanzar al siguiente objetivo en este chat; la dispensa afecta solo la frontera de sesión. Objetivo funcional: realizar el [contrato](integracion-sobrevivir.md) con dos copias en un perfil local nuevo, una autoridad y partidas 2–4 hasta victoria. R2 por doble pago, metal, salud, compras, autoridad y restauración. Coordinador: código, pruebas, memoria e integración; `sdd_reviewer`: revisión final independiente de solo lectura. Sin issue ni dispensa de controles.
+
+Aceptación: manifiesto cerrado 78 fixtures E2 + dos Defensores + dos Sobrevivir; identidades/fuentes cotejadas; primaria y adicional con fuentes distintas, omisión, combustible/refresco, nivel II, salud máxima y observación por Defensores; pruebas 2–4 en misma partida, rechazos, vistas, reenvío, restauración y regresiones. Plan: extender el perfil de ensayo sin alterar E2 ni el corte previo, introducir fixture y acciones, probar dirigida y regresiones, corregir hallazgos, revisar independiente y cerrar solo con evidencia completa. `sdd_developer` (GPT-6.1 Sol, medio) fue propietario de fixtures, test y despachador; coordinador de código y memoria. `sdd_rules` contrastó SRC/FAQ/REG/DEC; `sdd_reviewer` revisó el diff final, ambos solo lectura. Máximo dos subagentes simultáneos, sin delegación secundaria. Estado: aceptación satisfecha en el ensayo, dirigida 1736, bordes finales 113 y seis regresiones aprobadas, revisión final favorable. [Evidencia y traspaso](verification.md#implementación-de-sobrevivir-en-el-corte-integrado). E3 y admisión siguen abiertas; siguiente paso propuesto, contrato de otra familia cotejada en el mismo corte.
+
 ## Inventario E3.1
 
 2026-11-24. Recuperación: `main`, HEAD y `origin/main` en `5cb60011410d855304a0c2616487cee92a91aada`, árbol limpio tras `fetch`. E2 está publicada; E1 conserva el cotejo humano pendiente. Objetivo acotado por esa dependencia: registrar los 65 diseños y 82 copias del mercado con ID estable, localizador y huella de fuente local, sin transcribir efectos ni admitir cartas al producto.

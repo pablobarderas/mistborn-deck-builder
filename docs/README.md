@@ -1,5 +1,7 @@
 # Documentación del proyecto
 
+[Sobrevivir en el corte integrado](specs/011-competitivo-completo/integracion-sobrevivir.md): dos copias en el ensayo competitivo local junto a Soldado y Brazo de peltre; [verificación y límites](specs/011-competitivo-completo/verification.md#implementación-de-sobrevivir-en-el-corte-integrado). E3 continúa abierta.
+
 [Soldado y Brazo de peltre juntos](specs/011-competitivo-completo/soldado-brazo-perfil-aislado.md): dos Defensores reales y activaciones individuales tras una quema en perfil aislado; [pruebas y límite](specs/011-competitivo-completo/verification.md#soldado-y-brazo-de-peltre--dos-defensores-reales-aislados). E3 continúa abierta.
 
 [Lanzamonedas en perfil aislado](specs/011-competitivo-completo/lanzamonedas-perfil-aislado.md): aliado que observa acero quemado y puede derrotar directamente con Defensores y Esconderse; [pruebas y límites](specs/011-competitivo-completo/verification.md#lanzamonedas--perfil-aislado-con-defensores-y-esconderse). E3 continúa abierta.
