@@ -1,5 +1,7 @@
 # Plan de trabajo por fases
 
+El [modelo estructurado de Asesinar](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-asesinar) valida su primaria, dependencia de dos aceros, Empujar y derrota directa en catálogo v5; mantiene el descriptor borrador. Siguiente entrega funcional: integrarlo por ID en la autoridad local con Esconderse y Defensores, cubriendo compra/ciclo, Empujar, nivel II y victoria 2–4. E3 y admisión siguen abiertas.
+
 El [ensayo integrado de Esconderse](specs/011-competitivo-completo/verification.md#implementación-de-esconderse-en-el-corte-integrado) reúne E2, Soldado/Brazo, Sobrevivir y dos Esconderse en una autoridad local. Dirigida, casos focales, siete regresiones y revisión independiente favorables. Siguiente lote E3: integrar una familia cotejada cuya interacción de combate y ventanas esté contratada, manteniendo prioridad entre titulares y admisión pendientes.
 
 El [modelo de reacción de Esconderse](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-la-reacción-de-esconderse) está implementado en catálogo y descriptor borrador, con pruebas y revisión independiente favorables. Su contrato ya se usa en el ensayo integrado. La regresión runtime adicional quedó sin resultado y no forma parte del cierre acreditado.

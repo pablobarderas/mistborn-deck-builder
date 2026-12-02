@@ -57,8 +57,18 @@
           "limite_por_turno": null,
           "efectos": [
             {
-              "op": "pendiente",
-              "nota": "3 de combate y Empujar 1 opcional: eliminar una carta del Mercado y reponer inmediatamente."
+              "op": "ganar",
+              "recurso": "ataque",
+              "cantidad": 3,
+              "objetivo": "propio"
+            },
+            {
+              "op": "empujar",
+              "cantidad": 1,
+              "opcional": true,
+              "origen": "mercado",
+              "destino": "eliminadas",
+              "reponer": true
             }
           ]
         },
@@ -66,16 +76,31 @@
           "id": "adicional_acero",
           "momento": "al_jugar",
           "condicion": {
-            "op": "metal_asignado",
-            "metales": [
-              "acero"
+            "op": "todas",
+            "condiciones": [
+              {
+                "op": "metal_asignado",
+                "metales": [
+                  "acero"
+                ]
+              },
+              {
+                "op": "primaria_aplicada",
+                "habilidad_id": "principal_acero"
+              }
             ]
           },
           "limite_por_turno": null,
           "efectos": [
             {
-              "op": "pendiente",
-              "nota": "Tras la primaria, otro acero derrota a un aliado rival. DEC-053/054."
+              "op": "derrotar_aliado",
+              "cantidad": 1,
+              "objetivo": "oponente",
+              "origen": "juego",
+              "destino": "descarte",
+              "respetar_defensor": true,
+              "admite_reaccion": true,
+              "gasta_combate": false
             }
           ]
         }

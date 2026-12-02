@@ -5,7 +5,7 @@ const Rules = preload("res://scripts/game/asesinar_rules.gd")
 const LocalState = preload("res://scripts/game/local_competitive_state.gd")
 const Catalog = preload("res://scripts/catalog/catalog_validator.gd")
 const PROFILE: String = "asesinar_aislado_v1_snapshot8"
-const DESCRIPTOR_HASH: String = "d15b9aceb7d5b03280193ca7b2dce887ec9a365e692c7fee37a7ceb7f44799e1"
+const DESCRIPTOR_HASH: String = "b32f5dab9e09d41767a7d84d7f361ccae4f7198fba12a9083453ddb85b8a4aaa"
 const KINDS: Array[String] = ["jugar_asesinar", "adicional_asesinar", "reaccionar_esconderse", "refrescar_metal"]
 class SnapshotSource extends RefCounted:
 	func latest(_match_id: String, _profile_id: String) -> Dictionary:
@@ -18,12 +18,15 @@ var _thread: int = OS.get_thread_caller_id()
 var _busy: bool = false
 
 func _init() -> void:
-	var text: String = FileAccess.get_file_as_string("res://data/asesinar.json")
+	var text: String = _descriptor_text()
 	var document: Variant = JSON.parse_string(text)
 	_supported = text.sha256_text() == DESCRIPTOR_HASH and document is Dictionary and Catalog.new().validate(document).ok
 	_identity = PROFILE + "_" + text.sha256_text()
 	super(Setup.definitions(), _identity)
 	_state = LocalState.new(Setup.definitions(), _identity)
+
+static func _descriptor_text() -> String:
+	return FileAccess.get_file_as_string("res://data/asesinar.json").replace("\r\n", "\n")
 
 func is_supported() -> bool:
 	return _supported
@@ -32,7 +35,7 @@ func profile_identity() -> String:
 	return _identity
 
 func _intact() -> bool:
-	return _supported and _state._definitions == Setup.definitions() and _state._catalog_id == _identity and _identity == PROFILE + "_" + DESCRIPTOR_HASH and FileAccess.get_file_as_string("res://data/asesinar.json").sha256_text() == DESCRIPTOR_HASH
+	return _supported and _state._definitions == Setup.definitions() and _state._catalog_id == _identity and _identity == PROFILE + "_" + DESCRIPTOR_HASH and _descriptor_text().sha256_text() == DESCRIPTOR_HASH
 
 func load_authority_snapshot(_document: Variant) -> Dictionary:
 	return {"ok": false}

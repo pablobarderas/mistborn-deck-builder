@@ -1,8 +1,12 @@
 # Documentación del proyecto
 
-[Modelo de reacción de Esconderse](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-la-reacción-de-esconderse): condición y efecto estructurados en catálogo v5, con primaria y Savant descritos en el borrador; ejecución integrada pendiente.
+[Modelo estructurado de Asesinar](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-asesinar): primaria, Empujar opcional y derrota directa condicionada a dos aceros en borrador v5; integración funcional y admisión pendientes.
 
-[Contrato propuesto de Esconderse integrado](specs/011-competitivo-completo/integracion-esconderse.md): dos copias, primaria, Savant y reacción ante derrota ordinaria en la misma autoridad local; prioridad entre titulares y admisión pendientes.
+[Esconderse en el corte integrado](specs/011-competitivo-completo/verification.md#implementación-de-esconderse-en-el-corte-integrado): dos copias en el ensayo competitivo local con E2, Soldado/Brazo y Sobrevivir; compra, Savant, reacción y victoria 2–4 verificadas. Prioridad entre titulares, admisión y distribución pendientes.
+
+[Modelo de reacción de Esconderse](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-la-reacción-de-esconderse): condición y efecto estructurados en catálogo v5, con primaria y Savant descritos en el borrador; el ensayo integrado figura arriba.
+
+[Contrato de Esconderse integrado](specs/011-competitivo-completo/integracion-esconderse.md): dos copias, primaria, Savant y reacción ante derrota ordinaria en la misma autoridad local; prioridad entre titulares y admisión pendientes.
 
 [Sobrevivir en el corte integrado](specs/011-competitivo-completo/integracion-sobrevivir.md): dos copias en el ensayo competitivo local junto a Soldado y Brazo de peltre; [verificación y límites](specs/011-competitivo-completo/verification.md#implementación-de-sobrevivir-en-el-corte-integrado). E3 continúa abierta.
 

@@ -1,5 +1,7 @@
 # Estado actual
 
+El [modelo estructurado de Asesinar](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-asesinar) sustituye las notas pendientes de su borrador por primaria de acero con Empujar opcional y secundaria de derrota directa condicionada a la primaria y otro acero. Catálogo, perfil aislado y dos regresiones pasaron; revisión independiente sin bloqueantes. No ejecuta Asesinar en la autoridad integrada ni admite la carta al producto.
+
 El [ensayo integrado de Esconderse](specs/011-competitivo-completo/verification.md#implementación-de-esconderse-en-el-corte-integrado) ejecuta dos copias junto a E2, Soldado/Brazo y Sobrevivir en una autoridad competitiva local. La dirigida completa y los casos focales pasaron con partidas naturales 2–4, restauración y victoria; regresiones y cierre metodológico constan en la tarea. Es contenido de ensayo: E3, admisión, prioridad entre titulares y continuación de Target propio con Defensor siguen pendientes.
 
 El [modelo estructurado de Esconderse](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-la-reacción-de-esconderse) declara primaria, reacción y Savant en el borrador y valida la pareja de operaciones de derrota de aliado en catálogo v5. Pasaron catálogo y dos perfiles aislados, con revisión independiente favorable. Una regresión adicional del catálogo runtime quedó sin resultado tras interrumpir su ejecución prolongada. El modelo por sí solo no ejecuta la carta ni la admite al producto; su ejecución local corresponde al perfil integrado de ensayo.

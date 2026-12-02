@@ -94,6 +94,7 @@ func _run() -> void:
 	_metal_link_cases(validator)
 	_initial_content_cases(validator)
 	_esconderse_reaction_model_cases(validator)
+	_asesinar_structured_model_cases(validator)
 	var database: Node = root.get_node("Database")
 	_expect(database.is_loaded and database.get_verified_definitions().is_empty(), "Autoload filtra muestras.")
 	var definition: Dictionary = database.get_definition("kelsier")
@@ -475,6 +476,81 @@ func _esconderse_reaction_model_cases(validator: RefCounted) -> void:
 	legacy.version_esquema = 4
 	_assert_rejected(validator.validate(legacy), ".condicion.op")
 
+
+
+func _asesinar_structured_model_cases(validator: RefCounted) -> void:
+	var document: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/asesinar.json"))
+	_expect(document is Dictionary, "Asesinar JSON válido.")
+	if not document is Dictionary:
+		return
+	var card: Dictionary = document.cartas[0]
+	_expect(card.revision.estado == "borrador" and card.cantidad == 1 and card.habilidades.size() == 2, "Asesinar conserva borrador, copia única y dos habilidades.")
+	_expect(validator.validate(document).ok, "Primaria, Empujar y adicional estructurados válidos.")
+	_expect(not validator._has_pending(card), "Asesinar no conserva operaciones descriptivas pendientes.")
+	var gain: Dictionary = card.habilidades[0].efectos[0]
+	_expect(gain.op == "ganar" and gain.recurso == "ataque" and gain.cantidad == 3 and gain.objetivo == "propio" and card.habilidades[0].efectos[1].op == "empujar", "La primaria concede tres antes de ofrecer Empujar.")
+	var promoted: Dictionary = document.duplicate(true)
+	promoted.cartas[0].revision = {"estado": "verificada", "idioma_verificado": true, "dudas": []}
+	_expect(validator.validate(promoted).ok, "La copia en memoria admite revisión estructural sin pendientes.")
+	var renamed: Dictionary = document.duplicate(true)
+	renamed.cartas[0].habilidades[0].id = "otra_primaria"
+	renamed.cartas[0].habilidades[1].condicion.condiciones[1].habilidad_id = "otra_primaria"
+	_expect(validator.validate(renamed).ok, "Dependencia usa un ID local válido y no un nombre incrustado.")
+	var cases: Array[Dictionary] = [
+		{"path": ["habilidades", 1, "condicion", "condiciones", 1, "habilidad_id"], "value": "ausente", "field": "habilidad_id"},
+		{"path": ["habilidades", 1, "condicion", "condiciones", 1, "habilidad_id"], "value": "adicional_acero", "field": "habilidad_id"},
+		{"path": ["habilidades", 1, "condicion", "condiciones", 1, "habilidad_id"], "value": "ID inválido", "field": "habilidad_id"},
+		{"path": ["habilidades", 1, "condicion", "condiciones", 1, "habilidad_id"], "value": {}, "field": "habilidad_id"},
+		{"path": ["habilidades", 1, "condicion", "op"], "value": "alguna", "field": ".condicion"},
+		{"path": ["habilidades", 1, "condicion", "condiciones", 0], "value": {"op": "siempre"}, "field": ".condicion"},
+		{"path": ["habilidades", 1, "condicion"], "value": {"op": "metal_asignado", "metales": ["acero"]}, "field": ".efectos"},
+		{"path": ["habilidades", 0, "efectos", 1, "cantidad"], "value": 2, "field": ".cantidad"},
+		{"path": ["habilidades", 0, "efectos", 1, "cantidad"], "value": true, "field": ".cantidad"},
+		{"path": ["habilidades", 0, "efectos", 1, "opcional"], "value": false, "field": ".opcional"},
+		{"path": ["habilidades", 0, "efectos", 1, "reponer"], "value": false, "field": ".reponer"},
+		{"path": ["habilidades", 0, "efectos", 1, "origen"], "value": "mano", "field": ".origen"},
+		{"path": ["habilidades", 0, "efectos", 1, "destino"], "value": "descarte", "field": ".destino"},
+		{"path": ["habilidades", 1, "efectos", 0, "cantidad"], "value": 2, "field": ".cantidad"},
+		{"path": ["habilidades", 1, "efectos", 0, "objetivo"], "value": "jugador", "field": ".objetivo"},
+		{"path": ["habilidades", 1, "efectos", 0, "origen"], "value": "mano", "field": ".origen"},
+		{"path": ["habilidades", 1, "efectos", 0, "destino"], "value": "eliminadas", "field": ".destino"},
+		{"path": ["habilidades", 1, "efectos", 0, "respetar_defensor"], "value": false, "field": ".respetar_defensor"},
+		{"path": ["habilidades", 1, "efectos", 0, "admite_reaccion"], "value": false, "field": ".admite_reaccion"},
+		{"path": ["habilidades", 1, "efectos", 0, "gasta_combate"], "value": true, "field": ".gasta_combate"},
+		{"path": ["habilidades", 1, "efectos", 0, "gasta_combate"], "value": 0, "field": ".gasta_combate"},
+	]
+	for test_case: Dictionary in cases:
+		var malformed: Dictionary = document.duplicate(true)
+		var path: Array = ["cartas", 0]
+		path.append_array(test_case.path)
+		_replace_field(malformed, path, test_case.value)
+		_assert_rejected(validator.validate(malformed), test_case.field)
+	for index: int in [0, 1]:
+		for moment: String in ["reaccion", "al_comprar", "metal_quemado"]:
+			var wrong_context: Dictionary = document.duplicate(true)
+			wrong_context.cartas[0].habilidades[index].momento = moment
+			_assert_rejected(validator.validate(wrong_context), ".efectos")
+		var extra: Dictionary = document.duplicate(true)
+		extra.cartas[0].habilidades[index].efectos[-1].nota = "texto no ejecutable"
+		_assert_rejected(validator.validate(extra), ".efectos")
+		var nested: Dictionary = document.duplicate(true)
+		var effect: Dictionary = nested.cartas[0].habilidades[index].efectos[-1].duplicate(true)
+		nested.cartas[0].habilidades[index].efectos = [{"op": "elegir", "min": 1, "max": 1, "opciones": [[effect]]}]
+		_assert_rejected(validator.validate(nested), ".op")
+	for kind: String in ["aliado", "entrenamiento", "personaje"]:
+		var wrong_kind: Dictionary = document.duplicate(true)
+		wrong_kind.cartas[0].tipo = kind
+		_assert_rejected(validator.validate(wrong_kind), ".efectos")
+	var legacy: Dictionary = document.duplicate(true)
+	legacy.version_esquema = 4
+	_assert_rejected(validator.validate(legacy), ".efectos")
+	var future: Dictionary = document.duplicate(true)
+	future.cartas[0].habilidades.append({"id": "futura", "momento": "al_jugar", "condicion": {"op": "metal_asignado", "metales": ["acero"]}, "limite_por_turno": null, "efectos": [{"op": "ganar", "recurso": "ataque", "cantidad": 1, "objetivo": "propio"}]})
+	future.cartas[0].habilidades[1].condicion.condiciones[1].habilidad_id = "futura"
+	_assert_rejected(validator.validate(future), "habilidad_id")
+	var reversed: Dictionary = document.duplicate(true)
+	reversed.cartas[0].habilidades.reverse()
+	_assert_rejected(validator.validate(reversed), "habilidad_id")
 
 func _replace_field(document: Dictionary, path: Array, value: Variant) -> void:
 	var parent: Variant = document
