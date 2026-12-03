@@ -1,5 +1,13 @@
 # E3.1 — Registro trazable del mercado competitivo
 
+## Integración de Lanzamonedas en el corte competitivo local
+
+2026-12-03. Base publicada/local `d3eac10b00ec0a98bbe530e3fcb63d334a0529fc`, rama `main` limpia tras consultar GitHub. Objetivo: ejecutar el [contrato](integracion-lanzamonedas.md) con una Lanzamonedas cotejada en la misma autoridad local que Asesinar, Defensores y Esconderse, sin admitir E3. Riesgo R2 por observación persistente de acero, derrota directa, privacidad, estado, identidad y victoria. Sin issue ni dispensa.
+
+Aceptación: manifiesto cerrado de 82 instancias (74 fixtures E2 y ocho cartas cotejadas); compra/ciclo y permanencia, Defensa 3, acero de ficha/carta/Atium/fulguración y previo a entrar; primaria +2 y secundaria tras dos aceros con orden y límites por instancia y turno; convivencia con Asesinar, Defensores, Esconderse y Target conforme al contrato; nivel II, rechazo atómico, privacidad, restauración/reenvío y partidas naturales 2–4 con victoria. Mantener los límites explícitos de múltiples reactores y Target propio automático. Verificar Godot dirigido y regresiones afectadas, fuentes SRC/FAQ/REG/DEC, diff y enlaces, con revisión final independiente.
+
+Plan y responsables: coordinador en especificación, integración, memoria y publicación; `sdd_developer` en código, fixture, pruebas y comando de prueba; `sdd_rules` en contraste de fuentes, solo lectura; `sdd_reviewer` en revisión final independiente, solo lectura. Implementar el perfil derivado de Asesinar, probar rutas positivas/adversas y corregir hallazgos antes del cierre. Estado: entrega de ensayo completada con dirigida, naturales 2–4, ocho regresiones y revisión final favorable. [Evidencia](verification.md#integración-de-lanzamonedas-en-el-corte-competitivo-local).
+
 ## Modelo estructurado de Lanzamonedas como requisito de integración
 
 2026-12-03. Base publicada/local `b2225bb68f413b8b3f881805a394ec8e21d8ad8f`, `main` limpia tras consultar GitHub. Objetivo: sustituir el efecto `pendiente` de la secundaria del borrador de Lanzamonedas por una condición y operación estructuradas que expresen dos aceros observados, primaria previa y derrota directa de un Aliado rival; no ejecutar aún la carta en el corte integrado ni admitir E3. Riesgo R2 por contrato de catálogo y efecto de derrota con Defensores/Esconderse. Sin issue ni dispensa.
