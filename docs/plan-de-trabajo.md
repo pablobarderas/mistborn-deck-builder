@@ -1,5 +1,7 @@
 # Plan de trabajo por fases
 
+El [contrato de Lanzamonedas integrada](specs/011-competitivo-completo/integracion-lanzamonedas.md) fija la próxima familia del ensayo local 2–4 y sus pruebas futuras, con contraste de reglas favorable y revisión independiente documental favorable. Siguiente objetivo tras cerrar este contrato: modelar estructuralmente la secundaria de Lanzamonedas, aún `pendiente` en el borrador de catálogo v5, sin admitir la carta. Después podrá implementarse en la misma autoridad que Asesinar, Defensores y Esconderse. Prioridad entre titulares, Target propio automático con Defensor y puertas E3 siguen abiertos.
+
 El [ensayo integrado de Asesinar](specs/011-competitivo-completo/verification.md#integración-de-asesinar-en-el-corte-competitivo-local) añade una copia cotejada al perfil local E2 + Defensores + Sobrevivir + Esconderse. Dirigidas, naturales 2–4 y ocho regresiones aprobaron; revisión final independiente favorable. Siguiente entrega propuesta: contratar otra familia cotejada en la misma autoridad y mantener las puertas de admisión E3. Prioridad entre titulares, Target propio automático con Defensor, otros modos y distribución permanecen abiertos.
 
 El [modelo estructurado de Asesinar](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-asesinar) valida su primaria, dependencia de dos aceros, Empujar y derrota directa en catálogo v5; mantiene el descriptor borrador. Su ejecución integrada de ensayo se describe arriba. E3 y admisión siguen abiertas.

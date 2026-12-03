@@ -1,5 +1,7 @@
 # Estado actual
 
+El [contrato de Lanzamonedas integrada](specs/011-competitivo-completo/integracion-lanzamonedas.md) propone añadir una copia cotejada al ensayo competitivo local con Asesinar, Defensores y Esconderse. Contraste de reglas favorable; revisión independiente documental favorable. El descriptor conserva su secundaria `pendiente`: no hay ejecución integrada ni admisión E3. Primero debe modelarse y probarse en catálogo; compra, umbrales observados, reacción y victoria del perfil nuevo siguen sin implementar.
+
 El [ensayo integrado de Asesinar](specs/011-competitivo-completo/verification.md#integración-de-asesinar-en-el-corte-competitivo-local) ejecuta una copia cotejada junto a E2, Soldado/Brazo, Sobrevivir y Esconderse en una autoridad local de 82 instancias. Compra/ciclo, Empujar, segunda quema de acero, derrota directa con Defensores y reacción privada, metal, nivel II y victoria natural 2–4 pasaron junto a ocho regresiones; revisión final independiente favorable. El descriptor sigue en borrador: E3, admisión, prioridad entre titulares, otros modos y distribución siguen pendientes.
 
 El [modelo estructurado de Asesinar](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-asesinar) sustituye las notas pendientes de su borrador por primaria de acero con Empujar opcional y secundaria de derrota directa condicionada a la primaria y otro acero. Catálogo, perfil aislado y dos regresiones pasaron; revisión independiente sin bloqueantes. La ejecución integrada del ensayo se describe arriba; la carta no está admitida al producto.
