@@ -95,6 +95,7 @@ func _run() -> void:
 	_initial_content_cases(validator)
 	_esconderse_reaction_model_cases(validator)
 	_asesinar_structured_model_cases(validator)
+	_lanzamonedas_structured_model_cases(validator)
 	var database: Node = root.get_node("Database")
 	_expect(database.is_loaded and database.get_verified_definitions().is_empty(), "Autoload filtra muestras.")
 	var definition: Dictionary = database.get_definition("kelsier")
@@ -551,6 +552,82 @@ func _asesinar_structured_model_cases(validator: RefCounted) -> void:
 	var reversed: Dictionary = document.duplicate(true)
 	reversed.cartas[0].habilidades.reverse()
 	_assert_rejected(validator.validate(reversed), "habilidad_id")
+
+func _lanzamonedas_structured_model_cases(validator: RefCounted) -> void:
+	# LAN-01 / REG-024/037/038/051: observación sin pago, orden local y derrota protegida.
+	var document: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/lanzamonedas.json"))
+	_expect(validator.validate(document).ok and not validator._has_pending(document.cartas[0]), "Lanzamonedas estructurada sin pendientes.")
+	_expect(document.cartas[0].revision.estado == "borrador" and document.cartas[0].cantidad == 1, "Lanzamonedas conserva borrador y copia única.")
+	var promoted: Dictionary = document.duplicate(true)
+	promoted.cartas[0].revision = {"estado": "verificada", "idioma_verificado": true, "dudas": []}
+	_expect(validator.validate(promoted).ok, "Promover en memoria solo comprueba estructura sin pendientes.")
+	var renamed: Dictionary = document.duplicate(true)
+	renamed.cartas[0].habilidades[0].id = "otra_primaria"
+	renamed.cartas[0].habilidades[1].condicion.condiciones[1].habilidad_id = "otra_primaria"
+	_expect(validator.validate(renamed).ok, "Referencia local sin ID incrustado.")
+	var cases: Array[Dictionary] = [
+		{"path": ["habilidades", 1, "condicion", "condiciones", 0, "cantidad"], "value": 1},
+		{"path": ["habilidades", 1, "condicion", "condiciones", 0, "cantidad"], "value": true},
+		{"path": ["habilidades", 1, "condicion", "condiciones", 0, "metal"], "value": "peltre"},
+		{"path": ["habilidades", 1, "condicion", "condiciones", 0], "value": {"op": "metal_asignado", "metales": ["acero"]}},
+		{"path": ["habilidades", 1, "condicion", "condiciones", 1], "value": {"op": "siempre"}},
+		{"path": ["habilidades", 1, "condicion", "condiciones", 1, "habilidad_id"], "value": "ausente"},
+		{"path": ["habilidades", 1, "condicion", "condiciones", 1, "habilidad_id"], "value": "secundaria_acero"},
+		{"path": ["habilidades", 1, "condicion", "op"], "value": "alguna"},
+		{"path": ["habilidades", 0, "condicion", "metales"], "value": ["peltre"]},
+		{"path": ["habilidades", 0, "limite_por_turno"], "value": null},
+		{"path": ["habilidades", 1, "limite_por_turno"], "value": 2},
+		{"path": ["habilidades", 1, "efectos", 0, "cantidad"], "value": 2},
+		{"path": ["habilidades", 1, "efectos", 0, "objetivo"], "value": "propio"},
+		{"path": ["habilidades", 1, "efectos", 0, "origen"], "value": "mano"},
+		{"path": ["habilidades", 1, "efectos", 0, "destino"], "value": "eliminadas"},
+		{"path": ["habilidades", 1, "efectos", 0, "respetar_defensor"], "value": false},
+		{"path": ["habilidades", 1, "efectos", 0, "admite_reaccion"], "value": false},
+		{"path": ["habilidades", 1, "efectos", 0, "gasta_combate"], "value": true},
+		{"path": ["habilidades", 1, "efectos", 0, "nota"], "value": "no ejecutar texto"},
+	]
+	for test_case: Dictionary in cases:
+		var altered: Dictionary = document.duplicate(true)
+		var path: Array = ["cartas", 0]
+		path.append_array(test_case.path)
+		_replace_field(altered, path, test_case.value)
+		_assert_rejected(validator.validate(altered), "habilidades")
+	for malformed: Variant in [null, true, [], {}, "dos", 0, 3, 2.5]:
+		var altered: Dictionary = document.duplicate(true)
+		altered.cartas[0].habilidades[1].condicion.condiciones[0].cantidad = malformed
+		_assert_rejected(validator.validate(altered), "cantidad")
+	var extra_condition: Dictionary = document.duplicate(true)
+	extra_condition.cartas[0].habilidades[1].condicion.condiciones[0].nota = "texto"
+	_assert_rejected(validator.validate(extra_condition), "condicion")
+	var extra_effect: Dictionary = document.duplicate(true)
+	extra_effect.cartas[0].habilidades[1].efectos.append({"op": "sin_efecto"})
+	_assert_rejected(validator.validate(extra_effect), "efectos")
+	for kind: String in ["accion", "entrenamiento", "personaje"]:
+		var altered: Dictionary = document.duplicate(true)
+		altered.cartas[0].tipo = kind
+		_assert_rejected(validator.validate(altered), "habilidades")
+	for moment: String in ["al_jugar", "reaccion", "al_comprar"]:
+		var altered: Dictionary = document.duplicate(true)
+		altered.cartas[0].habilidades[1].momento = moment
+		_assert_rejected(validator.validate(altered), "habilidades")
+	var legacy: Dictionary = document.duplicate(true)
+	legacy.version_esquema = 4
+	_assert_rejected(validator.validate(legacy), "habilidades")
+	var reversed: Dictionary = document.duplicate(true)
+	reversed.cartas[0].habilidades.reverse()
+	_assert_rejected(validator.validate(reversed), "habilidad_id")
+	var nested: Dictionary = document.duplicate(true)
+	nested.cartas[0].habilidades[1].condicion.condiciones[0] = {"op": "todas", "condiciones": [nested.cartas[0].habilidades[1].condicion.condiciones[0]]}
+	_assert_rejected(validator.validate(nested), "condicion")
+	var nested_effect: Dictionary = document.duplicate(true)
+	nested_effect.cartas[0].habilidades[1].efectos = [{"op": "elegir", "min": 1, "max": 1, "opciones": [nested_effect.cartas[0].habilidades[1].efectos]}]
+	_assert_rejected(validator.validate(nested_effect), "efectos")
+	var future: Dictionary = document.duplicate(true)
+	future.cartas[0].habilidades.append(future.cartas[0].habilidades[0].duplicate(true))
+	future.cartas[0].habilidades[2].id = "futura"
+	future.cartas[0].habilidades[1].condicion.condiciones[1].habilidad_id = "futura"
+	_assert_rejected(validator.validate(future), "habilidad_id")
+
 
 func _replace_field(document: Dictionary, path: Array, value: Variant) -> void:
 	var parent: Variant = document

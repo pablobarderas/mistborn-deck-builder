@@ -172,8 +172,12 @@ func _validate_card(value: Variant, at: String, mission_version: bool, mission_p
 			var prevent_defeat: bool = initial_content_version and value["tipo"] == "accion" and ability["momento"] == "reaccion" \
 				and ability["condicion"] is Dictionary and ability["condicion"].get("op") == "derrota_aliado_pendiente"
 			var action_play: bool = initial_content_version and value["tipo"] == "accion" and ability["momento"] == "al_jugar"
-			var primary_dependency: bool = _primary_dependency(value["habilidades"], index, ability_at + ".condicion", action_play)
-			_effects(ability["efectos"], ability_at + ".efectos", 0, may_gain_mission, prevent_defeat, action_play, primary_dependency)
+			var ally_observation: bool = initial_content_version and value["tipo"] == "aliado" and ability["momento"] == "metal_quemado"
+			var ally_dependency: bool = _ally_primary_dependency(value["habilidades"], index, ability_at, ally_observation)
+			var primary_dependency: bool = false
+			if not ally_observation:
+				primary_dependency = _primary_dependency(value["habilidades"], index, ability_at + ".condicion", action_play)
+			_effects(ability["efectos"], ability_at + ".efectos", 0, may_gain_mission, prevent_defeat, action_play, primary_dependency, ally_dependency)
 			if prevent_defeat and (not ability["efectos"] is Array or ability["efectos"] != [{"op": "evitar_derrota", "objetivo": "aliado"}]):
 				_error(ability_at + ".efectos", "la reacción de derrota exige solo evitar_derrota del aliado pendiente")
 	if not _shape(value["revision"], ["estado", "idioma_verificado", "dudas"], [], at + ".revision"):
@@ -349,6 +353,54 @@ func _validate_verified_traits(card: Dictionary, at: String) -> void:
 		_error(at + ".coste_compra", "este tipo no usa coste de compra")
 
 
+func _contains_observation(value: Variant, depth: int) -> bool:
+	if depth > MAX_DEPTH or not value is Dictionary:
+		return false
+	if value.get("op") == "metal_observado":
+		return true
+	if value.get("condiciones") is Array:
+		for child: Variant in value.condiciones:
+			if _contains_observation(child, depth + 1):
+				return true
+	return false
+
+
+func _ally_primary_dependency(abilities: Array, current: int, at: String, ally_observation: bool) -> bool:
+	var ability: Dictionary = abilities[current]
+	var condition: Variant = ability.get("condicion")
+	var references: Array = []
+	_collect_primary_references(condition, references, 0)
+	if not ally_observation:
+		return false
+	if references.is_empty():
+		if _contains_observation(condition, 0):
+			_error(at + ".condicion", "observar dos aceros requiere primaria aplicada")
+		return false
+	if not condition is Dictionary or condition.get("op") != "todas" or not condition.get("condiciones") is Array or condition.condiciones.size() != 2 or references.size() != 1:
+		_error(at + ".condicion", "Aliado requiere conjunción directa de dos aceros observados y primaria aplicada")
+		return false
+	var observed: int = 0
+	var direct: int = 0
+	for child: Variant in condition.condiciones:
+		if child is Dictionary and child.size() == 3 and child.get("op") == "metal_observado" and child.get("metal") == "acero" and _integer(child.get("cantidad"), 2, 2):
+			observed += 1
+		elif child is Dictionary and child.get("op") == "primaria_aplicada":
+			direct += 1
+	if observed != 1 or direct != 1 or ability.get("limite_por_turno") != 1:
+		_error(at + ".condicion", "Aliado observa dos aceros sin pago propio, tras primaria y una vez por turno")
+		return false
+	var dependency: Dictionary = references[0]
+	for index: int in current:
+		var prior: Variant = abilities[index]
+		if prior is Dictionary and prior.get("id") == dependency.get("habilidad_id") and prior.get("momento") == "metal_quemado" and prior.get("condicion") == {"op": "metales_quemados", "metales": ["acero"]} and prior.get("limite_por_turno") == 1:
+			if not ability.get("efectos") is Array or ability.efectos.size() != 1 or not ability.efectos[0] is Dictionary or ability.efectos[0].get("op") != "derrotar_aliado":
+				_error(at + ".efectos", "la secundaria del Aliado requiere solo una derrota directa")
+				return false
+			return true
+	_error(at + ".condicion.habilidad_id", "la primaria debe observar acero antes en el mismo Aliado, una vez por turno")
+	return false
+
+
 func _primary_dependency(abilities: Array, current: int, at: String, action_play: bool) -> bool:
 	var condition: Variant = abilities[current].get("condicion")
 	var references: Array = []
@@ -401,14 +453,21 @@ func _condition(value: Variant, at: String, depth: int, metal_link_version: bool
 			if _shape(value, ["op", "nota"], [], at):
 				_text(value["nota"], at + ".nota", 2000)
 		"primaria_aplicada":
-			if not initial_content_version or card_type != "accion" or moment != "al_jugar" or depth != 1:
-				_error(at + ".op", "primaria_aplicada requiere condición directa de conjunción de acción v5 al_jugar")
+			if not initial_content_version or not ((card_type == "accion" and moment == "al_jugar") or (card_type == "aliado" and moment == "metal_quemado")) or depth != 1:
+				_error(at + ".op", "primaria_aplicada requiere conjunción directa de Acción al jugar o Aliado al observar en v5")
 			if _shape(value, ["op", "habilidad_id"], [], at):
 				_identifier(value["habilidad_id"], at + ".habilidad_id")
 		"derrota_aliado_pendiente":
 			if not initial_content_version or card_type != "accion" or moment != "reaccion" or depth != 0:
 				_error(at + ".op", "derrota pendiente requiere acción v5 de reacción directa")
 			_shape(value, ["op"], [], at)
+		"metal_observado":
+			if not initial_content_version or card_type != "aliado" or moment != "metal_quemado" or depth != 1:
+				_error(at + ".op", "metal observado requiere conjunción directa de Aliado v5 metal_quemado")
+			if _shape(value, ["op", "metal", "cantidad"], [], at):
+				_enum(value.metal, ["acero"], at + ".metal")
+				if not _integer(value.cantidad, 2, 2):
+					_error(at + ".cantidad", "el umbral observado requiere dos aceros")
 		"metales_quemados":
 			var may_use_atium: bool = initial_content_version and card_type == "personaje" and moment == "metal_quemado"
 			var allowed_metals: Array[String] = METALS.duplicate()
@@ -440,7 +499,7 @@ func _condition(value: Variant, at: String, depth: int, metal_link_version: bool
 			_error(at + ".op", "condición desconocida")
 
 
-func _effects(value: Variant, at: String, depth: int, may_gain_mission: bool = false, prevent_defeat: bool = false, action_play: bool = false, primary_dependency: bool = false) -> void:
+func _effects(value: Variant, at: String, depth: int, may_gain_mission: bool = false, prevent_defeat: bool = false, action_play: bool = false, primary_dependency: bool = false, ally_dependency: bool = false) -> void:
 	if depth > MAX_DEPTH:
 		_error(at, "profundidad máxima excedida")
 		return
@@ -467,8 +526,8 @@ func _effects(value: Variant, at: String, depth: int, may_gain_mission: bool = f
 						if not effect[key] is bool or not effect[key]:
 							_error(effect_at + "." + key, "se requiere true")
 			"derrotar_aliado":
-				if not action_play or not primary_dependency or depth != 0:
-					_error(effect_at + ".op", "derrotar_aliado requiere efecto raíz de acción v5 al_jugar con primaria aplicada")
+				if not ((action_play and primary_dependency) or ally_dependency) or depth != 0:
+					_error(effect_at + ".op", "derrotar_aliado requiere efecto raíz v5 con primaria aplicada y pago de Acción u observación de Aliado")
 				if _shape(effect, ["op", "cantidad", "objetivo", "origen", "destino", "respetar_defensor", "admite_reaccion", "gasta_combate"], [], effect_at):
 					if not _integer(effect.cantidad, 1, 1):
 						_error(effect_at + ".cantidad", "la derrota directa selecciona un aliado")
@@ -517,7 +576,7 @@ func _effects(value: Variant, at: String, depth: int, may_gain_mission: bool = f
 					if not _integer(effect["min"], 0, effect["opciones"].size()) or not _integer(effect["max"], 1, effect["opciones"].size()) or effect["min"] > effect["max"]:
 						_error(effect_at, "límites de elección inválidos")
 					for option: Variant in effect["opciones"]:
-						_effects(option, effect_at + ".opciones", depth + 1, may_gain_mission, prevent_defeat, action_play, primary_dependency)
+						_effects(option, effect_at + ".opciones", depth + 1, may_gain_mission, prevent_defeat, action_play, primary_dependency, ally_dependency)
 			_:
 				_error(effect_at + ".op", "operación desconocida; declarar pendiente si falta modelarla")
 

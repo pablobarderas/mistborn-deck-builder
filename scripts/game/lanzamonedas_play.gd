@@ -5,7 +5,7 @@ const Rules = preload("res://scripts/game/lanzamonedas_rules.gd")
 const LocalState = preload("res://scripts/game/local_competitive_state.gd")
 const Catalog = preload("res://scripts/catalog/catalog_validator.gd")
 const PROFILE: String = "lanzamonedas_aislado_v1_snapshot8"
-const DESCRIPTOR_HASH: String = "5cd0fd0bf9a421c72b77ce4bb488201da5edb81bfe33c9ce9880a4226a9353ae"
+const DESCRIPTOR_HASH: String = "dbb45c4c89ffb3826b2c452be0c1ac6c2970d99f6766cf2aa2bef4e2926ca36b"
 const KINDS: Array[String] = ["quemar_acero", "jugar_aliado", "activar_primaria", "activar_secundaria", "reaccionar_esconderse"]
 class SnapshotSource extends RefCounted:
 	func latest(_match_id: String, _profile_id: String) -> Dictionary:
@@ -18,7 +18,7 @@ var _thread: int = OS.get_thread_caller_id()
 var _busy: bool = false
 
 func _init() -> void:
-	var text: String = FileAccess.get_file_as_string("res://data/lanzamonedas.json")
+	var text: String = _descriptor_text()
 	var document: Variant = JSON.parse_string(text)
 	_supported = text.sha256_text() == DESCRIPTOR_HASH and document is Dictionary and Catalog.new().validate(document).ok
 	_identity = PROFILE + "_" + text.sha256_text()
@@ -32,7 +32,7 @@ func profile_identity() -> String:
 	return _identity
 
 func _intact() -> bool:
-	return _supported and _state._definitions == Setup.definitions() and _state._catalog_id == _identity and _identity == PROFILE + "_" + DESCRIPTOR_HASH and FileAccess.get_file_as_string("res://data/lanzamonedas.json").sha256_text() == DESCRIPTOR_HASH
+	return _supported and _state._definitions == Setup.definitions() and _state._catalog_id == _identity and _identity == PROFILE + "_" + DESCRIPTOR_HASH and _descriptor_text().sha256_text() == DESCRIPTOR_HASH
 
 func load_authority_snapshot(_document: Variant) -> Dictionary:
 	return {"ok": false}
@@ -150,3 +150,6 @@ func _begin() -> bool:
 		return false
 	_busy = true
 	return true
+
+func _descriptor_text() -> String:
+	return FileAccess.get_file_as_string("res://data/lanzamonedas.json").replace("\r\n", "\n")

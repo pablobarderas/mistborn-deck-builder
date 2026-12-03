@@ -1,6 +1,6 @@
 # Lanzamonedas en el corte competitivo local — contrato propuesto
 
-Estado: propuesta documental revisada favorablemente para el siguiente perfil; Lanzamonedas aún no se ejecuta en la autoridad integrada. Su descriptor sigue en borrador y la secundaria conserva un efecto `pendiente` en catálogo v5. El [perfil aislado](lanzamonedas-perfil-aislado.md) acredita solo su fixture cerrado.
+Estado: propuesta documental revisada favorablemente para el siguiente perfil; Lanzamonedas aún no se ejecuta en la autoridad integrada. Su descriptor sigue en borrador; la secundaria ya tiene un [modelo estructurado en catálogo v5](verification.md#modelo-estructurado-de-lanzamonedas), verificado y revisado favorablemente. El [perfil aislado](lanzamonedas-perfil-aislado.md) acredita solo su fixture cerrado.
 
 ## Fuente y frontera
 
@@ -23,7 +23,7 @@ El perfil futuro derivará del [ensayo integrado de Asesinar](integracion-asesin
 
 ## Autoridad, pruebas y límites
 
-Antes de ejecutar el perfil, una tarea de catálogo debe sustituir el efecto `pendiente` de la secundaria de `data/lanzamonedas.json` por una condición y operación estructuradas que expresen dos aceros observados, primaria previa y derrota directa. El validador ha de rechazar contexto, orden, objetivo y forma ajenos al Aliado, sin interpretar notas como código; la revisión y huella del borrador se actualizarán. Las rutas heredadas de ataque ordinario, Asesinar y reacción Esconderse admiten solo Soldado/Brazo: la integración deberá ampliarlas para Lanzamonedas como objetivo y conservar intactos los perfiles anteriores. Este contrato fija el comportamiento observable, no el diseño exacto de esa gramática.
+El [modelo de catálogo](../../contrato-catalogo-v1.md#habilidades-condiciones-y-efectos) expresa dos aceros observados, primaria previa y derrota directa. El validador restringe contexto, orden, objetivo y forma, sin interpretar notas como código; la revisión y huella del borrador se actualizaron. Las rutas heredadas de ataque ordinario, Asesinar y reacción Esconderse admiten solo Soldado/Brazo: la integración deberá ampliarlas para Lanzamonedas como objetivo y conservar intactos los perfiles anteriores. Este contrato fija el comportamiento observable de la futura autoridad.
 
 La autoridad futura validará actor, fase, instancia, zona, umbral, objetivo, revisión y decisión pendiente. Un rechazo conservará estado, RNG, revisión, recibos y reservas. Restauración en ventana y después del cierre, así como reenvío del mismo comando, no repetirán combate ni derrotas. Las vistas ajenas omitirán mano, opciones privadas y recibos de otro jugador. Ante varios titulares elegibles para Esconderse se conservará el rechazo explícito del ensayo y su limitación de inferencia; no se decidirá prioridad por plaza. También sigue el rechazo técnico de Target propio automático que derrotaría a un Defensor. Riot queda expresamente fuera de este perfil; su errata universal de SRC-002 requiere un contrato propio antes de integrarlo.
 

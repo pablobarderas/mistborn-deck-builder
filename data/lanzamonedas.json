@@ -69,16 +69,30 @@
           "id": "secundaria_acero",
           "momento": "metal_quemado",
           "condicion": {
-            "op": "metales_quemados",
-            "metales": [
-              "acero"
+            "op": "todas",
+            "condiciones": [
+              {
+                "op": "metal_observado",
+                "metal": "acero",
+                "cantidad": 2
+              },
+              {
+                "op": "primaria_aplicada",
+                "habilidad_id": "primaria_acero"
+              }
             ]
           },
           "limite_por_turno": 1,
           "efectos": [
             {
-              "op": "pendiente",
-              "nota": "Tras la primaria, observar dos aceros quemados permite derrotar a un aliado rival; DEC-053/054. Sin asignar un pago propio al aliado."
+              "op": "derrotar_aliado",
+              "cantidad": 1,
+              "objetivo": "oponente",
+              "origen": "juego",
+              "destino": "descarte",
+              "respetar_defensor": true,
+              "admite_reaccion": true,
+              "gasta_combate": false
             }
           ]
         }

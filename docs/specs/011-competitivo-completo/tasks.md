@@ -1,5 +1,13 @@
 # E3.1 — Registro trazable del mercado competitivo
 
+## Modelo estructurado de Lanzamonedas como requisito de integración
+
+2026-12-03. Base publicada/local `b2225bb68f413b8b3f881805a394ec8e21d8ad8f`, `main` limpia tras consultar GitHub. Objetivo: sustituir el efecto `pendiente` de la secundaria del borrador de Lanzamonedas por una condición y operación estructuradas que expresen dos aceros observados, primaria previa y derrota directa de un Aliado rival; no ejecutar aún la carta en el corte integrado ni admitir E3. Riesgo R2 por contrato de catálogo y efecto de derrota con Defensores/Esconderse. Sin issue ni dispensa.
+
+Aceptación: mantener una copia y fuente fijadas; declarar umbral de dos aceros quemados por el titular y dependencia de la primaria de la misma instancia y turno, sin pago propio del Aliado; modelar objetivo rival protegido por Defensores y reacción de Esconderse sin interpretar notas como código. El validador rechaza contexto, orden, objetivo y forma ajenos al Aliado; el descriptor sigue en borrador. Actualizar huellas de perfiles aislados dependientes. Verificar JSON, catálogo y regresiones pertinentes con Godot, contraste SRC-001/SRC-002/SRC-005, revisión independiente y enlaces; la integración, admisión y distribución permanecen pendientes.
+
+Plan y responsables: coordinador en especificación, integración documental, comprobaciones y publicación; `sdd_developer` en descriptor, validador, pruebas y huellas de perfiles; `sdd_rules` en contraste de fuentes, solo lectura; `sdd_reviewer` en revisión final, solo lectura. Implementar la gramática mínima, probar entradas válidas y adversas, contrastar perfiles afectados, corregir hallazgos y cerrar memoria solo con aceptación satisfecha. Estado: aceptación satisfecha en alcance de modelo estructurado; contraste de reglas, pruebas y revisión final favorables. [Evidencia y traspaso](verification.md#modelo-estructurado-de-lanzamonedas).
+
 ## Contrato de Lanzamonedas en el corte competitivo local
 
 2026-12-03. Base publicada/local `f4ef0fa36a044fb8c981a6ba9e1e3d18155e7d13`, `main` limpia tras consultar GitHub. Objetivo documental: fijar el comportamiento y las pruebas de la próxima familia cotejada, Lanzamonedas, para integrarla con Asesinar, Defensores y Esconderse en una única autoridad competitiva local 2–4; no ejecutar aún esa integración ni admitir E3. Riesgo R2 por efecto persistente que observa aceros, derrota directa, privacidad, catálogo y nivel II. Coordinador: contrato y memoria; `sdd_rules`: contraste de SRC/FAQ/REG/DEC, solo lectura; `sdd_reviewer`: revisión final independiente, solo lectura. Sin issue ni dispensa.

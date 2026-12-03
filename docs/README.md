@@ -1,6 +1,6 @@
 # Documentación del proyecto
 
-[Contrato de Lanzamonedas integrada](specs/011-competitivo-completo/integracion-lanzamonedas.md): próxima familia cotejada del ensayo competitivo local; secundaria estructurada, ejecución y admisión pendientes.
+[Modelo de Lanzamonedas](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-lanzamonedas): secundaria estructurada en el borrador v5, con pruebas de catálogo y perfil aislado; revisión independiente final favorable. La ejecución del [contrato integrado](specs/011-competitivo-completo/integracion-lanzamonedas.md) y la admisión E3 siguen pendientes.
 
 [Asesinar en el corte integrado](specs/011-competitivo-completo/verification.md#integración-de-asesinar-en-el-corte-competitivo-local): copia cotejada en autoridad competitiva local con E2, Defensores, Sobrevivir y Esconderse; compra, Empujar, segunda quema, reacción y victoria 2–4 verificadas. E3 y admisión pendientes.
 
