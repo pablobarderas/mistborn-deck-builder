@@ -1,5 +1,13 @@
 # E3.1 — Registro trazable del mercado competitivo
 
+## Contrato de Infiltrarse en el corte competitivo local
+
+2026-12-04. Base publicada/local `e47b23807a6d045390ab2fb7b3b48e5d0a5ac982`, rama `main` limpia tras consultar GitHub. Objetivo documental: definir la incorporación de una copia cotejada de Infiltrarse al ensayo competitivo local 2–4 con Informador, Lanzamonedas, Asesinar, Defensores y Esconderse, sin implementarla ni admitir E3. R2 por asignación sucesiva de bronce, recursos de combate/compra/misión, convivencia de ventanas y compra de nivel II. Sin issue ni dispensa.
+
+Aceptación: fijar fuente, ID, cantidad, manifiesto e identidad; compra/ciclo y dos asignaciones distintas de bronce con dependencia y límites; uso alternativo como metal/refresco, omisión y nivel II; convivencia con los efectos y ventanas ya integrados, rechazo atómico, privacidad, restauración/reenvío y recorridos naturales 2–4 hasta victoria. Delimitar qué exige un modelo estructurado antes de la ejecución, las inferencias técnicas y los límites de otros modos, admisión y distribución. Contrastar SRC-001/SRC-002/FAQ/SRC-005/REG/DEC, revisar independientemente contrato, enlaces y diff.
+
+Plan y responsables: coordinador en contrato, comprobaciones, memoria y publicación; `sdd_rules` en contraste de fuentes, solo lectura; `sdd_reviewer` en revisión final independiente, solo lectura. Revisar perfil aislado y autoridad integrada publicados, redactar casos verificables y corregir hallazgos antes del cierre. No ejecutar Godot por una entrega exclusivamente documental. Estado: aceptación documental satisfecha, contraste de reglas y revisión independiente final favorables. [Evidencia](verification.md#contrato-de-infiltrarse-en-el-corte-competitivo-local). Modelado e integración pendientes.
+
 ## Integración de Informador en el corte competitivo local
 
 2026-12-04. Base publicada/local `9e4cb1a`, rama `main` limpia tras consultar GitHub. Objetivo: ejecutar el [contrato revisado](integracion-informador.md) en la misma autoridad local de ensayo que Lanzamonedas, Asesinar, Defensores y Esconderse, sin admitir E3. Riesgo R2 por misión, cima privada, compra de nivel II reanudable, estado, identidad y combate. Sin issue ni dispensa.

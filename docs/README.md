@@ -1,5 +1,7 @@
 # Documentación del proyecto
 
+[Contrato de Infiltrarse integrado](specs/011-competitivo-completo/integracion-infiltrarse.md): una copia cotejada, dos bronces y nivel II para el siguiente ensayo competitivo local; [evidencia documental](specs/011-competitivo-completo/verification.md#contrato-de-infiltrarse-en-el-corte-competitivo-local). El descriptor sigue en borrador v4; modelado y ejecución pendientes.
+
 [Informador en el corte integrado](specs/011-competitivo-completo/verification.md#integración-de-informador-en-el-corte-competitivo-local): copia cotejada ejecutada en el ensayo competitivo local con Lanzamonedas, Asesinar, Defensores y Esconderse; dirigida, partidas naturales 2–4, diez regresiones completas y revisión independiente final favorables. El descriptor sigue en borrador; E3 y admisión pendientes.
 
 [Modelo de Informador](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-informador): misión y decisión de cima estructuradas en el borrador v5; catálogo, cinco regresiones y revisión independiente final favorables. La ejecución local del [contrato integrado](specs/011-competitivo-completo/integracion-informador.md) figura arriba; admisión E3 pendiente.
