@@ -1,8 +1,10 @@
 # Documentación del proyecto
 
-[Modelo de Informador](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-informador): misión y decisión de cima estructuradas en el borrador v5; catálogo, cinco regresiones y revisión independiente final favorables. La ejecución del [contrato integrado](specs/011-competitivo-completo/integracion-informador.md) y admisión E3 siguen pendientes.
+[Informador en el corte integrado](specs/011-competitivo-completo/verification.md#integración-de-informador-en-el-corte-competitivo-local): copia cotejada ejecutada en el ensayo competitivo local con Lanzamonedas, Asesinar, Defensores y Esconderse; dirigida, partidas naturales 2–4, diez regresiones completas y revisión independiente final favorables. El descriptor sigue en borrador; E3 y admisión pendientes.
 
-[Contrato de Informador integrado](specs/011-competitivo-completo/integracion-informador.md): una copia cotejada, misión y consulta privada de cima con nivel II reanudable, propuestos para el ensayo competitivo local; contraste de reglas y revisión independiente documental favorables. El modelo estructurado figura arriba; ejecución y admisión E3 siguen pendientes.
+[Modelo de Informador](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-informador): misión y decisión de cima estructuradas en el borrador v5; catálogo, cinco regresiones y revisión independiente final favorables. La ejecución local del [contrato integrado](specs/011-competitivo-completo/integracion-informador.md) figura arriba; admisión E3 pendiente.
+
+[Contrato de Informador integrado](specs/011-competitivo-completo/integracion-informador.md): una copia cotejada, misión y consulta privada de cima con nivel II reanudable en el ensayo competitivo local; contraste de reglas y revisión independiente documental favorables. El modelo estructurado y la ejecución local figuran arriba; admisión E3 pendiente.
 
 [Lanzamonedas en el corte integrado](specs/011-competitivo-completo/verification.md#integración-de-lanzamonedas-en-el-corte-competitivo-local): copia cotejada ejecutada en el ensayo local con Asesinar, Defensores y Esconderse; dirigida, partidas naturales 2–4, ocho regresiones y revisión independiente final favorables. E3 y admisión pendientes.
 

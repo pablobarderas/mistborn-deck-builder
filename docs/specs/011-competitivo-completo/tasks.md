@@ -1,5 +1,13 @@
 # E3.1 — Registro trazable del mercado competitivo
 
+## Integración de Informador en el corte competitivo local
+
+2026-12-04. Base publicada/local `9e4cb1a`, rama `main` limpia tras consultar GitHub. Objetivo: ejecutar el [contrato revisado](integracion-informador.md) en la misma autoridad local de ensayo que Lanzamonedas, Asesinar, Defensores y Esconderse, sin admitir E3. Riesgo R2 por misión, cima privada, compra de nivel II reanudable, estado, identidad y combate. Sin issue ni dispensa.
+
+Aceptación: manifiesto de 82 instancias con una Informador cotejada; compra/ciclo y permanencia, latón observado y límite por turno; misión antes de consulta privada, conservar/eliminar, mazo vacío sin reciclado; compra de nivel II con elección, eliminación y reposición en orden; Defensa 2, protección y rescate; rechazo atómico, privacidad, restauración/reenvío y partidas naturales 2–4 con victoria. Conservar límites explícitos de Riot, varios reactores, Target propio automático, otros modos, admisión y distribución. Verificar prueba dirigida y regresiones afectadas con Godot, fuentes SRC/FAQ/REG/DEC, diff y enlaces, con revisión final independiente.
+
+Plan y responsables: coordinador en especificación, integración documental, comprobaciones y publicación; `sdd_developer` en código, fixture, pruebas y comando de prueba; `sdd_rules` en contraste de fuentes, solo lectura; revisor independiente en diff y evidencia, solo lectura. Implementar un perfil derivado de Lanzamonedas, ensayar rutas positivas/adversas y corregir hallazgos antes del cierre. Estado: aceptación satisfecha en el ensayo local, con dirigida, naturales 2–4, diez regresiones completas y revisión final favorables. [Evidencia](verification.md#integración-de-informador-en-el-corte-competitivo-local).
+
 ## Modelo estructurado de Informador como requisito de integración
 
 2026-12-04. Base publicada/local `01b1ec91846b937e43a05bb06f462dc5df9d83e5`, `main` limpia tras consultar GitHub. Objetivo: sustituir las dos operaciones `pendiente` de Informador en el borrador v5 por una ganancia de 1 de misión seguida de consulta/decisión privada sobre la cima propia, sin ejecutarlo en la autoridad integrada ni admitir E3. R2 por contrato de catálogo, información privada, orden y fidelidad de fuente. Sin issue ni dispensa.

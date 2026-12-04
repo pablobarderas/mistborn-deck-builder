@@ -1,5 +1,7 @@
 # Registro de trabajo
 
+- 2026-12-04. E3: Informador incorporado al ensayo competitivo local con Lanzamonedas y Asesinar. Godot 4.7.2: integrada 2451, dirigida final 692, diez regresiones completas y victoria natural 2–4 favorables; revisión independiente final favorable tras ampliar restauración con Mercado agotado. Descriptor borrador, sin admisión ni distribución. [Evidencia y siguiente paso](specs/011-competitivo-completo/verification.md#integración-de-informador-en-el-corte-competitivo-local).
+
 - 2026-12-04. E3: Informador modelado en catálogo v5 con misión previa y decisión privada sobre la cima, manteniendo el borrador; perfil aislado ajustado a la forma estructurada. Catálogo 1626, Informador 102, decisión cima 54, consulta cima 43, Lanzamonedas 885 y Asesinar 711 aprobados; 80 adversos y revisión independiente final favorables. Integración, admisión y distribución pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-informador).
 
 - 2026-12-04. E3: contrato de Informador para el siguiente perfil competitivo local con Lanzamonedas y Asesinar. Fuente, manifiesto, latón, cima privada, nivel II, combate y pruebas futuras delimitados; DEC-061 técnica propuesta. Contraste de reglas y revisión independiente final favorables. Sin cambio de código ni Godot. Modelo estructurado, integración, admisión y distribución pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#contrato-de-informador-en-el-corte-competitivo-local).
