@@ -1,5 +1,13 @@
 # E3.1 — Registro trazable del mercado competitivo
 
+## Modelo estructurado de Informador como requisito de integración
+
+2026-12-04. Base publicada/local `01b1ec91846b937e43a05bb06f462dc5df9d83e5`, `main` limpia tras consultar GitHub. Objetivo: sustituir las dos operaciones `pendiente` de Informador en el borrador v5 por una ganancia de 1 de misión seguida de consulta/decisión privada sobre la cima propia, sin ejecutarlo en la autoridad integrada ni admitir E3. R2 por contrato de catálogo, información privada, orden y fidelidad de fuente. Sin issue ni dispensa.
+
+Aceptación: una copia/ID/fuente y revisión `borrador` intactos; condición de latón observado y límite una vez por turno; exactamente dos efectos ordenados, primero misión propia y después decisión de conservar o eliminar la cima del mazo propio sin reciclar el descarte al consultar. La gramática v5 valida forma, objetivo, orden y contexto de Aliado y rechaza campos ajenos, versiones anteriores, otras cartas/momentos y anidación engañosa. No interpreta texto ni ejecuta compra, nivel II o ventana. Actualizar el perfil aislado que fija el descriptor y su prueba de adulteración; probar catálogo, perfil y regresiones pertinentes con Godot, contraste SRC/FAQ/REG/DEC, revisión final, enlaces y memoria.
+
+Plan y responsables: coordinador en especificación, contrato, memoria, comprobaciones y publicación; `sdd_developer` en descriptor, validador y pruebas/perfil aislado; `sdd_rules` en contraste de fuentes, solo lectura; `sdd_reviewer` en revisión final independiente, solo lectura. Implementar una operación estructurada mínima de cima propia ligada a la pareja de efectos, verificar casos válidos/adversos y perfiles, corregir hallazgos y publicar solo con aceptación completa. Estado: aceptación satisfecha en alcance de modelo, seis suites y revisión independiente final favorables. [Evidencia](verification.md#modelo-estructurado-de-informador).
+
 ## Contrato de Informador en el corte competitivo local
 
 2026-12-04. Base publicada/local `23fd29b5083b221d24e04ec20e18a5cfa27a493c`, `main` limpia tras consultar GitHub. Objetivo documental: especificar la incorporación de una copia cotejada de Informador al ensayo competitivo 2–4 con Lanzamonedas, Asesinar, Defensores y Esconderse, sin implementarla ni admitir E3. R2 por información privada de la cima, elección reanudable, misión, nivel II, interacción de combate y autoridad. Sin issue ni dispensa.

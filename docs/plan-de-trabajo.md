@@ -1,6 +1,8 @@
 # Plan de trabajo por fases
 
-El [contrato de Informador integrado](specs/011-competitivo-completo/integracion-informador.md) define la próxima familia del ensayo local 2–4 con una ventana privada y nivel II reanudable. Contraste de reglas y revisión independiente documental favorables. Siguiente entrega propuesta: modelar misión y consulta/elección en el borrador v5, con pruebas y revisión, antes de ejecutar el contrato. E3, admisión, otros modos y distribución siguen abiertos.
+El [modelo estructurado de Informador](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-informador) ya valida misión propia seguida de decisión de cima en un Aliado v5 con latón observado; descriptor borrador y perfil aislado conservados. Catálogo, cinco regresiones y revisión independiente final favorables. Después, ejecutar el [contrato integrado](specs/011-competitivo-completo/integracion-informador.md); E3 y admisión siguen abiertas.
+
+El [contrato de Informador integrado](specs/011-competitivo-completo/integracion-informador.md) define la próxima familia del ensayo local 2–4 con una ventana privada y nivel II reanudable. Contraste de reglas y revisión independiente documental favorables. Su requisito de modelo estructurado figura arriba; la ejecución del contrato sigue pendiente. E3, admisión, otros modos y distribución siguen abiertos.
 
 La [integración de Lanzamonedas](specs/011-competitivo-completo/verification.md#integración-de-lanzamonedas-en-el-corte-competitivo-local) ejecuta compra, permanencia, dos umbrales de acero, derrota directa y reacción en el ensayo competitivo 2–4 con Asesinar. Dirigida, partidas naturales, ocho regresiones y revisión independiente final favorables. Después, continuar E3 con otra familia cotejada y contrato propio. Admisión, distribución, otros modos y rival siguen abiertos.
 

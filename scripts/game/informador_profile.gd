@@ -225,6 +225,6 @@ static func _supported_catalog(catalog: Dictionary) -> bool:
 	return Descriptor._same_descriptor(card.habilidades, [{"id": "laton_mision_cima", "momento": "metal_quemado",
 		"condicion": {"op": "metales_quemados", "metales": ["laton"]}, "limite_por_turno": 1,
 		"efectos": [
-			{"op": "pendiente", "nota": "Ganar 1 de misión; descriptor pendiente de extensión del contrato para aliados."},
-			{"op": "pendiente", "nota": "Mirar la cima del mazo propio y elegir eliminarla o conservarla; ejecución cerrada en perfil aislado."}
+			{"op": "ganar", "recurso": "mision", "cantidad": 1, "objetivo": "propio"},
+			{"op": "decidir_cima_propia", "objetivo": "propio", "origen": "mazo", "posicion": "cima", "opciones": ["conservar", "eliminar"], "destino_eliminar": "eliminadas", "visibilidad": "privada", "reciclar": false}
 		]}])

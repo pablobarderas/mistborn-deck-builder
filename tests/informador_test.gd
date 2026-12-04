@@ -69,6 +69,7 @@ func _test_catalog() -> void:
 	var catalog: Dictionary = Fixtures.catalog()
 	var checked: Dictionary = CatalogValidator.new().validate(catalog)
 	_expect(checked.ok and checked.cards.size() == 1 and checked.verified.is_empty(), "Borrador v5 válido y excluido de verificados")
+	_expect(not CatalogValidator.new()._has_pending(catalog.cartas[0]), "El borrador modela misión y cima sin notas ejecutables")
 	var profile: Profile = _profile()
 	_expect(profile.definitions()[Profile.CARD].rasgos.escudos == 2, "Defensa cotejada")
 	for variant: String in ["id", "cost", "defense", "metal", "source", "count", "effect", "verified"]:
@@ -80,9 +81,16 @@ func _test_catalog() -> void:
 			"metal": altered.cartas[0].metales = ["cobre"]
 			"source": altered.fuentes[0].sha256 = "0".repeat(64)
 			"count": altered.cartas[0].cantidad = 2
-			"effect": altered.cartas[0].habilidades[0].efectos[0].nota = "Otra semántica"
+			"effect": altered.cartas[0].habilidades[0].efectos[0].cantidad = 2
 			"verified": altered.cartas[0].revision.estado = "verificada"
 		_expect(not Profile.new(altered).supported(), "Rechaza descriptor o fuente distintos: " + variant)
+	for field: String in ["reciclar", "visibilidad", "opciones", "destino_eliminar"]:
+		var altered: Dictionary = catalog.duplicate(true)
+		altered.cartas[0].habilidades[0].efectos[1][field] = null
+		_expect(not Profile.new(altered).supported(), "Rechaza semántica distinta de cima: " + field)
+	var reordered: Dictionary = catalog.duplicate(true)
+	reordered.cartas[0].habilidades[0].efectos.reverse()
+	_expect(not Profile.new(reordered).supported(), "El perfil exige misión antes de la consulta")
 	var exposed: Dictionary = profile.definitions()
 	exposed[Profile.CARD].coste_compra = 9
 	_expect(profile.definitions()[Profile.CARD].coste_compra == 3, "API no expone definición mutable")

@@ -96,6 +96,7 @@ func _run() -> void:
 	_esconderse_reaction_model_cases(validator)
 	_asesinar_structured_model_cases(validator)
 	_lanzamonedas_structured_model_cases(validator)
+	_informador_structured_model_cases(validator)
 	var database: Node = root.get_node("Database")
 	_expect(database.is_loaded and database.get_verified_definitions().is_empty(), "Autoload filtra muestras.")
 	var definition: Dictionary = database.get_definition("kelsier")
@@ -552,6 +553,95 @@ func _asesinar_structured_model_cases(validator: RefCounted) -> void:
 	var reversed: Dictionary = document.duplicate(true)
 	reversed.cartas[0].habilidades.reverse()
 	_assert_rejected(validator.validate(reversed), "habilidad_id")
+
+func _informador_structured_model_cases(validator: RefCounted) -> void:
+	# INF: misión previa y elección de cima propia; valida estructura, no ejecuta la ventana.
+	var document: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/informador.json"))
+	var card: Dictionary = document.cartas[0]
+	_expect(validator.validate(document).ok and not validator._has_pending(card), "Informador estructurado sin operaciones pendientes.")
+	_expect(card.revision.estado == "borrador" and card.cantidad == 1, "Informador conserva borrador y copia única.")
+	var promoted: Dictionary = document.duplicate(true)
+	promoted.cartas[0].revision = {"estado": "verificada", "idioma_verificado": true, "dudas": []}
+	_expect(validator.validate(promoted).ok, "La revisión en memoria comprueba solo la estructura de Informador.")
+	var renamed: Dictionary = document.duplicate(true)
+	renamed.cartas[0].id = "otro_aliado"
+	renamed.cartas[0].habilidades[0].id = "otra_habilidad"
+	_expect(validator.validate(renamed).ok, "La gramática no incrusta IDs del diseño o de su habilidad.")
+	var cases: Array[Dictionary] = [
+		{"path": ["habilidades", 0, "condicion"], "value": {"op": "siempre"}},
+		{"path": ["habilidades", 0, "condicion"], "value": {"op": "todas", "condiciones": [card.habilidades[0].condicion]}},
+		{"path": ["habilidades", 0, "condicion", "metales"], "value": ["cobre"]},
+		{"path": ["habilidades", 0, "condicion", "metales"], "value": ["laton", "cobre"]},
+		{"path": ["habilidades", 0, "limite_por_turno"], "value": null},
+		{"path": ["habilidades", 0, "limite_por_turno"], "value": true},
+		{"path": ["habilidades", 0, "limite_por_turno"], "value": 2},
+		{"path": ["habilidades", 0, "efectos", 0, "cantidad"], "value": 2},
+		{"path": ["habilidades", 0, "efectos", 0, "cantidad"], "value": true},
+		{"path": ["habilidades", 0, "efectos", 0, "recurso"], "value": "ataque"},
+		{"path": ["habilidades", 0, "efectos", 0, "objetivo"], "value": "jugador"},
+		{"path": ["habilidades", 0, "efectos", 1, "objetivo"], "value": "oponente"},
+		{"path": ["habilidades", 0, "efectos", 1, "origen"], "value": "descarte"},
+		{"path": ["habilidades", 0, "efectos", 1, "posicion"], "value": "fondo"},
+		{"path": ["habilidades", 0, "efectos", 1, "destino_eliminar"], "value": "descarte"},
+		{"path": ["habilidades", 0, "efectos", 1, "visibilidad"], "value": "publica"},
+		{"path": ["habilidades", 0, "efectos", 1, "reciclar"], "value": true},
+		{"path": ["habilidades", 0, "efectos", 1, "reciclar"], "value": 0},
+		{"path": ["habilidades", 0, "efectos", 1, "opciones"], "value": ["eliminar", "conservar"]},
+		{"path": ["habilidades", 0, "efectos", 1, "opciones"], "value": ["conservar"]},
+		{"path": ["habilidades", 0, "efectos", 1, "opciones"], "value": []},
+		{"path": ["habilidades", 0, "efectos", 1, "opciones"], "value": {"conservar": true}},
+	]
+	for test_case: Dictionary in cases:
+		var altered: Dictionary = document.duplicate(true)
+		var path: Array = ["cartas", 0]
+		path.append_array(test_case.path)
+		_replace_field(altered, path, test_case.value)
+		_assert_rejected(validator.validate(altered), "habilidades")
+	for condition: Variant in [null, true, [], "laton"]:
+		var altered: Dictionary = document.duplicate(true)
+		altered.cartas[0].habilidades[0].condicion = condition
+		_assert_rejected(validator.validate(altered), "condicion")
+	for field: String in card.habilidades[0].efectos[0]:
+		for malformed: Variant in [null, true, [], {}]:
+			var altered: Dictionary = document.duplicate(true)
+			altered.cartas[0].habilidades[0].efectos[0][field] = malformed
+			_assert_rejected(validator.validate(altered), "efectos")
+	for field: String in card.habilidades[0].efectos[1]:
+		var missing: Dictionary = document.duplicate(true)
+		missing.cartas[0].habilidades[0].efectos[1].erase(field)
+		_assert_rejected(validator.validate(missing), "efectos")
+		var malformed: Dictionary = document.duplicate(true)
+		malformed.cartas[0].habilidades[0].efectos[1][field] = null
+		_assert_rejected(validator.validate(malformed), "efectos")
+	for index: int in 2:
+		var extra: Dictionary = document.duplicate(true)
+		extra.cartas[0].habilidades[0].efectos[index].nota = "texto no ejecutable"
+		_assert_rejected(validator.validate(extra), "efectos")
+		var single: Dictionary = document.duplicate(true)
+		single.cartas[0].habilidades[0].efectos.remove_at(index)
+		_assert_rejected(validator.validate(single), "efectos")
+	var reversed: Dictionary = document.duplicate(true)
+	reversed.cartas[0].habilidades[0].efectos.reverse()
+	_assert_rejected(validator.validate(reversed), "efectos")
+	var appended: Dictionary = document.duplicate(true)
+	appended.cartas[0].habilidades[0].efectos.append({"op": "sin_efecto"})
+	_assert_rejected(validator.validate(appended), "efectos")
+	var nested: Dictionary = document.duplicate(true)
+	nested.cartas[0].habilidades[0].efectos = [{"op": "elegir", "min": 1, "max": 1, "opciones": [card.habilidades[0].efectos]}]
+	_assert_rejected(validator.validate(nested), "efectos")
+	for kind: String in ["accion", "entrenamiento", "personaje", "muestra"]:
+		var altered: Dictionary = document.duplicate(true)
+		altered.cartas[0].tipo = kind
+		_assert_rejected(validator.validate(altered), "habilidades")
+	for moment: String in ["al_jugar", "al_comprar", "reaccion", "continuo"]:
+		var altered: Dictionary = document.duplicate(true)
+		altered.cartas[0].habilidades[0].momento = moment
+		_assert_rejected(validator.validate(altered), "habilidades")
+	for version: int in [1, 2, 3, 4]:
+		var legacy: Dictionary = document.duplicate(true)
+		legacy.version_esquema = version
+		_assert_rejected(validator.validate(legacy), "habilidades")
+
 
 func _lanzamonedas_structured_model_cases(validator: RefCounted) -> void:
 	# LAN-01 / REG-024/037/038/051: observación sin pago, orden local y derrota protegida.
