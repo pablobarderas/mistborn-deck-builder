@@ -1,5 +1,7 @@
 # Estado actual
 
+El [contrato de Informador integrado](specs/011-competitivo-completo/integracion-informador.md) propone sumar una copia cotejada al ensayo competitivo local con Lanzamonedas y Asesinar. Fija latón observado, misión antes de consulta privada, elección de cima, nivel II y Defensa 2; contraste de reglas y revisión independiente documental favorables. El borrador conserva operaciones `pendiente`; ejecución, admisión E3 y distribución siguen abiertas. Siguiente paso: modelar esas operaciones en catálogo antes de implementarlas.
+
 El [ensayo integrado de Lanzamonedas](specs/011-competitivo-completo/verification.md#integración-de-lanzamonedas-en-el-corte-competitivo-local) incorpora una copia cotejada al perfil competitivo local con Asesinar, Defensores y Esconderse. La dirigida, los recorridos naturales 2–4 y ocho regresiones pasaron; revisión independiente final favorable. Conserva 82 instancias de ensayo y el descriptor en borrador. E3, admisión y distribución permanecen abiertas.
 
 El [modelo estructurado de Lanzamonedas](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-lanzamonedas) sustituye la secundaria `pendiente` por observación de dos aceros, primaria previa y derrota directa protegida/reactiva en el descriptor borrador. Catálogo y perfiles aislados pasaron pruebas dirigidas, incluida huella LF/CRLF; revisión independiente final favorable. Su ejecución local de ensayo figura arriba; no hay admisión E3.

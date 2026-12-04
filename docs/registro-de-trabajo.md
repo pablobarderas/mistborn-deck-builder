@@ -1,5 +1,7 @@
 # Registro de trabajo
 
+- 2026-12-04. E3: contrato de Informador para el siguiente perfil competitivo local con Lanzamonedas y Asesinar. Fuente, manifiesto, latón, cima privada, nivel II, combate y pruebas futuras delimitados; DEC-061 técnica propuesta. Contraste de reglas y revisión independiente final favorables. Sin cambio de código ni Godot. Modelo estructurado, integración, admisión y distribución pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#contrato-de-informador-en-el-corte-competitivo-local).
+
 - 2026-12-03/04. E3: Lanzamonedas incorporada al ensayo competitivo local con Asesinar, Defensores y Esconderse. Godot 4.7.2: dirigida 354, recorridos naturales 2–4 de 310/626/660 y ocho regresiones aprobados; revisión independiente final favorable. E3, admisión y distribución abiertas. [Evidencia](specs/011-competitivo-completo/verification.md#integración-de-lanzamonedas-en-el-corte-competitivo-local).
 
 - 2026-12-03. E3: modelo de Lanzamonedas en catálogo v5 con secundaria estructurada de dos aceros observados, primaria previa y derrota directa; el borrador conserva su estado. Godot 4.7.2: catálogo 1391, Lanzamonedas LF/CRLF 885, Asesinar 711 y Esconderse 503 aprobados. Contraste de reglas favorable; revisión independiente final favorable. Integración, admisión y distribución abiertas. [Evidencia](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-lanzamonedas).

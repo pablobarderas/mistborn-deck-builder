@@ -1,5 +1,13 @@
 # E3.1 — Registro trazable del mercado competitivo
 
+## Contrato de Informador en el corte competitivo local
+
+2026-12-04. Base publicada/local `23fd29b5083b221d24e04ec20e18a5cfa27a493c`, `main` limpia tras consultar GitHub. Objetivo documental: especificar la incorporación de una copia cotejada de Informador al ensayo competitivo 2–4 con Lanzamonedas, Asesinar, Defensores y Esconderse, sin implementarla ni admitir E3. R2 por información privada de la cima, elección reanudable, misión, nivel II, interacción de combate y autoridad. Sin issue ni dispensa.
+
+Aceptación: fijar fuente, ID, cantidad, manifiesto e identidad del perfil propuesto; compra/ciclo y permanencia, latón observado antes o después de entrar, Atium declarado, límite por turno, misión previa a consulta y elección conservar/eliminar; mazo vacío sin reciclado; compra de nivel II con su orden de primaria y eliminación; Informador como objetivo ordinario o directo bajo Defensores y Esconderse; vistas, recibos, rechazo, reenvío, restauración y final 2–4. Separar las rutas heredadas probadas de lo que exige la futura autoridad y delimitar Riot, prioridad entre reactores, Target propio automático, catálogo/admisión, otros modos y distribución.
+
+Plan y responsables: coordinador en contrato, comprobaciones, memoria y publicación; `sdd_rules` contrasta SRC-001/SRC-002/FAQ/SRC-005/REG/DEC, solo lectura; `sdd_reviewer` revisa el diff final independientemente, solo lectura. Revisar el perfil aislado y la autoridad integrada publicada, redactar el contrato y pruebas exigidas, comprobar enlaces/coherencia y cerrar solo tras dictamen favorable. No se ejecutó Godot por una entrega exclusivamente documental. Estado: contrato completado y revisión independiente final favorable. [Evidencia](verification.md#contrato-de-informador-en-el-corte-competitivo-local).
+
 ## Integración de Lanzamonedas en el corte competitivo local
 
 2026-12-03. Base publicada/local `d3eac10b00ec0a98bbe530e3fcb63d334a0529fc`, rama `main` limpia tras consultar GitHub. Objetivo: ejecutar el [contrato](integracion-lanzamonedas.md) con una Lanzamonedas cotejada en la misma autoridad local que Asesinar, Defensores y Esconderse, sin admitir E3. Riesgo R2 por observación persistente de acero, derrota directa, privacidad, estado, identidad y victoria. Sin issue ni dispensa.
