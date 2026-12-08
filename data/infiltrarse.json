@@ -1,5 +1,5 @@
 {
-  "version_esquema": 4,
+  "version_esquema": 5,
   "id_catalogo": "mistborn_es_infiltrarse_perfil_aislado",
   "idioma": "es",
   "fuentes": [
@@ -74,9 +74,18 @@
           "id": "adicional_bronce",
           "momento": "al_jugar",
           "condicion": {
-            "op": "metal_asignado",
-            "metales": [
-              "bronce"
+            "op": "todas",
+            "condiciones": [
+              {
+                "op": "metal_asignado",
+                "metales": [
+                  "bronce"
+                ]
+              },
+              {
+                "op": "primaria_aplicada",
+                "habilidad_id": "principal_bronce"
+              }
             ]
           },
           "limite_por_turno": null,

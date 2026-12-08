@@ -10,7 +10,7 @@ var _profile_training: Dictionary = {}
 
 func _init(catalog: Dictionary, inert_descriptors: Dictionary, training_profile: Dictionary, mission_descriptors: Dictionary) -> void:
 	var checked: Dictionary = _validate_catalog(catalog)
-	var admitted: bool = checked.ok and catalog.get("version_esquema") == 4 and checked.cards.size() == checked.verified.size() and checked.cards.has("mercado_08_f04_izquierda") and Rules.card_supported(checked.cards.mercado_08_f04_izquierda) and Rules.source_supported(catalog)
+	var admitted: bool = checked.ok and catalog.get("version_esquema") == 5 and checked.cards.size() == checked.verified.size() and checked.cards.has("mercado_08_f04_izquierda") and Rules.card_supported(checked.cards.mercado_08_f04_izquierda) and Rules.source_supported(catalog)
 	var inert_catalog: Dictionary = catalog.duplicate(true) if checked.ok else {}
 	var inerts: Dictionary = inert_descriptors.duplicate(true)
 	# El padre conserva exactamente su frontera histórica. Su admisión de los

@@ -52,18 +52,21 @@ func _reject(engine: Play, action: Dictionary, label: String, actor: String = "p
 func _admission() -> void:
 	var document: Dictionary = F.draft()
 	var checked: Dictionary = Catalog.new().validate(document)
-	_expect(checked.ok and checked.verified.is_empty() and checked.counts.borrador == 1, "descriptor borrador v4 valido: " + str(checked))
+	_expect(checked.ok and checked.verified.is_empty() and checked.counts.borrador == 1, "descriptor borrador v5 valido: " + str(checked))
 	_expect(Rules.card_supported(document.cartas[0]) and Rules.source_supported(document), "descriptor y fuente exactos")
 	_expect(F.engine().is_supported(), "perfil soportado")
 	_expect(not Play.new(document, {}, {}, {}).is_supported(), "borrador no promovido")
 	_expect(not F.F.engine(F.catalog()).is_supported(), "perfil anterior rechaza carta")
-	for kind: String in ["source", "quantity", "primary", "additional", "metal", "draft", "observer"]:
+	for kind: String in ["source", "quantity", "primary", "additional", "additional_metal", "dependency", "dependency_removed", "metal", "draft", "observer"]:
 		var catalog: Dictionary = F.catalog()
 		match kind:
 			"source": catalog.fuentes[-1].sha256 = "0".repeat(64)
 			"quantity": catalog.cartas[-1].cantidad = 2
 			"primary": catalog.cartas[-1].habilidades[0].efectos[0].cantidad = 3
 			"additional": catalog.cartas[-1].habilidades[1].efectos[1].cantidad = 3
+			"additional_metal": catalog.cartas[-1].habilidades[1].condicion.condiciones[0].metales = ["acero"]
+			"dependency": catalog.cartas[-1].habilidades[1].condicion.condiciones[1].habilidad_id = "otra"
+			"dependency_removed": catalog.cartas[-1].habilidades[1].condicion = {"op": "metal_asignado", "metales": ["bronce"]}
 			"metal": catalog.cartas[-1].metales = ["bronce"]
 			"draft": catalog.cartas[-1].revision.estado = "borrador"
 			"observer": catalog.cartas[8].habilidades[0].efectos = [{"op": "ganar", "recurso": "mision", "cantidad": 1, "objetivo": "propio"}]

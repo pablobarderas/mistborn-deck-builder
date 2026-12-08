@@ -1,5 +1,13 @@
 # E3.1 — Registro trazable del mercado competitivo
 
+## Modelo estructurado de Infiltrarse como requisito de integración
+
+2026-12-08. Base publicada/local `3f3393fbfcb06fdf2f5bbabe3a82c42fbda4fbd5`, rama `main` limpia tras consultar GitHub. El objetivo previo quedó cerrado y con traspaso; el usuario pidió continuar con el siguiente. Objetivo: modelar en el borrador de Infiltrarse la adicional dependiente de la primaria aplicada a la misma instancia y de otra asignación de bronce, sin ejecutar el corte integrado ni admitir E3. R2 por contrato de catálogo y semántica de dos pagos; sin issue ni dispensa.
+
+Aceptación: mantener una copia, ID, fuente, lectura y revisión `borrador`; subir el descriptor a v5 con primaria de bronce y adicional condicionada a primaria anterior y una nueva asignación de bronce, conservando efectos y orden. El validador debe aceptar esta forma y rechazar referencia ausente/propia/futura, tipo/momento/versión/contexto ajenos, anidación o campos adicionales. La identidad cerrada del perfil aislado debe rechazar otro metal o una pareja de efectos alterada; la autoridad sigue validando que la nueva asignación use otra fuente. No interpretar texto ni ejecutar reglas mediante el validador. Ajustar solo la identidad del perfil aislado que fija el descriptor, sin cambiar su resultado. Verificar JSON, catálogo, perfil aislado y regresiones pertinentes con Godot, contraste SRC-001/SRC-002/FAQ/SRC-005/REG/DEC, revisión independiente, enlaces y memoria.
+
+Plan y responsables: coordinador en especificación, contrato, descriptor/perfil/pruebas y publicación; `sdd_rules` en contraste de fuentes, solo lectura; `sdd_reviewer` en diff final, solo lectura. Reutilizar la gramática v5 de primaria aplicada, actualizar la identidad/fixture aislados y probar variantes adversas y regresiones afectadas. Estado: aceptación satisfecha en el modelo; catálogo y perfil aislado aprobados, contraste de reglas y revisión independiente final favorables. [Evidencia](verification.md#modelo-estructurado-de-infiltrarse). Sin dispensa; integración pendiente.
+
 ## Contrato de Infiltrarse en el corte competitivo local
 
 2026-12-04. Base publicada/local `e47b23807a6d045390ab2fb7b3b48e5d0a5ac982`, rama `main` limpia tras consultar GitHub. Objetivo documental: definir la incorporación de una copia cotejada de Infiltrarse al ensayo competitivo local 2–4 con Informador, Lanzamonedas, Asesinar, Defensores y Esconderse, sin implementarla ni admitir E3. R2 por asignación sucesiva de bronce, recursos de combate/compra/misión, convivencia de ventanas y compra de nivel II. Sin issue ni dispensa.

@@ -1,6 +1,8 @@
 # Documentación del proyecto
 
-[Contrato de Infiltrarse integrado](specs/011-competitivo-completo/integracion-infiltrarse.md): una copia cotejada, dos bronces y nivel II para el siguiente ensayo competitivo local; [evidencia documental](specs/011-competitivo-completo/verification.md#contrato-de-infiltrarse-en-el-corte-competitivo-local). El descriptor sigue en borrador v4; modelado y ejecución pendientes.
+[Modelo de Infiltrarse](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-infiltrarse): adicional de bronce dependiente de primaria previa en borrador v5; catálogo, perfil aislado y revisión independiente favorables. La integración E3 y admisión siguen pendientes.
+
+[Contrato de Infiltrarse integrado](specs/011-competitivo-completo/integracion-infiltrarse.md): una copia cotejada, dos bronces y nivel II para el siguiente ensayo competitivo local; [evidencia documental](specs/011-competitivo-completo/verification.md#contrato-de-infiltrarse-en-el-corte-competitivo-local). El modelado posterior figura arriba; ejecución pendiente.
 
 [Informador en el corte integrado](specs/011-competitivo-completo/verification.md#integración-de-informador-en-el-corte-competitivo-local): copia cotejada ejecutada en el ensayo competitivo local con Lanzamonedas, Asesinar, Defensores y Esconderse; dirigida, partidas naturales 2–4, diez regresiones completas y revisión independiente final favorables. El descriptor sigue en borrador; E3 y admisión pendientes.
 

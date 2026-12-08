@@ -1,5 +1,9 @@
 # Registro de decisiones
 
+## DEC-063 — Modelo estructurado de los dos bronces de Infiltrarse
+
+2026-12-08. Estado: aceptada como decisión técnica del catálogo v5 tras pruebas y revisión independiente, no como regla adicional. Reutilizar la gramática v5 de DEC-058 para la adicional de Infiltrarse: `todas` de un nuevo `metal_asignado` bronce y `primaria_aplicada` referida a `principal_bronce`, habilidad anterior de la misma Acción. Mantener el descriptor borrador y los efectos cotejados. El validador comprueba estructura y referencia; la autoridad comprueba misma instancia/turno, fuente distinta, cupos y recursos. No ejecuta el perfil integrado ni admite la carta a E3. [Tarea](specs/011-competitivo-completo/tasks.md#modelo-estructurado-de-infiltrarse-como-requisito-de-integración) · [gramática](contrato-catalogo-v1.md#habilidades-condiciones-y-efectos).
+
 ## DEC-062 — Modelo estructurado de misión y cima de Informador
 
 2026-12-04. Estado: aceptada como decisión técnica del catálogo v5 tras pruebas y revisión independiente, no como regla adicional. Una habilidad de Aliado que observa latón una vez por turno expresa dos operaciones raíz inseparables y ordenadas: ganar 1 de misión propia y `decidir_cima_propia` sobre la cima del mazo propio, con elección privada de conservar o eliminarla y sin reciclar el descarte por consultar. El validador restringe la pareja por forma/contexto; no ejecuta ventanas ni compra con nivel II y no admite Informador a E3. Los campos y tokens son gramática técnica derivada de SRC-005, SRC-001/SRC-002 y REG-007/010/011/025/026/069/070. [Contrato](contrato-catalogo-v1.md#habilidades-condiciones-y-efectos) · [tarea](specs/011-competitivo-completo/tasks.md#modelo-estructurado-de-informador-como-requisito-de-integración).

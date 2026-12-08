@@ -94,6 +94,7 @@ func _run() -> void:
 	_metal_link_cases(validator)
 	_initial_content_cases(validator)
 	_esconderse_reaction_model_cases(validator)
+	_infiltrarse_structured_model_cases(validator)
 	_asesinar_structured_model_cases(validator)
 	_lanzamonedas_structured_model_cases(validator)
 	_informador_structured_model_cases(validator)
@@ -478,6 +479,49 @@ func _esconderse_reaction_model_cases(validator: RefCounted) -> void:
 	legacy.version_esquema = 4
 	_assert_rejected(validator.validate(legacy), ".condicion.op")
 
+
+
+func _infiltrarse_structured_model_cases(validator: RefCounted) -> void:
+	var document: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/infiltrarse.json"))
+	_expect(document is Dictionary, "Infiltrarse JSON válido.")
+	if not document is Dictionary:
+		return
+	var card: Dictionary = document.cartas[0]
+	_expect(document.version_esquema == 5 and card.id == "mercado_08_f04_izquierda" and card.cantidad == 1 and card.revision.estado == "borrador", "Infiltrarse conserva identidad, copia y borrador en v5.")
+	_expect(validator.validate(document).ok and not validator._has_pending(card), "Dos escalones estructurados válidos sin pendientes.")
+	_expect(card.habilidades[0].condicion == {"op": "metal_asignado", "metales": ["bronce"]} and card.habilidades[1].condicion == {"op": "todas", "condiciones": [{"op": "metal_asignado", "metales": ["bronce"]}, {"op": "primaria_aplicada", "habilidad_id": "principal_bronce"}]}, "La adicional exige otro bronce tras la primaria local.")
+	_expect(card.habilidades[0].efectos[0].recurso == "ataque" and card.habilidades[0].efectos[0].cantidad == 2 and card.habilidades[0].efectos[1].recurso == "recursos" and card.habilidades[0].efectos[1].cantidad == 2 and card.habilidades[1].efectos[0].recurso == "ataque" and card.habilidades[1].efectos[0].cantidad == 1 and card.habilidades[1].efectos[1].recurso == "mision" and card.habilidades[1].efectos[1].cantidad == 2, "Ganancias y orden de ambas habilidades cotejados.")
+	var promoted: Dictionary = document.duplicate(true)
+	promoted.cartas[0].revision = {"estado": "verificada", "idioma_verificado": true, "dudas": []}
+	_expect(validator.validate(promoted).ok, "Promoción solo en memoria respeta la estructura del modelo.")
+	var renamed: Dictionary = document.duplicate(true)
+	renamed.cartas[0].habilidades[0].id = "primaria_local"
+	renamed.cartas[0].habilidades[1].condicion.condiciones[1].habilidad_id = "primaria_local"
+	_expect(validator.validate(renamed).ok, "Referencia local válida sin fijar nombre global.")
+	var invalid: Array[Dictionary] = [
+		{"condition": {"op": "todas", "condiciones": [{"op": "metal_asignado", "metales": ["bronce"]}, {"op": "primaria_aplicada", "habilidad_id": "adicional_bronce"}]}, "error": "habilidad_id"},
+		{"condition": {"op": "todas", "condiciones": [{"op": "metal_asignado", "metales": ["bronce"]}, {"op": "primaria_aplicada", "habilidad_id": "ausente"}]}, "error": "habilidad_id"},
+		{"condition": {"op": "alguna", "condiciones": [{"op": "metal_asignado", "metales": ["bronce"]}, {"op": "primaria_aplicada", "habilidad_id": "principal_bronce"}]}, "error": ".condicion"},
+		{"condition": {"op": "todas", "condiciones": [{"op": "todas", "condiciones": [{"op": "metal_asignado", "metales": ["bronce"]}]}, {"op": "primaria_aplicada", "habilidad_id": "principal_bronce"}]}, "error": ".condicion"},
+		{"condition": {"op": "todas", "condiciones": [{"op": "metal_asignado", "metales": ["bronce"]}, {"op": "primaria_aplicada", "habilidad_id": "principal_bronce", "otra": true}]}, "error": ".otra"},
+	]
+	for test_case: Dictionary in invalid:
+		var malformed: Dictionary = document.duplicate(true)
+		malformed.cartas[0].habilidades[1].condicion = test_case.condition
+		_assert_rejected(validator.validate(malformed), test_case.error)
+	for moment: String in ["reaccion", "metal_quemado", "al_comprar"]:
+		var malformed: Dictionary = document.duplicate(true)
+		malformed.cartas[0].habilidades[1].momento = moment
+		_assert_rejected(validator.validate(malformed), ".condicion")
+	var wrong_type: Dictionary = document.duplicate(true)
+	wrong_type.cartas[0].tipo = "aliado"
+	_assert_rejected(validator.validate(wrong_type), ".condicion")
+	var legacy: Dictionary = document.duplicate(true)
+	legacy.version_esquema = 4
+	_assert_rejected(validator.validate(legacy), ".condicion")
+	var reversed: Dictionary = document.duplicate(true)
+	reversed.cartas[0].habilidades.reverse()
+	_assert_rejected(validator.validate(reversed), "habilidad_id")
 
 
 func _asesinar_structured_model_cases(validator: RefCounted) -> void:

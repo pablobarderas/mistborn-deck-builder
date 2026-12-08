@@ -15,12 +15,12 @@ static func draft(_prefer_e32: bool = false) -> Dictionary:
 static func catalog(prefer_e32: bool = false) -> Dictionary:
 	var document: Dictionary = F.Missions.catalog()
 	var card: Dictionary = draft(prefer_e32)
-	document.version_esquema = 4
+	document.version_esquema = 5
 	document.id_catalogo = "infiltrarse_isolated_fixture"
 	document.fuentes.append_array(card.fuentes)
 	card.cartas[0].revision = {"estado": "verificada", "idioma_verificado": true, "dudas": []}
 	document.cartas.append(card.cartas[0])
-	# v4 exige fuente física en TODAS las acciones verificadas. Esta fuente es
+	# v5 exige fuente física en TODAS las acciones verificadas. Esta fuente es
 	# deliberadamente un fixture, nunca acreditación del contenido del juego.
 	for source: Dictionary in document.fuentes:
 		if source.id == "FIXTURE":

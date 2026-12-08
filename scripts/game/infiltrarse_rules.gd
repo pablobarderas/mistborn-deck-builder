@@ -15,7 +15,7 @@ static func card_supported(card: Dictionary) -> bool:
 		return false
 	return Funding._same_descriptor(card.habilidades, [
 		{"id": "principal_bronce", "momento": "al_jugar", "condicion": {"op": "metal_asignado", "metales": ["bronce"]}, "limite_por_turno": null, "efectos": [{"op": "ganar", "recurso": "ataque", "cantidad": 2, "objetivo": "propio"}, {"op": "ganar", "recurso": "recursos", "cantidad": 2, "objetivo": "propio"}]},
-		{"id": "adicional_bronce", "momento": "al_jugar", "condicion": {"op": "metal_asignado", "metales": ["bronce"]}, "limite_por_turno": null, "efectos": [{"op": "ganar", "recurso": "ataque", "cantidad": 1, "objetivo": "propio"}, {"op": "ganar", "recurso": "mision", "cantidad": 2, "objetivo": "propio"}]}])
+		{"id": "adicional_bronce", "momento": "al_jugar", "condicion": {"op": "todas", "condiciones": [{"op": "metal_asignado", "metales": ["bronce"]}, {"op": "primaria_aplicada", "habilidad_id": "principal_bronce"}]}, "limite_por_turno": null, "efectos": [{"op": "ganar", "recurso": "ataque", "cantidad": 1, "objetivo": "propio"}, {"op": "ganar", "recurso": "mision", "cantidad": 2, "objetivo": "propio"}]}])
 
 static func source_supported(catalog: Dictionary) -> bool:
 	for card: Dictionary in catalog.cartas:

@@ -21,4 +21,4 @@ El ensayo se limita a competitivo de dos plazas durante el primer turno, sin Rio
 
 La prueba debe verificar identidad del descriptor y la fuente, casos positivos y adversos, restauración, reenvío y regresiones afectadas. El candidato E3 y las otras configuraciones conservan sus puertas propias.
 
-El contrato v4 describe cada habilidad con `metal_asignado=bronce`, pero no expresa por sí solo el orden ni los dos pagos acumulados. El perfil cerrado por ID impone esa dependencia mediante las marcas y recibos; esto no constituye una gramática general para otros diseños.
+El [modelo v5](../../contrato-catalogo-v1.md#habilidades-condiciones-y-efectos) expresa en la adicional `metal_asignado=bronce` y `primaria_aplicada=principal_bronce` mediante conjunción directa. El perfil cerrado por ID sigue imponiendo las marcas, los pagos y la fuente distinta mediante estado y recibos; el descriptor no ejecuta esas reglas ni constituye una gramática general para otros diseños.
