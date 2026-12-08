@@ -6,6 +6,8 @@ Desde la raíz Git, usar `tools/prepare-initial-sources.ps1 -SourceRoot 'RUTA/ca
 
 E2: desde el inicio, **Jugar partida local de prueba** abre una mesa competitiva en este equipo para 2–4 plazas. El pase de equipo tapa la mano hasta que la siguiente persona confirma su plaza. Usa el borrador E1 promovido solo en memoria, M5/M6/M7 elegidas por semilla y mercado ficticio; no es contenido admitido ni juego en red. `tools/godot.ps1 -Action test-local-competitive` verifica reglas, finales y autoridad; `-Action preview-local` recorre la pantalla con render gráfico y guarda capturas en `tmp/screenshots/e2-*.png`. [Contrato y evidencia](specs/010-primera-partida-local/verification.md).
 
+El ensayo posterior de Trifulca se ejecuta con `tools/godot.ps1 -Action test-integrated-trifulca`. Añade una copia cotejada al perfil competitivo local de 2–4 plazas y comprueba su uso junto a las familias integradas anteriores; su [contrato](specs/011-competitivo-completo/integracion-trifulca.md) mantiene el descriptor en borrador y la admisión E3 abierta. Requiere las fuentes locales cotejadas de los perfiles heredados.
+
 ## Fuente local de Perseguir (T08.1b25)
 
 Desde la raíz Git, preparar una de las dos copias identificadas de SRC-005 con `powershell -NoProfile -ExecutionPolicy Bypass -File tools/prepare-perseguir-source.ps1 -SourceFile 'RUTA/mercado.3.png'`. El script comprueba SHA-256 antes y después de copiarla. El original se guarda en `evidencia_local/src_005/mercado.3.png` y la copia cotejada en `evidencia_local/src_005/e32/mercado.3.png`. Ambas rutas quedan fuera de Git y de la importación de Godot.

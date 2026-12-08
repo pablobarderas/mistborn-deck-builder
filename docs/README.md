@@ -1,5 +1,7 @@
 # Documentación del proyecto
 
+[Trifulca en el corte integrado](specs/011-competitivo-completo/verification.md#integración-de-trifulca-en-el-corte-competitivo-local): copia cotejada ejecutada con Infiltrarse y las otras cartas del ensayo competitivo local; dirigida, partidas naturales 2–4, tres regresiones seleccionadas y revisión independiente final favorables. E3 y admisión siguen abiertas.
+
 [Infiltrarse en el corte integrado](specs/011-competitivo-completo/verification.md#integración-de-infiltrarse-en-el-corte-competitivo-local): copia cotejada ejecutada con Informador y las otras cartas del ensayo competitivo local; dirigida, partidas naturales 2–4, tres regresiones seleccionadas y revisión independiente final favorables. E3 y admisión siguen abiertas.
 
 [Modelo de Infiltrarse](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-infiltrarse): adicional de bronce dependiente de primaria previa en borrador v5; catálogo, perfil aislado y revisión independiente favorables. El ensayo integrado figura arriba; admisión E3 pendiente.

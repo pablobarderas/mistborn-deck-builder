@@ -1,5 +1,13 @@
 # E3.1 — Registro trazable del mercado competitivo
 
+## Integración de Trifulca en el corte competitivo local
+
+2026-12-08. Base publicada/local `6b0d5028a95d06a9e1bbb87d8b2cb1be75e2a9c0`, rama `main` limpia tras consultar GitHub. Objetivo funcional: añadir la copia cotejada de Trifulca a la autoridad competitiva local 2–4 que ya ejecuta Infiltrarse, Informador, Lanzamonedas, Asesinar, Defensores y Esconderse. Riesgo R2 por asignación de peltre, Savant con dos metales, compras, saldos, identidad, privacidad y victoria. E3 y admisión siguen abiertas; sin issue ni dispensa.
+
+Aceptación: manifiesto cerrado de 82 instancias con una Trifulca y una carta ficticia menos; compra/ciclo y primaria de peltre (+3 combate/+2 monedas) con omisión, uso como peltre o estaño y Savant (+2 combate) sin activar la primaria, refresco, observadores y cupos de fuentes. Nivel II aplica solo la primaria gratis al comprar, con eliminación y reposición ordinarias. Exigir rechazo atómico, privacidad, restauración/reenvío, identidad/cargas cruzadas, recorridos naturales 2–4 hasta victoria y regresiones afectadas. Delimitar Riot, múltiples reactores, Target propio automático, otros modos, admisión y distribución. Contraste SRC/FAQ/REG/DEC y revisión final independiente.
+
+Plan y responsables: coordinador en contrato, comprobación final, memoria y publicación; `sdd_developer` en código del perfil, fixtures, pruebas y lanzador, con propiedad exclusiva de esos archivos; `sdd_rules` en contraste de fuentes, solo lectura; `sdd_reviewer` en diff final, solo lectura. Derivar el perfil de Infiltrarse con identidad nueva, promover el borrador solo en memoria, probar rutas positivas/adversas y ejecutar regresiones en serie. Estado: aceptación satisfecha en el ensayo; dirigida 1915, técnico reforzado 421 y regresiones catálogo 1666, Trifulca aislada 390 e Infiltrarse integrada 2708 aprobadas. Contraste de reglas y revisión independiente final favorables. [Evidencia y traspaso](verification.md#integración-de-trifulca-en-el-corte-competitivo-local). E3 y admisión siguen abiertas.
+
 ## Integración de Infiltrarse en el corte competitivo local
 
 2026-12-08. Base publicada/local `829c38440b0b0785e8c9b76e08e49c8446295bf3`, rama `main` limpia tras consultar GitHub. Objetivo funcional: ejecutar el [contrato](integracion-infiltrarse.md) en la misma autoridad competitiva local 2–4 que Informador, Lanzamonedas, Asesinar, Defensores y Esconderse, sin admitir E3. R2 por asignación de dos bronces, saldos de combate/compra/misión, Savant, compra de nivel II, identidad, privacidad y victoria. Sin issue ni dispensa.

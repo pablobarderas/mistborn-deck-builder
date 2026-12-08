@@ -1,5 +1,7 @@
 # Estado actual
 
+El [ensayo integrado de Trifulca](specs/011-competitivo-completo/verification.md#integración-de-trifulca-en-el-corte-competitivo-local) ejecuta una copia cotejada con Infiltrarse y las familias anteriores en la autoridad competitiva local 2–4. Compra/ciclo, primaria de peltre, Savant como peltre o estaño, omisión, nivel II y victoria natural 2–4 pasaron la dirigida y tres regresiones seleccionadas; revisión independiente final favorable. El descriptor sigue en borrador; E3, admisión y distribución permanecen abiertos.
+
 El [ensayo integrado de Infiltrarse](specs/011-competitivo-completo/verification.md#integración-de-infiltrarse-en-el-corte-competitivo-local) ejecuta una copia cotejada con Informador, Lanzamonedas, Asesinar, Defensores y Esconderse en una autoridad competitiva local 2–4. Compra/ciclo, dos bronces, Savant, Atium dual, nivel II y victoria natural 2–4 pasaron la dirigida; tres regresiones seleccionadas y revisión independiente final favorables. El descriptor sigue en borrador; E3, admisión y distribución permanecen abiertos.
 
 El [modelo estructurado de Infiltrarse](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-infiltrarse) declara en borrador v5 una primaria de bronce y una adicional con otro bronce asignado y primaria previa. Catálogo, perfil aislado y revisión independiente final favorables. Su ejecución local de ensayo figura arriba; el modelo no admite E3.

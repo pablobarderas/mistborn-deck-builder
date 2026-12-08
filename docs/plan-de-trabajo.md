@@ -1,5 +1,7 @@
 # Plan de trabajo por fases
 
+El [ensayo integrado de Trifulca](specs/011-competitivo-completo/verification.md#integración-de-trifulca-en-el-corte-competitivo-local) incorpora primaria de peltre, Savant con peltre/estaño y nivel II en el perfil local 2–4 que ya incluye Infiltrarse. Dirigida 1915, técnico reforzado 421, tres regresiones seleccionadas y revisión independiente final favorables. E3, admisión, otros modos, rival y distribución siguen abiertos. Siguiente objetivo: elegir otra familia cotejada o una puerta de admisión con aceptación propia.
+
 El [ensayo integrado de Infiltrarse](specs/011-competitivo-completo/verification.md#integración-de-infiltrarse-en-el-corte-competitivo-local) añade compra/ciclo y dos asignaciones de bronce en la autoridad competitiva local con Informador. Dirigida, tres regresiones seleccionadas, partidas naturales 2–4, nivel II y revisión independiente final favorables. E3, admisión, otros modos, rival y distribución siguen abiertos. Siguiente objetivo: seleccionar otra familia cotejada o una puerta de admisión con contrato propio.
 
 El [modelo estructurado de Infiltrarse](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-infiltrarse) conserva el borrador y representa dos bronces asignados con primaria previa mediante la gramática v5 existente. Catálogo, perfil aislado y revisión independiente final favorables. La ejecución local del [contrato integrado](specs/011-competitivo-completo/integracion-infiltrarse.md) figura arriba. E3 y admisión siguen abiertas.
