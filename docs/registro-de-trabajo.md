@@ -1,5 +1,7 @@
 # Registro de trabajo
 
+- 2026-12-08. E3: Infiltrarse incorporada al ensayo competitivo local con Informador. Dirigida 2708, naturales 2–4 y nivel II, más Informador integrado 2469, Infiltrarse aislada 144 y catálogo 1666 aprobados; revisión independiente final favorable. Descriptor borrador; sin admisión ni distribución. [Evidencia](specs/011-competitivo-completo/verification.md#integración-de-infiltrarse-en-el-corte-competitivo-local).
+
 - 2026-12-08. E3: Infiltrarse modelada en catálogo v5 con adicional dependiente de primaria y nuevo bronce; el descriptor sigue en borrador. Catálogo 1666 y perfil aislado 144 comprobaciones aprobadas; contraste de reglas y revisión independiente final favorables. Integración y admisión pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#modelo-estructurado-de-infiltrarse).
 
 - 2026-12-04. E3: contrato de Infiltrarse para el siguiente ensayo competitivo local con Informador. Fuente, 82 instancias, dos bronces, Esconderse, nivel II y pruebas futuras delimitados; contraste de reglas y revisión independiente favorables. Enlaces/formato comprobados; sin cambio de código/datos ni Godot. Modelado de dependencia, integración, admisión y distribución pendientes. [Evidencia](specs/011-competitivo-completo/verification.md#contrato-de-infiltrarse-en-el-corte-competitivo-local).
