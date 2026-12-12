@@ -1,5 +1,15 @@
 # E3.1 — Registro trazable del mercado competitivo
 
+## Contrato de Rebelde en el corte competitivo local
+
+2026-12-12 · Base publicada y local `a64582323207e6a889747137ad8a2bda9f0c3298`, main limpia tras consultar GitHub. R2 por efecto, identidad del perfil, combate, privacidad y reservas. Sin issue ni dispensa.
+
+Objetivo y aceptación. Especificar antes de implementar una copia cotejada de Rebelde en el perfil local de Trifulca. Delimitar suministro, fuentes, nivel II, activación con cinc, presencia entre turnos, derrotas y reacciones, salvaguardas de autoridad y pruebas deterministas y naturales 2–4. Precisar las diferencias con la activación aislada, perfiles anteriores, los otros modos y lo que sigue pendiente. No ejecutar reglas ni cambiar datos en esta entrega documental.
+
+Plan. Coordinador único autor. sdd_rules contrasta reglas, fuentes y límites. Cotejar código de Trifulca e Informador, recuentos, rutas, anclas y cobertura de criterios. sdd_reviewer revisa contrato y evidencia final. Sin cambios de motor, apariencia o transporte, no procede ejecutar Godot ni pruebas visuales.
+
+[Evidencia y traspaso](verification.md#contrato-de-rebelde-en-el-corte-competitivo-local). Cerrada con revisión favorable.
+
 ## Activación aislada de Rebelde
 
 2026-12-12 · Base publicada y local `c2c6dba34b6115b6e43415085b82d65616a01162`, main limpia tras consultar GitHub. R2 por efecto, autoridad, reservas y privacidad. Sin issue ni dispensa.

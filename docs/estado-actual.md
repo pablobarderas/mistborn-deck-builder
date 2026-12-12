@@ -1,5 +1,7 @@
 # Estado actual
 
+El [contrato de Rebelde integrado](specs/011-competitivo-completo/verification.md#contrato-de-rebelde-en-el-corte-competitivo-local) fija una copia, Defensa 2, nivel II y reacciones a la derrota. La implementación integrada queda pendiente.
+
 La [activación aislada de Rebelde](specs/011-competitivo-completo/verification.md#activación-aislada-de-rebelde) ejecuta la ganancia voluntaria de dos de combate por cinc en el ensayo competitivo 2–4. Compra, combate, Encender e integración siguen pendientes.
 
 La [preparación local de fuentes del mercado](specs/011-competitivo-completo/verification.md#preparación-local-de-fuentes-del-mercado) verifica las seis hojas usadas por los doce borradores actuales. La copia es explícita y conserva destinos existentes. E3 sigue abierta.

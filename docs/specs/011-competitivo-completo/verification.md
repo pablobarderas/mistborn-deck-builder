@@ -1,5 +1,13 @@
 # E3.1 — Verificación y traspaso
 
+## Contrato de Rebelde en el corte competitivo local
+
+2026-12-12 · [Tarea y base](tasks.md#contrato-de-rebelde-en-el-corte-competitivo-local) · [contrato](integracion-rebelde.md). R2 documental. sdd_rules (GPT-6.1 Sol/high, solo lectura) confirmó los criterios y fuentes del contrato. Se incluyeron el descarte de Esconderse al salvar, la posibilidad de reataque con saldo, la ausencia de transferencia de Target por derrota de Aliado y la distinción de DEC-053/054 como adaptaciones.
+
+La comparación de `fuentes` de Rebelde e Infiltrarse da igualdad completa. El [manifiesto previo](../../../tests/integrated_trifulca_fixtures.gd) y la [autoridad](../../../scripts/game/integrated_trifulca_play.gd) dejan 71 cartas ficticias, 13 de misión. Sustituir una conserva 70 + 12 = 82. El perfil de Informador limita selección y vínculos de las tres vías de derrota. El contrato exige cubrirlos sin aceptar contenido nuevo en las identidades anteriores. Comprobados orígenes duales de cinc en E1. No se ejecutó Godot ni se modificaron reglas, pruebas o datos.
+
+Coordinador único autor. Revisión independiente favorable de sdd_reviewer (GPT-6.1 Sol/high, solo lectura). Dos especialistas, sin duplicar comprobaciones ni retrabajo significativo. Enlaces locales y formato comprobados. Sin métricas de coste. Sin dispensa. Traspaso en main para publicación tras revisión. Próximo paso, implementar y verificar el contrato como una nueva entrega R2. E3 y admisión siguen abiertas.
+
 ## Activación aislada de Rebelde
 
 2026-12-12 · [Tarea y base](tasks.md#activación-aislada-de-rebelde) · [contrato y fuentes](rebelde-perfil-aislado.md) · [manejador](../../../scripts/game/rebelde_rules.gd) · [prueba](../../../tests/rebelde_play_test.gd). R2. sdd_rules (GPT-6.1 Sol/high, solo lectura) confirmó antes del código la activación voluntaria, el cinc previo o posterior y el límite normal sin resolver Encender. El identificador del perfil incorpora la huella del descriptor con saltos LF. No cambian el esquema ni las reglas comunes.

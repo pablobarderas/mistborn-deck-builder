@@ -1,5 +1,7 @@
 # Plan de trabajo por fases
 
+El [contrato de Rebelde integrado](specs/011-competitivo-completo/verification.md#contrato-de-rebelde-en-el-corte-competitivo-local) define las pruebas de aceptación. Siguiente paso, implementar la incorporación a la autoridad de Trifulca y verificar las interacciones y partidas naturales 2–4.
+
 La [activación aislada de Rebelde](specs/011-competitivo-completo/verification.md#activación-aislada-de-rebelde) pasó las pruebas de autoridad. Siguiente paso propuesto, definir la integración competitiva de Rebelde, incluida compra de nivel II y Defensa 2.
 
 La [preparación local de fuentes del mercado](specs/011-competitivo-completo/verification.md#preparación-local-de-fuentes-del-mercado) ya dispone de diagnóstico y copia por huella. Siguiente paso propuesto, definir el perfil aislado de Rebelde con pruebas de activación.
