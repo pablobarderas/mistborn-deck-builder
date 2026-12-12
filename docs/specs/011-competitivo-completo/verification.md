@@ -1,5 +1,15 @@
 # E3.1 — Verificación y traspaso
 
+## Contrato de activación aislada de Atium
+
+2026-12-12 · R2. [Tarea, base y plan](tasks.md#contrato-de-activación-aislada-de-atium). Sin dispensas. sdd_rules (GPT-6.1 Sol/high, solo lectura) favorable tras contraste de SRC-001 pp. 7–10, SRC-002 «Metal tokens & atium» y «Action cards», REG-009/012–023/069–070 y DEC-024/043/065. El [contrato](atium-perfil-aislado.md) separa las reglas del protocolo técnico de omisión y deja fuera la observación de cartas comodín que sustituyen otros metales. No resuelve DUD-011.
+
+Comprobación documental con Python. Las tres filas coinciden con los JSON en ID, nombre, coste, copias, estado de borrador, símbolo, asignación y operaciones propias ordenadas con sus cantidades. Una fila por caso A1–A6. Contrastados los campos con StateValidator y el precedente de Trifulca. Sin cambios de ejecución, datos, interfaz o red. No procede ejecutar Godot en esta entrega.
+
+Revisión independiente favorable de sdd_reviewer (GPT-6.1 Sol/high, solo lectura). Dos especialistas, sin duplicar ejecuciones ni métricas de coste. Enlaces locales y formato comprobados.
+
+Traspaso. Implementar el perfil con entradas y cierres de autoridad y verificar A1–A6. Aún no se ha ejecutado ninguna de estas primarias.
+
 ## Modelo de Ruina, Conservar y Equilibrio con Atium
 
 2026-12-12 · E3, R2. Base, aceptación y responsables en la [tarea](tasks.md#modelo-de-ruina-conservar-y-equilibrio-con-atium). Sin dispensas. DEC-065 se limita a autoría.

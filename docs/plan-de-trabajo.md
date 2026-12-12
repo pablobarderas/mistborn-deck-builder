@@ -1,5 +1,7 @@
 # Plan de trabajo por fases
 
+E3. Implementar [A1–A6 del ensayo de Atium](specs/011-competitivo-completo/atium-perfil-aislado.md) sobre el motor local y verificar las regresiones de catálogo, motor, limpieza y Trifulca.
+
 E3 sigue abierta. Tras el [modelo de Atium](specs/011-competitivo-completo/verification.md#modelo-de-ruina-conservar-y-equilibrio-con-atium), especificar la activación aislada de las tres primarias y comprobar fuentes, consumo, omisión y orden antes de integrarlas en partida. DUD-011 sigue abierta.
 
 El [ensayo integrado de Mataneblinos](specs/011-competitivo-completo/verification.md#integración-competitiva-de-mataneblinos) pasó 1739 comprobaciones y tres regresiones. Próximo paso propuesto, contrastar la gramática de Atium con Ruina del lote 8. DUD-011 sigue abierta sin bloquear ese análisis.

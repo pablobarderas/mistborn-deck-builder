@@ -1,5 +1,15 @@
 # E3.1 — Registro trazable del mercado competitivo
 
+## Contrato de activación aislada de Atium
+
+2026-12-12 · Base publicada y local `82cd025898e75b58af0dbd98647276cefc5eec9b`, main limpia tras consulta remota. R2 por reglas y autoridad. Sin issue ni dispensa. SPEC-011 organiza estos contratos por documento temático.
+
+Objetivo y aceptación. Especificar un ensayo competitivo aislado de las tres primarias de DEC-065. Distinguir consumo de ficha y carta, límite, omisión, ganancias ordenadas, protección de la autoridad, cierres y regresiones. Delimitar casos no soportados y dudas antes de programar. No modificar ejecución ni datos.
+
+Plan. sdd_rules contrasta fuentes y precedentes. Coordinador único autor del documento, matriz de aceptación y memoria. Contrastar descriptores con el contrato, comprobar enlaces y formato, revisión independiente sdd_reviewer. Sin cambios ejecutables ni visuales.
+
+[Contrato](atium-perfil-aislado.md) y [evidencia](verification.md#contrato-de-activación-aislada-de-atium). Cerrada con revisión favorable.
+
 ## Modelo de Ruina, Conservar y Equilibrio con Atium
 
 2026-12-12 · Base publicada y local `177f135dcda34ac9c061a54c6c9f1b5ab4adccbf`, main limpia tras consultar GitHub. R2 por efecto, contrato y procedencia. Sin issue ni dispensa.

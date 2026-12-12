@@ -1,5 +1,7 @@
 # Estado actual
 
+El [contrato de activación de Atium](specs/011-competitivo-completo/atium-perfil-aislado.md) define un ensayo competitivo aislado con ficha, carta u omisión. Falta implementarlo y ejecutar A1–A6.
+
 El [modelo de Atium](specs/011-competitivo-completo/verification.md#modelo-de-ruina-conservar-y-equilibrio-con-atium) añade Ruina, Conservar y Equilibrio al catálogo en borrador. El cruce identifica 16 de 65 diseños y 20 de 82 copias. Las tres Acciones aún no se ejecutan. El siguiente paso propuesto es especificar y probar su activación aislada.
 
 El [ensayo integrado de Mataneblinos](specs/011-competitivo-completo/verification.md#integración-competitiva-de-mataneblinos) ejecuta dos copias en el competitivo local. Compra, protección, derrotas y reacciones pasaron las pruebas dirigidas y hubo victorias naturales en mesas de 2–4 plazas. La compra con nivel II sigue pendiente por DUD-011. E3 y admisión permanecen abiertas.
