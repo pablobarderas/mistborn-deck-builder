@@ -1,5 +1,15 @@
 # E3.1 — Registro trazable del mercado competitivo
 
+## Cruce de borradores del mercado con E3.1
+
+2026-12-12 · Base publicada y local `3ad051438d7d1878193b9fd17f5ac8dd83e684a2`, main limpia tras avance lineal. R2 por trazabilidad de catálogo. Sin issue ni dispensa. El registro aún cuenta tres borradores y atribuye a Informador un modelo pendiente pese a DEC-062.
+
+Objetivo y aceptación. Verificar sin originales los vínculos de los once archivos de mercado actuales con la auditoría e inventario de 65 diseños y 82 copias. Exigir ID estable (única equivalencia explícita para Perseguir), nombre, tipo, cantidad entera, estado borrador, referencia, localizador, hoja y huella. Enumerar de forma determinista los IDs vinculados y ausentes y sus cantidades, rechazar omisiones de archivos previstos, duplicados, JSON ambiguo y cruces inválidos. Sin declarar admisión, ejecución ni fidelidad mecánica.
+
+Plan. Coordinador único autor del comprobador Python de autoría junto al inventario, pruebas y memoria. Contrastar datos reales, mutaciones adversas, CLI y enlaces, actualizar el registro y someter el resultado a sdd_reviewer independiente antes de publicar. Sin cambios de reglas, datos, motor, interfaz ni red, por lo que no procede contraste de efectos, prueba visual ni partida.
+
+Cerrada con [evidencia y revisión favorable](verification.md#cruce-de-borradores-del-mercado-con-e31).
+
 ## Integración de Trifulca en el corte competitivo local
 
 2026-12-08. Base publicada/local `6b0d5028a95d06a9e1bbb87d8b2cb1be75e2a9c0`, rama `main` limpia tras consultar GitHub. Objetivo funcional: añadir la copia cotejada de Trifulca a la autoridad competitiva local 2–4 que ya ejecuta Infiltrarse, Informador, Lanzamonedas, Asesinar, Defensores y Esconderse. Riesgo R2 por asignación de peltre, Savant con dos metales, compras, saldos, identidad, privacidad y victoria. E3 y admisión siguen abiertas; sin issue ni dispensa.

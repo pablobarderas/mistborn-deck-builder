@@ -1,5 +1,7 @@
 # Backlog por fases
 
+- E3, R2. El [cruce de borradores](../specs/011-competitivo-completo/verification.md#cruce-de-borradores-del-mercado-con-e31) comprueba identidad y procedencia de once borradores sin admitirlos. Pendiente el contraste de costes. Sin issue.
+
 - E3, Trifulca integrada, R2: una copia cotejada en el ensayo competitivo local 2–4 con Infiltrarse, primaria de peltre, Savant como peltre/estaño y nivel II. Dirigida 1915, técnico reforzado 421, tres regresiones seleccionadas y revisión independiente final favorables. [Tarea](../specs/011-competitivo-completo/tasks.md#integración-de-trifulca-en-el-corte-competitivo-local) · [Contrato](../specs/011-competitivo-completo/integracion-trifulca.md) · [Evidencia](../specs/011-competitivo-completo/verification.md#integración-de-trifulca-en-el-corte-competitivo-local). Descriptor borrador, sin admisión ni issue.
 
 - E3, Infiltrarse integrada, R2: una copia cotejada en el ensayo competitivo local 2–4 con Informador, dos bronces, Atium dual, Savant y nivel II. Dirigida 2708, tres regresiones seleccionadas y revisión independiente final favorables. [Tarea](../specs/011-competitivo-completo/tasks.md#integración-de-infiltrarse-en-el-corte-competitivo-local) · [Contrato](../specs/011-competitivo-completo/integracion-infiltrarse.md) · [Evidencia](../specs/011-competitivo-completo/verification.md#integración-de-infiltrarse-en-el-corte-competitivo-local). Descriptor borrador, sin admisión ni issue.

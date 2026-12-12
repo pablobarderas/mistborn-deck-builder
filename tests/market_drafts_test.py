@@ -1,0 +1,106 @@
+"""Regresión de vínculos de autoría. No necesita escaneos ni Godot."""
+
+import json
+import shutil
+import subprocess
+import sys
+import unittest
+from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "tools/market_drafts.py"
+sys.path.insert(0, str(SCRIPT.parent))
+import market_drafts as drafts  # noqa: E402
+
+
+class MarketDraftsTest(unittest.TestCase):
+    def test_partition_and_cli(self):
+        actual = drafts.report()
+        self.assertEqual(actual["estado"], "inventario_no_admitido")
+        linked, missing = actual["borradores"], actual["sin_vinculo"]
+        self.assertEqual((linked["disenos"], linked["copias"]), (11, 14))
+        self.assertEqual((missing["disenos"], missing["copias"]), (54, 68))
+        ids = [row["id"] for row in linked["detalle"] + missing["detalle"]]
+        self.assertCountEqual(ids, [row["id"] for row in drafts.inventory.audit_rows()])
+        self.assertEqual([(r["id"], r["id_carta"]) for r in linked["detalle"]
+                          if r["id"] != r["id_carta"]], [("mercado_03_f01_derecha", "perseguir")])
+        with TemporaryDirectory() as folder:
+            result = subprocess.run([sys.executable, "-B", SCRIPT], cwd=folder,
+                                    capture_output=True, check=True)
+        self.assertEqual(json.loads(result.stdout), actual)
+        self.assertEqual(result.stderr, b"")
+
+    def test_cli_rejects_missing_file(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for source in (SCRIPT, SCRIPT.with_name("market_inventory.py"),
+                           drafts.inventory.AUDIT, drafts.inventory.INVENTORY):
+                target = root / source.relative_to(ROOT)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source, target)
+            result = subprocess.run([sys.executable, "-B", root / "tools/market_drafts.py"],
+                                    capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(result.stdout, b"")
+            self.assertIn(b"sobrevivir.json", result.stderr)
+            self.assertNotIn(b"Traceback", result.stderr)
+
+    def test_inventory(self):
+        original = drafts.read_json(drafts.inventory.INVENTORY)
+        for key, value in (("id", original["disenos"][1]["id"]), ("fila", True),
+                           ("copias_declaradas", 2.0), ("ejecucion", "aprobada")):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                data = deepcopy(original)
+                data["disenos"][0][key] = value
+                drafts.check_inventory(data)
+        for sources in (None, [], original["fuentes"][::-1], [None] * 9):
+            with self.assertRaises(ValueError):
+                drafts.check_inventory(dict(original, fuentes=sources))
+        with patch.dict(drafts.DRAFTS, {"otra": drafts.DRAFTS["soldado"]}):
+            with self.assertRaises(ValueError):
+                drafts.report()
+
+    def test_crossed_fields(self):
+        data = drafts.read_json(ROOT / "data/perseguir.json")
+        row = next(r for r in drafts.inventory.audit_rows() if r["id"] == drafts.DRAFTS["perseguir"])
+        digest = data["fuentes"][0]["sha256"]
+        for path, invalid in (
+            (["idioma"], "en"), (["id_catalogo"], "otro"), (["cartas"], data["cartas"] * 2),
+            (["cartas", 0, "id"], row["id"]), (["cartas", 0, "nombre"], "Soldado"),
+            (["cartas", 0, "tipo"], "aliado"), (["cartas", 0, "cantidad"], True),
+            (["cartas", 0, "cantidad"], 1.0), (["cartas", 0, "cantidad"], 2),
+            (["cartas", 0, "revision", "estado"], "verificada"),
+            (["cartas", 0, "fuentes", 0, "id"], "src_005_mercado_3_local"),
+            (["cartas", 0, "fuentes", 0, "localizador"], "mercado.3.png, fila 1 derechaX"),
+            (["cartas", 0, "fuentes", 0, "localizador"], "mercado.3.png, fila 1 izquierda"),
+            (["fuentes"], []), (["fuentes", 0, "sha256"], "a" * 64),
+            (["fuentes", 0, "ruta"], "res://evidencia_local/src_005/mercado.2.png"),
+            (["fuentes", 0, "tipo"], "web"), (["fuentes", 0, "url"], "externa"),
+        ):
+            with self.subTest(path=path, invalid=invalid), self.assertRaises(ValueError):
+                changed = deepcopy(data)
+                target = changed
+                for field in path[:-1]:
+                    target = target[field]
+                target[path[-1]] = invalid
+                drafts.check_draft("perseguir", changed, row, digest)
+
+    def test_missing_and_invalid_files(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for raw in (None, b"{", b'{"a":{"x":1,"x":2}}', b'{"a":NaN}', b"\xff", b"[]"):
+                path = folder / "sobrevivir.json"
+                if raw is not None:
+                    path.write_bytes(raw)
+                    if raw != b"[]":
+                        with self.assertRaises(ValueError):
+                            drafts.read_json(path)
+                with self.subTest(raw=raw), self.assertRaisesRegex(ValueError, "sobrevivir.json"):
+                    drafts.report(folder)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,5 +1,13 @@
 # E3.1 — Verificación y traspaso
 
+## Cruce de borradores del mercado con E3.1
+
+2026-12-12 · [Tarea y base](tasks.md#cruce-de-borradores-del-mercado-con-e31) · [uso y alcance](registro-admision.md#cruce-de-borradores-del-mercado). El informe real de `python -B tools/market_drafts.py` identifica 11/65 diseños y 14/82 copias. El complemento es de 54 diseños y 68 copias. Resultado local en `tmp/drafts-report.json`. El registro anterior solo enlazaba tres y omitía el avance de Informador.
+
+`python -B tests/market_drafts_test.py -v` pasó cinco pruebas con Python 3.14.5 (`tmp/drafts-tests.log`). Partición exhaustiva, alias único, CLI fuera de la raíz, fallo sin informe parcial, duplicados, tipos, JSON ilegible, hoja, referencia, huella, localizador y borrador alterados. El inventario se compara con las filas de la auditoría versionada mediante sus funciones existentes. No se repite el cálculo sobre originales ni se modifica el inventario. Sin cambios en Godot o las reglas.
+
+R2. Coordinador como autor y ejecutor de pruebas. Revisión independiente favorable de sdd_reviewer (GPT-6.1 Sol/high, solo lectura). Se corrigieron caracteres y la sección enlazada, con comprobación de enlaces y formato. Una delegación sin repetir suites, sin métricas de coste. Sin dispensa. Traspaso en main para publicación tras revisión. Próximo paso propuesto, contrastar costes de los once borradores con la lectura de E3.2, incluido el formato distinto del lote 1. E3 y la admisión permanecen abiertas.
+
 ## Integración de Trifulca en el corte competitivo local
 
 2026-12-08. Base publicada/local `6b0d5028a95d06a9e1bbb87d8b2cb1be75e2a9c0`, `main` limpia tras consultar GitHub. [Tarea](tasks.md#integración-de-trifulca-en-el-corte-competitivo-local) · [contrato](integracion-trifulca.md). R2 por efecto de carta, Savant, compra, estado, identidad y privacidad. El perfil `integrated_trifulca_play.gd` deriva del ensayo Infiltrarse, añade una copia cotejada y sustituye una `e2_mision` ficticia, conservando 82 instancias. Promueve el borrador solo en memoria; `data/trifulca.json` no cambió. La etiqueta `snapshot9` identifica el perfil sin migrar el esquema de estado compartido. E3 y admisión permanecen abiertos.
