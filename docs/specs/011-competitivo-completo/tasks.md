@@ -1,5 +1,15 @@
 # E3.1 — Registro trazable del mercado competitivo
 
+## Contrato integrado de las Acciones de Atium
+
+2026-12-13 · Base publicada y local `3652edc7b744589a658ef5797d54ed1a31e2b7e1`, main limpia tras consulta remota. R2 por efecto, observación y autoridad. Sin issue ni dispensa.
+
+Objetivo y aceptación. Delimitar la integración competitiva de Equilibrio, Conservar y Ruina sobre el perfil de Mataneblinos. Especificar preparación y compra, nivel II, activación y omisión, usos alternativos, trazabilidad y límites de observación con fuentes y casos exigibles. Separar lo respaldado de lo pendiente sin decidir por el propietario.
+
+Plan. sdd_rules contrasta reglas, FAQ y decisiones. Coordinador único autor del documento, matriz de aceptación y memoria. Contrastar con perfil actual y descriptores, comprobar enlaces y formato, revisión final sdd_reviewer. Sin ejecución ni interfaz.
+
+[Contrato](integracion-atium.md) y [evidencia](verification.md#contrato-integrado-de-las-acciones-de-atium). Cerrada con revisión favorable.
+
 ## Ejecución aislada de Atium
 
 2026-12-12 · Base publicada y local `01c270d4a0ccfe563411ced059759a440c746b7b`, main limpia tras consulta remota. R2 por efecto, estado y autoridad. Sin issue ni dispensa.

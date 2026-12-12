@@ -1,5 +1,7 @@
 # Registro de trabajo
 
+2026-12-13 · [Contrato integrado de Atium](specs/011-competitivo-completo/integracion-atium.md) y DUD-012. Cotejadas las fuentes compartidas, cantidades y ganancias. Siguiente entrega propuesta, ejecución de I1–I7.
+
 2026-12-13 · [Ensayo aislado de Atium](specs/011-competitivo-completo/verification.md#ejecución-aislada-de-atium) con tres primarias y cierres por instancia. Evidencia A1–A6 y límites en la tarea. Falta el contrato de integración.
 
 2026-12-12 · [Contrato de activación de Atium](specs/011-competitivo-completo/atium-perfil-aislado.md) contrastado con reglas y tres borradores. La siguiente entrega implementará el ensayo y sus pruebas.

@@ -1,5 +1,15 @@
 # E3.1 — Verificación y traspaso
 
+## Contrato integrado de las Acciones de Atium
+
+2026-12-13 · E3, R2. [Base y responsables](tasks.md#contrato-integrado-de-las-acciones-de-atium). Sin dispensas. sdd_rules (GPT-6.1 Sol/high, solo lectura) favorable con límite en [DUD-012](../../referencias/dudas.md). Fuentes y casos en el [contrato](integracion-atium.md). La doble observación está documentada para ficha comodín. No se infiere su extensión ni su prohibición para carta comodín. Consulta pendiente, sin decisión humana registrada.
+
+Comprobación documental con Python de I1–I7, los tres IDs, nombres, cantidades, costes, efectos ordenados y coincidencia completa de las fuentes con Sobrevivir, Asesinar e Infiltrarse. Contrastadas las diez entradas ficticias de misión del perfil anterior y las rutas de compra, quema y refresco en LocalCompetitivePlay. La quema de ficha ya distingue el metal sustituido. El refresco restringido a los símbolos impresos exige ampliación en el futuro perfil. No se ejecutó Godot al no cambiar comportamiento ni datos.
+
+Revisión independiente favorable de sdd_reviewer (GPT-6.1 Sol/high, solo lectura). Dos especialistas, sin duplicar ejecuciones ni métricas de coste. Enlaces locales y formato comprobados. Verificar en I1 la protección de Mataneblinos bajo la nueva identidad.
+
+Traspaso. Implementar I1–I7 con identidad nueva, sin ampliar perfiles previos. DUD-011 y DUD-012 abiertas. Conservar ensayos dirigidos y partidas naturales como evidencias distintas.
+
 ## Ejecución aislada de Atium
 
 2026-12-12/13 · E3, R2. [Tarea, base y plan](tasks.md#ejecución-aislada-de-atium). Sin dispensas. sdd_rules (GPT-6.1 Sol/high, solo lectura) confirmó vigencia del contraste del [contrato](atium-perfil-aislado.md) para omisión, quema única, cupo, cierres y DEC-024. Ningún cambio de regla general.

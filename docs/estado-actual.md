@@ -1,5 +1,7 @@
 # Estado actual
 
+El [contrato integrado de Atium](specs/011-competitivo-completo/integracion-atium.md) especifica compra, nivel II, activación y refresco. La ejecución sigue siendo aislada. DUD-012 deja abierta la observación adicional de Atium al usar una carta como metal ordinario.
+
 [Ruina, Conservar y Equilibrio](specs/011-competitivo-completo/verification.md#ejecución-aislada-de-atium) ya se pueden ensayar por separado en el motor competitivo con ficha, otra Acción de Atium u omisión. Falta integrar sus compras y usos en partida.
 
 El [contrato de activación de Atium](specs/011-competitivo-completo/atium-perfil-aislado.md) define un ensayo competitivo aislado con ficha, carta u omisión. A1–A6 se verifican en el ensayo aislado.

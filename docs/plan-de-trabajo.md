@@ -1,6 +1,8 @@
 # Plan de trabajo por fases
 
-E3. Tras la [activación aislada de Atium](specs/011-competitivo-completo/verification.md#ejecución-aislada-de-atium), especificar la integración competitiva y delimitar usos comodín, observadores y compra de nivel II antes de programarlos.
+E3. Implementar [I1–I7](specs/011-competitivo-completo/integracion-atium.md) sobre Mataneblinos, manteniendo fuera del ensayo la sustitución ordinaria por carta hasta aclarar DUD-012.
+
+E3. Tras la [activación aislada de Atium](specs/011-competitivo-completo/verification.md#ejecución-aislada-de-atium), el contrato integrado delimita usos comodín, observadores y compra de nivel II.
 
 E3. Mantener [A1–A6 del ensayo de Atium](specs/011-competitivo-completo/atium-perfil-aislado.md) sobre el motor local y verificar las regresiones de catálogo, motor, limpieza y Trifulca.
 

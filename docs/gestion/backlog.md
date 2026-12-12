@@ -1,6 +1,8 @@
 # Backlog por fases
 
-- E3, R2. [Ejecución aislada de Atium](../specs/011-competitivo-completo/verification.md#ejecución-aislada-de-atium) implementada. Siguiente propuesta, contrato integrado de los tres diseños. Se mantienen pendientes E3 y admisión.
+- E3, R2. [Integración de las tres Acciones de Atium](../specs/011-competitivo-completo/integracion-atium.md) especificada. Pendientes I1–I7, DUD-012 y admisión.
+
+- E3, R2. [Ejecución aislada de Atium](../specs/011-competitivo-completo/verification.md#ejecución-aislada-de-atium) implementada. Se mantienen pendientes E3 y admisión.
 
 - E3, R2. [Contrato de activación de Atium](../specs/011-competitivo-completo/atium-perfil-aislado.md) especificado. Pendientes integración y admisión.
 
