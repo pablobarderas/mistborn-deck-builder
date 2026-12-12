@@ -1,5 +1,7 @@
 # Backlog por fases
 
+- E3, R2. La [preparación local de fuentes del mercado](../specs/011-competitivo-completo/verification.md#preparación-local-de-fuentes-del-mercado) cubre seis hojas de autoría. Sin issue. Pendientes ejecución de Rebelde y admisión.
+
 - E3, R2. El [modelo de Rebelde](../specs/011-competitivo-completo/verification.md#modelo-de-rebelde) pasa las pruebas de autoría. Pendiente su ejecución. Sin issue.
 
 - E3, R2. Comprobados los [costes de compra](../specs/011-competitivo-completo/verification.md#costes-de-compra-de-los-borradores-del-mercado) de los once borradores. Sin issue. Pendientes las demás definiciones y su admisión.

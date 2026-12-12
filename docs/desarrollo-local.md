@@ -8,6 +8,24 @@ E2: desde el inicio, **Jugar partida local de prueba** abre una mesa competitiva
 
 El ensayo posterior de Trifulca se ejecuta con `tools/godot.ps1 -Action test-integrated-trifulca`. Añade una copia cotejada al perfil competitivo local de 2–4 plazas y comprueba su uso junto a las familias integradas anteriores; su [contrato](specs/011-competitivo-completo/integracion-trifulca.md) mantiene el descriptor en borrador y la admisión E3 abierta. Requiere las fuentes locales cotejadas de los perfiles heredados.
 
+## Fuentes locales del mercado E3
+
+El [auxiliar de preparación](../tools/prepare_market_sources.py) comprueba las seis hojas que necesitan los doce borradores del [cruce de mercado](specs/011-competitivo-completo/registro-admision.md#cruce-de-borradores-del-mercado). Usar Python 3 con biblioteca estándar desde la raíz. Para comprobar un equipo ya preparado, ejecutar `python -B tools/prepare_market_sources.py`. No escribe por defecto. Un error de huella, carpeta o acceso produce salida distinta de cero. Si falta el marcador, el resumen lo indica.
+
+Para preparar otro equipo, utilizar carpetas con los PNG extraídos directamente dentro de ellas, sin cambiar nombres ni orientación. Sustituir la ruta de ejemplo por la carpeta propia. Se puede repetir `--source-root` para buscar variantes en varias carpetas.
+
+```powershell
+python -B tools/prepare_market_sources.py --source-root 'C:\ruta\cartas_mercado'
+python -B tools/prepare_market_sources.py --source-root 'C:\ruta\cartas_mercado' --apply
+python -B tools/prepare_market_sources.py
+```
+
+Antes de copiar, comprobar que el primer informe encuentra todas las hojas. Al terminar deben quedar cero pendientes y el marcador presente. En este equipo se recuperaron las hojas 1, 2, 3 y 6 de una copia local archivada. Algunas imágenes de igual nombre tienen otras huellas. Se admite solo el SHA-256 declarado por cada descriptor y el inventario E3.1. Los perfiles con fuentes alternativas mantienen sus propios procedimientos.
+
+Con `--apply` se crea `evidencia_local/.gdignore` antes de las imágenes y se conservan los destinos existentes. Usar carpetas ordinarias sin enlaces ni puntos de reanálisis y un destino NTFS con enlaces físicos. Se copia a un temporal independiente en el destino y se comprueba su huella antes de crear el nombre final sin sobrescribir. Si hay un error de escritura pueden quedar hojas anteriores ya verificadas. Repetir el diagnóstico antes de reintentar. No editar las carpetas durante la preparación, no añadirlas a Git y no distribuir los originales. El auxiliar no abre archivos comprimidos, no descarga imágenes y no prepara E1 ni misiones.
+
+La [regresión sintética](../tests/prepare_market_sources_test.py) se ejecuta con `python -B tests/prepare_market_sources_test.py -v`. La validación en Godot sigue siendo independiente mediante `-Action test-catalog`.
+
 ## Fuente local de Perseguir (T08.1b25)
 
 Desde la raíz Git, preparar una de las dos copias identificadas de SRC-005 con `powershell -NoProfile -ExecutionPolicy Bypass -File tools/prepare-perseguir-source.ps1 -SourceFile 'RUTA/mercado.3.png'`. El script comprueba SHA-256 antes y después de copiarla. El original se guarda en `evidencia_local/src_005/mercado.3.png` y la copia cotejada en `evidencia_local/src_005/e32/mercado.3.png`. Ambas rutas quedan fuera de Git y de la importación de Godot.
@@ -80,7 +98,7 @@ Pasos para dos ventanas y futura prueba entre redes: [guía de conexión](prueba
 
 ## Contrato del catálogo de P06
 
-`-Action test-catalog` ejecuta 220 comprobaciones de estructura, referencias, revisión, recursos y recuperación, con marca P06_CATALOG_OK. Dos fallos de carga se anuncian como esperados; un SCRIPT ERROR siempre hace fallar el lanzador, aunque Godot devuelva código cero. Logs en tmp/godot/test-catalog.log. [Contrato](contrato-catalogo-v1.md) y [captura por lotes](captura-de-cartas.md).
+`-Action test-catalog` ejecuta comprobaciones de estructura, referencias, revisión, recursos y recuperación, con marca P06_CATALOG_OK. Dos fallos de carga se anuncian como esperados; un SCRIPT ERROR siempre hace fallar el lanzador, aunque Godot devuelva código cero. Logs en tmp/godot/test-catalog.log. [Contrato](contrato-catalogo-v1.md) y [captura por lotes](captura-de-cartas.md).
 
 ## Estado estructural de P07
 

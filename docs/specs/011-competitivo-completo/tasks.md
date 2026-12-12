@@ -1,5 +1,15 @@
 # E3.1 — Registro trazable del mercado competitivo
 
+## Preparación local de fuentes del mercado
+
+2026-12-12 · Base publicada y local `73c92bee7129b231a89754f8db1b1a5efbc93921`, main limpia tras consultar GitHub. R2 por integridad y privacidad de material local de catálogo. Sin issue ni dispensa. La recuperación de Rebelde necesitó cuatro hojas de otra copia. La guía aún cita 220 comprobaciones del catálogo y la ejecución reciente registra 1666.
+
+Objetivo y aceptación. Diagnosticar por defecto sin escribir y permitir preparar explícitamente las seis hojas del cruce de doce borradores desde carpetas indicadas. Usar el inventario y los descriptores, exigir SHA-256 completo y rutas acotadas. Reutilizar destinos coincidentes, omitir variantes incorrectas al buscar, rechazar enlaces, conflictos o ausencias sin sobrescribir material. Prevalidar todo antes de copiar, crear el marcador de exclusión de Godot antes de las imágenes y verificar las copias. Sin publicar originales ni revelar rutas privadas en diagnósticos ordinarios.
+
+Plan. Coordinador único autor del auxiliar Python, regresión con material sintético y guía. Ejecutar CLI real sin escritura, pruebas de copia, idempotencia, conflicto, huella, rutas y regresión de autoría. Revisar exclusión, enlaces y formato. Revisión independiente de sdd_reviewer. Sin cambios en juego, reglas, catálogo, red o interfaz. No procede repetir partidas ni pruebas visuales.
+
+[Evidencia y traspaso](verification.md#preparación-local-de-fuentes-del-mercado). Cerrada con revisión favorable.
+
 ## Modelo de Rebelde
 
 2026-12-12 · Base publicada y local `9b6733a31b9b1d760667d15329ba2b539b82e2cc`, main limpia tras consultar GitHub. R2 por efecto y catálogo. Sin issue ni dispensa.

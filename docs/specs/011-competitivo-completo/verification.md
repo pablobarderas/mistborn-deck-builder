@@ -1,5 +1,13 @@
 # E3.1 — Verificación y traspaso
 
+## Preparación local de fuentes del mercado
+
+2026-12-12 · [Tarea y base](tasks.md#preparación-local-de-fuentes-del-mercado) · [uso](../../desarrollo-local.md#fuentes-locales-del-mercado-e3). R2 de autoría. El diagnóstico real con `python -B tools/prepare_market_sources.py` encontró las seis hojas coincidentes, ninguna por preparar y el marcador presente (`tmp/prepare-check.log`). Las rutas de las tres carpetas de destino y del marcador están excluidas de Git. No se copiaron ni publicaron originales en esta tarea.
+
+`python -B tests/prepare_market_sources_test.py -v` pasó siete pruebas en Windows con Python 3.14.5. Se comprobaron destinos derivados de los doce borradores, diagnóstico sin escritura, variantes, copia independiente e idempotencia, faltantes, conflicto previo y tardío, huella cambiada, marcador inválido, escape de ruta y rechazo simulado de puntos de reanálisis. La regresión `python -B tests/market_drafts_test.py -v` pasó siete pruebas (`tmp/prepare-tests.log` y `tmp/prepare-regression.log`). El modo de escritura se probó con archivos sintéticos. No se ejecutó Godot al no cambiar datos ni código del juego. La guía citaba un recuento fijo desactualizado, sustituido por la marca real de éxito.
+
+Coordinador como único autor y ejecutor de pruebas. Revisión independiente favorable de sdd_reviewer (GPT-6.1 Sol/high, solo lectura). Una delegación sin repetir suites, sin retrabajo significativo ni métricas de coste. Enlaces locales y formato comprobados. Sin dispensa. Traspaso en main para publicación tras revisión. Próximo paso propuesto, contratar el perfil aislado de Rebelde y sus casos de activación. E3 y admisión siguen abiertas.
+
 ## Modelo de Rebelde
 
 2026-12-12 · [Tarea y base](tasks.md#modelo-de-rebelde) · [alcance](registro-admision.md#rebelde). R2 de catálogo. El [lote 8 de E3.2](cotejo-mercado.md#lote-8--mercado8png) y E3.1 sitúan al Aliado en fila 3 izquierda. Una copia, coste 3, Defensa 2. La hoja 8 de este equipo coincide con la huella `a33a249dee3271fbd88c2426e7eea72053990ccf8658c33fa448e84c17b5ee1d`. Se preparó en la ruta local ignorada, sin incluir originales en la entrega.

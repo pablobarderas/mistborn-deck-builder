@@ -1,5 +1,7 @@
 # Registro de trabajo
 
+2026-12-12 · La [preparación local de fuentes del mercado](specs/011-competitivo-completo/verification.md#preparación-local-de-fuentes-del-mercado) pasó siete pruebas de preparación y siete del cruce. Las seis hojas locales coinciden. Sin distribución de material.
+
 2026-12-12 · El [modelo de Rebelde](specs/011-competitivo-completo/verification.md#modelo-de-rebelde) pasa la dirigida y el cruce. La regresión general pasó 1666 comprobaciones tras recuperar cuatro hojas locales con huellas coincidentes.
 
 2026-12-12 · Verificados los [costes de compra](specs/011-competitivo-completo/verification.md#costes-de-compra-de-los-borradores-del-mercado) de once borradores frente a E3.2. Siete pruebas superadas. Pendientes 54 diseños sin vínculo.

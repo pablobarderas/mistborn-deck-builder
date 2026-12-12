@@ -1,5 +1,7 @@
 # Plan de trabajo por fases
 
+La [preparación local de fuentes del mercado](specs/011-competitivo-completo/verification.md#preparación-local-de-fuentes-del-mercado) ya dispone de diagnóstico y copia por huella. Siguiente paso propuesto, definir el perfil aislado de Rebelde con pruebas de activación.
+
 El [modelo de Rebelde](specs/011-competitivo-completo/verification.md#modelo-de-rebelde) pasó test-catalog. Siguiente paso propuesto, automatizar la preparación local de fuentes por huella. El perfil de ejecución queda pendiente.
 
 Los [costes de compra](specs/011-competitivo-completo/verification.md#costes-de-compra-de-los-borradores-del-mercado) de once borradores coinciden con E3.2. Siguiente paso propuesto para E3, seleccionar un diseño pendiente y contrastar sus efectos antes de modelarlo.
