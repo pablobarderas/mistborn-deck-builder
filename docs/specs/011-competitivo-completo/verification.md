@@ -1,5 +1,17 @@
 # E3.1 — Verificación y traspaso
 
+## Ejecución aislada de Atium
+
+2026-12-12/13 · E3, R2. [Tarea, base y plan](tasks.md#ejecución-aislada-de-atium). Sin dispensas. sdd_rules (GPT-6.1 Sol/high, solo lectura) confirmó vigencia del contraste del [contrato](atium-perfil-aislado.md) para omisión, quema única, cupo, cierres y DEC-024. Ningún cambio de regla general.
+
+Godot 4.7.2, test-atium-play, 498 comprobaciones. A1–A3 con 2/3/4 plazas, tres omisiones, tres receptoras con ficha y seis parejas ordenadas por tamaño. A4 con cupos de una y dos fichas, carta seguida de ficha y rechazo de reutilización. A5–A6 incluyen privacidad, identidad, reenvíos, entradas malformadas, máximos y desbordamientos. Las guardias para estados artificiales fuera del perfil y la capacidad exacta de zona se prueban directamente en el manejador, dado el presupuesto global de nodos. Las acciones regulares pasan por GameEngine. El perfil parte de una preparación técnica de confianza, sin restauración de partidas ni registro en el producto.
+
+La primera ejecución detectó claves no serializables al crear contadores por acceso de propiedad. Se corrigió usando claves String explícitas en el manejador y la prueba. Repetición correcta con el lanzador. Regresiones test-catalog 1782 (dos rechazos de carga previstos), test-engine 102 y test-cleanup 561, incluido el retiro separado de Atium. Trifulca aislada (trifulca_play_test.gd) 390, incluido rechazo deliberado de revisión agotada y restauración en ese perfil. Cinco salidas cero, sin errores de script. Huellas del perfil y unicidad de UID comprobadas. Registros locales `tmp/a6-*`.
+
+Revisión independiente favorable de sdd_reviewer (GPT-6.1 Sol/high, solo lectura). Dos especialistas, sin duplicar ejecuciones ni métricas de coste. Enlaces locales y formato comprobados.
+
+Traspaso. Especificar la integración de compra, nivel II y usos de Atium como comodín, sin extrapolar observación dual a cartas. No se implementan finales, cooperativo, solitario, rival, red ni distribución. DUD-011 permanece abierta.
+
 ## Contrato de activación aislada de Atium
 
 2026-12-12 · R2. [Tarea, base y plan](tasks.md#contrato-de-activación-aislada-de-atium). Sin dispensas. sdd_rules (GPT-6.1 Sol/high, solo lectura) favorable tras contraste de SRC-001 pp. 7–10, SRC-002 «Metal tokens & atium» y «Action cards», REG-009/012–023/069–070 y DEC-024/043/065. El [contrato](atium-perfil-aislado.md) separa las reglas del protocolo técnico de omisión y deja fuera la observación de cartas comodín que sustituyen otros metales. No resuelve DUD-011.

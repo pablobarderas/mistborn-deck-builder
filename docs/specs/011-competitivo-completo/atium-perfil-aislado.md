@@ -1,6 +1,6 @@
 # Ensayo aislado de las primarias de Atium
 
-Contrato de E3 para implementar después del [modelo de autoría](verification.md#modelo-de-ruina-conservar-y-equilibrio-con-atium). No hay ejecutor en esta entrega. Ámbito competitivo local de dos a cuatro plazas, una fase libre de un turno, sin objetivos externos, reacciones ni observadores. Se comprueba la asignación directa a la primaria. El uso como comodín para otros metales, la quema sin receptora, el descarte para refrescar, la compra con nivel II, Confrontación y los finales requieren otros escenarios. No se restringen por ello las reglas generales.
+Ensayo implementado en E3 a partir del [modelo de autoría](verification.md#modelo-de-ruina-conservar-y-equilibrio-con-atium). Véanse [pruebas y alcance](verification.md#ejecución-aislada-de-atium). Ámbito competitivo local de dos a cuatro plazas, una fase libre de un turno, sin objetivos externos, reacciones ni observadores. Se comprueba la asignación directa a la primaria. El uso como comodín para otros metales, la quema sin receptora, el descarte para refrescar, la compra con nivel II, Confrontación y los finales requieren otros escenarios. No se restringen por ello las reglas generales.
 
 ## Fuentes y cantidades
 
@@ -18,7 +18,7 @@ La omisión abarca la habilidad entera. Al activarse la primaria se resuelven su
 
 La autoridad fija el perfil y el estado inicial. Vincula cada ID al descriptor exacto de DEC-065, incluidos símbolos, costes, cantidades, orden y procedencia por hoja y SHA-256. No basta con pasar la gramática v5. Se usan copias locales de ensayo, sin promover los archivos, exigir los escaneos en ejecución ni aceptar un catálogo aportado por el cliente.
 
-La intención propuesta `jugar_accion_atium` conserva la envoltura del motor. El cuerpo contiene exclusivamente `instance_id` de la receptora, `aplicar` booleano y `origen`. Para aplicar, el origen contiene exactamente `tipo` (ficha o carta) e `id` de la fuente. Para omitir, es un diccionario vacío. No se aceptan cantidades, metal elegido, propietario, efectos ni resultados del cliente.
+La intención `jugar_accion_atium` conserva la envoltura del motor. El cuerpo contiene exclusivamente `instance_id` de la receptora, `aplicar` booleano y `origen`. Para aplicar, el origen contiene exactamente `tipo` (ficha o carta) e `id` de la fuente. Para omitir, es un diccionario vacío. No se aceptan cantidades, metal elegido, propietario, efectos ni resultados del cliente.
 
 Validar actor activo no eliminado, partida en curso, fase libre sin resolución, revisión y propiedad. Exigir receptora de la tabla en su mano y sin uso previo. Comprobar antes de confirmar la capacidad de la zona de juego, el límite de cada contador y las dos reservas. Cualquier fallo descarta todo el candidato, incluso si solo desborda la segunda ganancia. Un rechazo no publica datos de otras manos ni crea recibo de éxito.
 
@@ -41,4 +41,8 @@ Cada aceptación avanza una revisión y deja un recibo privado, con cierre por i
 | A5 | Dos, tres y cuatro plazas. Rechazar turno ajeno, eliminación, fase incorrecta, resolución pendiente, revisión obsoleta, instancia repetida y campos extra. Comparar estado, RNG y vistas privadas antes y después. |
 | A6 | Máximo exacto y desbordamiento de cada reserva, quema o zona. Ningún pago parcial. Probar reenvíos, identidad de catálogo alterada y manipulación de recibo, saldo o cierre al restaurar si la restauración está habilitada. |
 
-Regresiones mínimas del cambio funcional futuro, además de A1–A6, son catálogo, motor, limpieza de Atium y el perfil aislado de Trifulca. Ninguna prueba aislada acredita una partida integrada, distribución, transporte, cooperativo, solitario o rival.
+Regresiones mínimas del perfil, además de A1–A6, son catálogo, motor, limpieza de Atium y el perfil aislado de Trifulca. Ninguna prueba aislada acredita una partida integrada, distribución, transporte, cooperativo, solitario o rival.
+
+## Ejecución local
+
+El [manejador](../../../scripts/game/atium_action_rules.gd) usa el motor existente y exige una identidad propia. Las [pruebas](../../../tests/atium_play_test.gd) crean el estado inicial de confianza y registran solo esta intención. Las huellas de los JSON completos con saltos LF vinculan el perfil con los borradores y sus referencias a las hojas. Al cambiar una definición hay que volver a cotejarla antes de cambiar la huella y la identidad. No se cargan partidas guardadas ni se acepta restauración desde entradas externas. El ensayo termina dentro del turno. La limpieza se comprueba por separado en su regresión.

@@ -1,5 +1,15 @@
 # E3.1 — Registro trazable del mercado competitivo
 
+## Ejecución aislada de Atium
+
+2026-12-12 · Base publicada y local `01c270d4a0ccfe563411ced059759a440c746b7b`, main limpia tras consulta remota. R2 por efecto, estado y autoridad. Sin issue ni dispensa.
+
+Objetivo y aceptación. Implementar [A1–A6](atium-perfil-aislado.md) en un ensayo competitivo aislado de un turno. El coordinador es único autor del manejador de GameEngine, pruebas, lanzador y memoria. Contrastar vigencia del dictamen sdd_rules anterior para las tres rutas. Identidad de descriptores por huellas normalizadas y perfil fijo. Sin importación de partidas externas, interfaz, red ni modificación del motor compartido.
+
+Plan. Probar acciones por el motor, reenvíos, límites y vistas privadas, más regresiones de catálogo, motor, limpieza y Trifulca. Verificar enlaces y formato, revisión final sdd_reviewer. Sin revisión visual por no tocar presentación.
+
+[Evidencia](verification.md#ejecución-aislada-de-atium). Cerrada con revisión favorable.
+
 ## Contrato de activación aislada de Atium
 
 2026-12-12 · Base publicada y local `82cd025898e75b58af0dbd98647276cefc5eec9b`, main limpia tras consulta remota. R2 por reglas y autoridad. Sin issue ni dispensa. SPEC-011 organiza estos contratos por documento temático.

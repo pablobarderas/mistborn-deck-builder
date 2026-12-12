@@ -1,8 +1,10 @@
 # Backlog por fases
 
-- E3, R2. [Contrato de activación de Atium](../specs/011-competitivo-completo/atium-perfil-aislado.md) especificado. Pendientes ejecutor aislado, integración y admisión.
+- E3, R2. [Ejecución aislada de Atium](../specs/011-competitivo-completo/verification.md#ejecución-aislada-de-atium) implementada. Siguiente propuesta, contrato integrado de los tres diseños. Se mantienen pendientes E3 y admisión.
 
-- E3, R2. [Tres primarias de Atium](../specs/011-competitivo-completo/verification.md#modelo-de-ruina-conservar-y-equilibrio-con-atium) en borrador v5. Pendientes activación aislada, integración y admisión. Quedan 49 diseños y 62 copias sin vínculo en el cruce.
+- E3, R2. [Contrato de activación de Atium](../specs/011-competitivo-completo/atium-perfil-aislado.md) especificado. Pendientes integración y admisión.
+
+- E3, R2. [Tres primarias de Atium](../specs/011-competitivo-completo/verification.md#modelo-de-ruina-conservar-y-equilibrio-con-atium) en borrador v5. Pendientes integración y admisión. Quedan 49 diseños y 62 copias sin vínculo en el cruce.
 
 - E3, R2. El [ensayo integrado de Mataneblinos](../specs/011-competitivo-completo/verification.md#integración-competitiva-de-mataneblinos) incorpora dos copias, protección por titular y reacciones por instancia. Sin issue. Pendientes nivel II continuo y admisión.
 

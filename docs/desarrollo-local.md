@@ -1,5 +1,9 @@
 # Ejecutar el proyecto en Windows
 
+## Primarias de Atium en aislamiento
+
+Con Godot 4.7.2, ejecutar `powershell -NoProfile -ExecutionPolicy Bypass -File tools/godot.ps1 -Action test-atium-play`. La marca `E3_ATIUM_PLAY_OK` corresponde al [ensayo de tres Acciones](specs/011-competitivo-completo/atium-perfil-aislado.md). No las añade a la partida integrada ni requiere digitalizaciones.
+
 ## Fuentes y catálogo inicial E1
 
 Desde la raíz Git, usar `tools/prepare-initial-sources.ps1 -SourceRoot 'RUTA/cartas_personajes'` para cotejar seis SHA-256 de SRC-004/005 y copiar los PNG a `evidencia_local/` ignorado. El script rechaza fuentes ausentes o distintas antes de copiar; no sobrescribe copias divergentes. Después, `tools/godot.ps1 -Action test-initial-content` valida el [borrador de 22 definiciones](../data/inicio_competitivo.json), sus fuentes y vínculos; `-Action test-initial-play` prueba el perfil competitivo aislado con contenido compuesto de ensayo. Requieren originales locales; un clon sin ellos falla deliberadamente en autoría. El primero no ejecuta habilidades; el segundo no admite el lote a producto ni cubre compra/limpieza. [Contrato E1](specs/008-preparacion-y-turnos/contenido-inicial-competitivo.md).

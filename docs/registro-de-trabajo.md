@@ -1,5 +1,7 @@
 # Registro de trabajo
 
+2026-12-13 · [Ensayo aislado de Atium](specs/011-competitivo-completo/verification.md#ejecución-aislada-de-atium) con tres primarias y cierres por instancia. Evidencia A1–A6 y límites en la tarea. Falta el contrato de integración.
+
 2026-12-12 · [Contrato de activación de Atium](specs/011-competitivo-completo/atium-perfil-aislado.md) contrastado con reglas y tres borradores. La siguiente entrega implementará el ensayo y sus pruebas.
 
 2026-12-12 · [Ruina, Conservar y Equilibrio](specs/011-competitivo-completo/verification.md#modelo-de-ruina-conservar-y-equilibrio-con-atium) incorporadas al contrato v5 y al cruce de mercado. Verificación y límites en la tarea. Siguiente propuesta, activación aislada.
