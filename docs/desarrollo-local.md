@@ -26,6 +26,12 @@ Con `--apply` se crea `evidencia_local/.gdignore` antes de las imágenes y se co
 
 La [regresión sintética](../tests/prepare_market_sources_test.py) se ejecuta con `python -B tests/prepare_market_sources_test.py -v`. La validación en Godot sigue siendo independiente mediante `-Action test-catalog`.
 
+## Rebelde en el ensayo competitivo integrado
+
+Con las fuentes de E1, misiones y [mercado](#fuentes-locales-del-mercado-e3) preparadas, ejecutar `powershell -NoProfile -ExecutionPolicy Bypass -File tools/godot.ps1 -Action test-integrated-rebelde`. La prueba requiere una copia de Rebelde junto al contenido de Trifulca. Usa 82 instancias de mercado con 70 ficticias. Las marcas `REB_TECHNICAL` y `REB_ROUTE` informan de escenarios sintéticos y recorridos naturales por separado. El éxito completo requiere `E3_INTEGRATED_REBELDE_OK` y salida 0 sin errores.
+
+La [prueba de partida](../tests/integrated_rebelde_test.gd) usa semillas fijas para preparar M5/M6/M7 y exponer la copia. La [batería técnica](../tests/integrated_rebelde_technical.gd) usa otra identidad y una preparación reproducible para comprobar reacciones, restauración y límites de reserva. No usar esos estados como partidas reales. Ver el [contrato](specs/011-competitivo-completo/integracion-rebelde.md) para las interacciones incluidas y pendientes.
+
 ## Activación aislada de Rebelde
 
 Con Godot 4.7.2, ejecutar `powershell -NoProfile -ExecutionPolicy Bypass -File tools/godot.ps1 -Action test-rebelde`. La marca `E3_REBELDE_OK` valida el [ensayo de activación](specs/011-competitivo-completo/rebelde-perfil-aislado.md) sobre GameEngine en competitivo 2–4 con descriptor fijado por huella y escenarios sintéticos. La prueba del original local se ejecuta por separado con Godot y `--headless --path . --script res://tests/rebelde_catalog_test.gd`. Compra, combate, Encender y ejecución integrada siguen pendientes.

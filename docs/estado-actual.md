@@ -1,5 +1,7 @@
 # Estado actual
 
+El [perfil integrado de Rebelde](specs/011-competitivo-completo/verification.md#integración-de-rebelde-en-el-corte-competitivo-local) ejecuta compra, nivel II, activación por cinc y tres vías de derrota con reacciones restaurables en el ensayo competitivo local. Pasaron las partidas naturales de 2–4 plazas y tres regresiones. El descriptor sigue en borrador. E3 y admisión permanecen abiertas.
+
 El [contrato de Rebelde integrado](specs/011-competitivo-completo/verification.md#contrato-de-rebelde-en-el-corte-competitivo-local) fija una copia, Defensa 2, nivel II y reacciones a la derrota. La implementación integrada queda pendiente.
 
 La [activación aislada de Rebelde](specs/011-competitivo-completo/verification.md#activación-aislada-de-rebelde) ejecuta la ganancia voluntaria de dos de combate por cinc en el ensayo competitivo 2–4. Compra, combate, Encender e integración siguen pendientes.

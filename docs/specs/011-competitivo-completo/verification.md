@@ -1,5 +1,27 @@
 # E3.1 — Verificación y traspaso
 
+## Integración de Rebelde en el corte competitivo local
+
+2026-12-12 · [Tarea y base](tasks.md#integración-de-rebelde-en-el-corte-competitivo-local) · [contrato](integracion-rebelde.md) · [ejecución](../../desarrollo-local.md#rebelde-en-el-ensayo-competitivo-integrado). R2. Una Rebelde sustituye una misión ficticia en la preparación de Trifulca. La identidad incluye el hash del borrador y la fuente de Infiltrarse se reutiliza sin cambiarla. El cálculo de activación ordinaria es común al ensayo aislado. La rama de nivel II no llama a la activación ordinaria. Se amplían selección y vínculos de las tres vías de derrota en la familia de perfiles de Rebelde.
+
+sdd_rules (GPT-6.1 Sol/high, solo lectura) confirmó los límites del contrato antes de implementar. Coordinador responsable de perfil, reglas compartidas, preparación, recorridos naturales, lanzador, documentación y ejecución de todas las suites. sdd_developer (GPT-6.1 Sol/medium) preparó y corrigió la prueba técnica con identidad sintética para reproducir los escenarios de compra y reacción sin editar partidas naturales.
+
+Las pruebas preliminares descubrieron una clave StringName no serializable en la simulación del uso anterior de nivel II y un Target inválido en el escenario de dos plazas. Se corrigieron los escenarios y se añadieron casos de privacidad con cantidades inyectadas y de peltre/estaño de Trifulca. Se uniformó el rechazo de activación antes de distinguir la carta privada. Focal de guardias corregidas, 70 comprobaciones sin fallo en `tmp/reb-guard.log`. Las ejecuciones interrumpidas de versiones intermedias no acreditan el cierre.
+
+**Resultados finales en Godot 4.7.2.** Focal de reacciones restauradas, 69 comprobaciones sin fallo en `tmp/reb-combat.log`. La ejecución final de `test-integrated-rebelde` terminó con salida 0, marca `E3_INTEGRATED_REBELDE_OK` y 1602 comprobaciones, incluidas 512 técnicas (`tmp/godot/test-integrated-rebelde.log`). Sin ERROR ni SCRIPT ERROR. El aviso por estado rechazado corresponde a la prueba negativa de identidad aislada. La prueba técnica cubre las cuatro fuentes de cinc, orden de entrada, límites, privacidad, turno siguiente, compra normal y de nivel II con reciclado, protección y tres vías de derrota, con Esconderse ausente, usada u omitida y reenvío tras restauración. La matriz de tres vías se ejecutó en dos plazas, con reacción a ataque ordinario también en tres y cuatro.
+
+| Plazas | Semilla | Usos ordinarios de Rebelde | Turno de victoria de p1 |
+| --- | --- | --- | --- |
+| 2 | 1855 | 10 | 23 |
+| 3 | 641 | 13 | 38 |
+| 4 | 190 | 18 | 74 |
+
+La [prueba natural](../../../tests/integrated_rebelde_test.gd) reproduce las acciones de cada semilla sin editar estado. P1 compra por tres, cicla, juega y conserva a Rebelde al limpiar. Gana dos de combate por activación y termina la partida. En dos plazas se comprueba además la restauración de la activación y de la victoria. Los demás participantes siguen una secuencia de prueba pasiva. Estas partidas no sustituyen una prueba de equilibrio ni una sesión remota.
+
+Regresiones completas con salida 0, marcas finales y sin errores de script. `test-rebelde` 153 comprobaciones, `integrated_trifulca_test.gd` 1915 e `integrated_informador_test.gd` 2469. Los dos últimos se ejecutaron directamente con Godot headless y registros separados `tmp/reb-reg-trifulca-engine.log` y `tmp/reb-reg-informador-engine.log`. El aviso de contador agotado corresponde al caso de frontera de Informador. Sin cambios en los JSON ni originales.
+
+Revisión independiente favorable de sdd_reviewer (GPT-6.1 Sol/high, solo lectura). Tres especialistas, máximo dos concurrentes. El revisor reutilizó las pruebas finales sin repetirlas. Sin métricas de coste. Enlaces locales, formato, sintaxis del lanzador y unicidad de UID comprobados. Sin dispensa. Traspaso en main para publicación tras revisión. Próximo paso propuesto, contrastar Mataneblinos del lote 8 con la gramática de Defensor permanente. E3, admisión, Encender, prioridad entre reactores, continuación automática de Target propio frente a Defensor, otros modos, rival, interfaz, red y distribución siguen pendientes.
+
 ## Contrato de Rebelde en el corte competitivo local
 
 2026-12-12 · [Tarea y base](tasks.md#contrato-de-rebelde-en-el-corte-competitivo-local) · [contrato](integracion-rebelde.md). R2 documental. sdd_rules (GPT-6.1 Sol/high, solo lectura) confirmó los criterios y fuentes del contrato. Se incluyeron el descarte de Esconderse al salvar, la posibilidad de reataque con saldo, la ausencia de transferencia de Target por derrota de Aliado y la distinción de DEC-053/054 como adaptaciones.

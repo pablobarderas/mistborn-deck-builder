@@ -1,5 +1,7 @@
 # Backlog por fases
 
+- E3, R2. El [perfil integrado de Rebelde](../specs/011-competitivo-completo/verification.md#integración-de-rebelde-en-el-corte-competitivo-local) cubre la autoridad local de ensayo con Trifulca. Partidas naturales 2–4 y tres regresiones favorables. Sin issue. Pendiente admisión.
+
 - E3, R2 documental. El [contrato de Rebelde integrado](../specs/011-competitivo-completo/verification.md#contrato-de-rebelde-en-el-corte-competitivo-local) delimita compra, cinc y tres vías de derrota. Sin issue. Pendientes implementación y admisión.
 
 - E3, R2. La [activación aislada de Rebelde](../specs/011-competitivo-completo/verification.md#activación-aislada-de-rebelde) cubre el uso normal. Sin issue. Pendientes integración y admisión.

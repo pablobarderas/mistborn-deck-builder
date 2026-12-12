@@ -1,5 +1,6 @@
 extends "res://scripts/game/integrated_lanzamonedas_play.gd"
 ## Ensayo cerrado de Informador; no admite contenido al producto.
+const Rebelde = preload("res://scripts/game/rebelde_rules.gd")
 const INFO_CARD: String = "mercado_06_f04_izquierda"
 const INFO_PROFILE: String = "e3_integrated_informador_v1_snapshot8"
 const INFO_HASH: String = "e73ee77ce66ba942ab845913f5a1f180b2077e7684c173c821f0a98d23613e71"
@@ -49,7 +50,7 @@ func _owned_ally(state: Dictionary, owner: String, payload: Dictionary) -> Dicti
 	if state.turn.phase != "libre" or not Registry.exact_keys(payload, ["instance_id"]) or not Registry.valid_id(payload.instance_id):
 		return {}
 	var card: Dictionary = state.instances.get(payload.instance_id, {})
-	return card if card.get("owner_id") == owner and card.get("definition_id") in INFO_ALLIES else {}
+	return card if card.get("owner_id") == owner and _known_ally(state, card.get("definition_id")) else {}
 
 func _activate_ally(state: Dictionary, owner: String, payload: Dictionary, rng: RandomNumberGenerator) -> String:
 	if state.instances.get(payload.get("instance_id"), {}).get("definition_id") == INFO_CARD:
@@ -232,11 +233,24 @@ func get_view(recipient_id: String) -> Dictionary:
 	return view
 
 
+# Los vínculos de secuencia son estáticos. Solo el nuevo perfil cerrado añade Rebelde.
+static func _is_rebelde(state: Dictionary, definition: Variant) -> bool:
+	return definition == Rebelde.CARD and state.catalog_id.begins_with(Rebelde.INTEGRATED_PROFILE + "_")
+
+
+static func _known_ally(state: Dictionary, definition: Variant) -> bool:
+	return definition in INFO_ALLIES or _is_rebelde(state, definition)
+
+
+static func _uses_two_defense_route(state: Dictionary, definition: Variant) -> bool:
+	return definition == INFO_CARD or _is_rebelde(state, definition)
+
+
 static func _legal_info_ally(state: Dictionary, owner: String, id: Variant) -> bool:
 	if not Registry.valid_id(id):
 		return false
 	var ally: Dictionary = state.instances.get(id, {})
-	return ally.get("owner_id") is String and ally.owner_id != owner and ally.get("definition_id") in INFO_ALLIES \
+	return ally.get("owner_id") is String and ally.owner_id != owner and _known_ally(state, ally.get("definition_id")) \
 		and not Funding._funding_player(state, ally.owner_id).eliminated and id in state.zones[ally.owner_id + "_juego"].cards \
 		and (DefenderCombat.protectors(state, ally.owner_id).is_empty() or DefenderCombat.is_defender(ally.definition_id))
 
@@ -258,7 +272,7 @@ func _additional_lanzamonedas(state: Dictionary, owner: String, payload: Diction
 func _attack_ally(state: Dictionary, owner: String, payload: Dictionary, rng: RandomNumberGenerator) -> String:
 	if not Registry.exact_keys(payload, ["instance_id"]) or not Registry.valid_id(payload.instance_id):
 		return "formato_invalido"
-	if state.instances.get(payload.instance_id, {}).get("definition_id") != INFO_CARD:
+	if not _uses_two_defense_route(state, state.instances.get(payload.instance_id, {}).get("definition_id")):
 		return super._attack_ally(state, owner, payload, rng)
 	if state.turn.phase != "combate" or not state.turn.counters.is_empty() or not _legal_info_ally(state, owner, payload.instance_id):
 		return "accion_ilegal"
@@ -271,7 +285,7 @@ func _attack_ally(state: Dictionary, owner: String, payload: Dictionary, rng: Ra
 
 
 func _additional_asesinar(state: Dictionary, owner: String, payload: Dictionary, rng: RandomNumberGenerator) -> String:
-	if state.instances.get(payload.get("ally_id"), {}).get("definition_id") != INFO_CARD:
+	if not _uses_two_defense_route(state, state.instances.get(payload.get("ally_id"), {}).get("definition_id")):
 		return super._additional_asesinar(state, owner, payload, rng)
 	if not Registry.exact_keys(payload, ["instance_id", "origen", "ally_id"]) or not payload.origen is Dictionary or not Registry.valid_id(payload.ally_id):
 		return "formato_invalido"
@@ -302,7 +316,7 @@ static func _binding_info_lanzamonedas(state: Dictionary, resolution: Dictionary
 		or card.state.ability_uses.get(LAN_PRIMARY, 0) != state.turn.number or (card.state.ability_uses.get(LAN_ADD, 0) == state.turn.number) != (cursor > 0):
 		return false
 	var ally: Dictionary = state.instances.get(c.ally_id, {})
-	if ally.get("owner_id") is not String or ally.get("definition_id") not in INFO_ALLIES or ally.owner_id == c.owner_id:
+	if ally.get("owner_id") is not String or not _known_ally(state, ally.get("definition_id")) or ally.owner_id == c.owner_id:
 		return false
 	var in_game: bool = c.ally_id in state.zones[ally.owner_id + "_juego"].cards
 	if (cursor < 2 and not _legal_info_ally(state, c.owner_id, c.ally_id)) or (cursor == 2 and not in_game and c.ally_id not in state.zones[ally.owner_id + "_descarte"].cards):
@@ -318,7 +332,7 @@ static func _binding_info_attack(state: Dictionary, resolution: Dictionary) -> b
 		or c.cost < 1 or c.attack_before < c.cost or cursor not in [0, 1, 2]:
 		return false
 	var ally: Dictionary = state.instances.get(c.ally_id, {})
-	if ally.get("owner_id") is not String or ally.get("definition_id") not in INFO_ALLIES:
+	if ally.get("owner_id") is not String or not _known_ally(state, ally.get("definition_id")):
 		return false
 	var expected_cost: int = _info_defense(ally.definition_id)
 	if c.cost != expected_cost or (cursor < 2 and not _legal_info_ally(state, c.owner_id, c.ally_id)):
@@ -350,7 +364,7 @@ static func _binding_info_asesinar(state: Dictionary, resolution: Dictionary) ->
 	if card.state.ability_uses.get(ASE_PRIMARY, 0) != state.turn.number or (card.state.ability_uses.get(ASE_ADD, 0) == state.turn.number) != (cursor > 0):
 		return false
 	var ally: Dictionary = state.instances.get(c.ally_id, {})
-	if ally.get("owner_id") is not String or ally.get("definition_id") not in INFO_ALLIES or ally.owner_id == c.owner_id:
+	if ally.get("owner_id") is not String or not _known_ally(state, ally.get("definition_id")) or ally.owner_id == c.owner_id:
 		return false
 	var in_game: bool = c.ally_id in state.zones[ally.owner_id + "_juego"].cards
 	if (cursor < 2 and not _legal_info_ally(state, c.owner_id, c.ally_id)) or (cursor == 2 and not in_game and c.ally_id not in state.zones[ally.owner_id + "_descarte"].cards):
@@ -372,10 +386,10 @@ static func _reserve_info_attack(state: Dictionary, context: Dictionary, _params
 
 func _start_hide_attack(state: Dictionary, owner: String, payload: Dictionary) -> Variant:
 	var request: Variant = super._start_hide_attack(state, owner, payload)
-	if request is Dictionary and state.instances.get(payload.instance_id, {}).get("definition_id") == INFO_CARD:
+	if request is Dictionary and _uses_two_defense_route(state, state.instances.get(payload.instance_id, {}).get("definition_id")):
 		request.context.cost = 2
 	return request
 
 static func _info_defense(definition: String) -> int:
-	if definition == INFO_CARD: return 2
+	if definition in [INFO_CARD, Rebelde.CARD]: return 2
 	return 3 if definition == LAN_CARD else DefenderCombat.defense(definition)

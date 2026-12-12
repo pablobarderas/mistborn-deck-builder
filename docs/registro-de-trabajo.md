@@ -1,5 +1,7 @@
 # Registro de trabajo
 
+2026-12-12 · El [perfil integrado de Rebelde](specs/011-competitivo-completo/verification.md#integración-de-rebelde-en-el-corte-competitivo-local) añade una copia en el mercado de ensayo. Pasaron 1602 comprobaciones y tres regresiones. E3 y admisión siguen abiertas.
+
 2026-12-12 · El [contrato de Rebelde integrado](specs/011-competitivo-completo/verification.md#contrato-de-rebelde-en-el-corte-competitivo-local) incorpora los criterios de fuente, compra, combate y reacción. Se verificaron los recuentos y la fuente compartida con Infiltrarse. Pendiente implementación.
 
 2026-12-12 · La [activación aislada de Rebelde](specs/011-competitivo-completo/verification.md#activación-aislada-de-rebelde) pasó 153 comprobaciones, la regresión del motor y la del descriptor. Pendiente el perfil integrado.

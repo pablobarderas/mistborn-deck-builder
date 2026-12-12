@@ -1,5 +1,7 @@
 # Plan de trabajo por fases
 
+El [perfil integrado de Rebelde](specs/011-competitivo-completo/verification.md#integración-de-rebelde-en-el-corte-competitivo-local) pasó 1602 comprobaciones y tres regresiones. Próximo paso propuesto, contrastar Mataneblinos del lote 8 con la representación de Defensor permanente antes de modelar su borrador.
+
 El [contrato de Rebelde integrado](specs/011-competitivo-completo/verification.md#contrato-de-rebelde-en-el-corte-competitivo-local) define las pruebas de aceptación. Siguiente paso, implementar la incorporación a la autoridad de Trifulca y verificar las interacciones y partidas naturales 2–4.
 
 La [activación aislada de Rebelde](specs/011-competitivo-completo/verification.md#activación-aislada-de-rebelde) pasó las pruebas de autoridad. Siguiente paso propuesto, definir la integración competitiva de Rebelde, incluida compra de nivel II y Defensa 2.

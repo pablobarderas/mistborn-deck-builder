@@ -4,13 +4,20 @@ const Registry = preload("res://scripts/game/sequence_registry.gd")
 const CARD := "mercado_08_f03_izquierda"
 const HASH := "01bfd9ea97f170b755f1e10a466f57d35e49bade8a762594beabd8bbd1a6a31e"
 const PROFILE := "rebelde_aislado_v1_" + HASH
+const INTEGRATED_PROFILE := "e3_integrated_rebelde_v1_snapshot9"
 const MARK := "rebelde_turno"
 
 
 static func activate(state: Dictionary, actor: String, payload: Dictionary, _rng: RandomNumberGenerator) -> String:
+	if state.catalog_id != PROFILE:
+		return "accion_ilegal"
+	return activate_normal(state, actor, payload)
+
+
+static func activate_normal(state: Dictionary, actor: String, payload: Dictionary) -> String:
 	if not Registry.exact_keys(payload, ["instance_id"]) or not Registry.valid_id(payload.instance_id):
 		return "formato_invalido"
-	if state.catalog_id != PROFILE or state.mode != "competitivo" or state.lifecycle != "en_curso" \
+	if state.mode != "competitivo" or state.lifecycle != "en_curso" \
 			or state.turn.active_id != actor or state.turn.phase != "libre" or state.resolution != null:
 		return "accion_ilegal"
 	var card: Dictionary = state.instances.get(payload.instance_id, {})
