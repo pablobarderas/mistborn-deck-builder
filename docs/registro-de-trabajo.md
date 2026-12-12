@@ -1,5 +1,7 @@
 # Registro de trabajo
 
+2026-12-12 · El [contrato de Mataneblinos](specs/011-competitivo-completo/verification.md#contrato-de-mataneblinos-y-varios-defensores) distingue dos instancias y cuatro Defensores posibles. Se registró DUD-011 sin reabrir DUD-008. Pendiente implementación.
+
 2026-12-12 · El [modelo de Mataneblinos y Defensor permanente](specs/011-competitivo-completo/verification.md#modelo-de-mataneblinos-y-defensor-permanente) pasó el catálogo, las regresiones de autoría y ejecución y los cruces de mercado. Se fijó el formato CRLF de la fuente ficticia de Perseguir para reproducir su huella. Pendiente ejecución de Mataneblinos.
 
 2026-12-12 · El [perfil integrado de Rebelde](specs/011-competitivo-completo/verification.md#integración-de-rebelde-en-el-corte-competitivo-local) añade una copia en el mercado de ensayo. Pasaron 1602 comprobaciones y tres regresiones. E3 y admisión siguen abiertas.

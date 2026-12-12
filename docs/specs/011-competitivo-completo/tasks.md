@@ -1,5 +1,15 @@
 # E3.1 — Registro trazable del mercado competitivo
 
+## Contrato de Mataneblinos y varios Defensores
+
+2026-12-12 · Base publicada y local `bd10aee89b5d3ade2fdb4b61161c90c21b23f1d3`, main limpia tras consultar GitHub. R2 por protección, identidad de copias, derrota y compra. Sin issue ni dispensa.
+
+Objetivo y aceptación. Delimitar para el competitivo local dos copias independientes junto con Soldado y Brazo de peltre. Especificar elección, costes, persistencia, derrota directa, reacciones, restauración y privacidad. Contrastar la compra de nivel II con una primaria solo continua y registrar cualquier duda sin inventar su resolución. Separar regla general y caso pendiente, pruebas futuras por modo y límites.
+
+Plan. Coordinador único autor. sdd_rules contrasta fuentes y precedencia. Revisar varios Defensores, perfil de Rebelde, DEC-031/053/054/064 y dudas. Verificar anclas, rutas y coherencia de cantidades y contrastar el resultado con sdd_reviewer. Sin modificar ejecución, interfaz, datos o transporte, no procede una partida ni inspección visual.
+
+[Evidencia y traspaso](verification.md#contrato-de-mataneblinos-y-varios-defensores). Cerrada con revisión favorable.
+
 ## Modelo de Mataneblinos y Defensor permanente
 
 2026-12-12 · Base publicada y local `219a5e89ce04b4e2f60ad767b3a22a505713e307`, main limpia tras consultar GitHub. R2 por efecto y contrato de catálogo. Sin issue ni dispensa.

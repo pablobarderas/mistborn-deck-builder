@@ -1,5 +1,13 @@
 # E3.1 — Verificación y traspaso
 
+## Contrato de Mataneblinos y varios Defensores
+
+2026-12-12 · [Tarea y base](tasks.md#contrato-de-mataneblinos-y-varios-defensores) · [contrato y fuentes](integracion-mataneblinos.md). R2 documental. sdd_rules (GPT-6.1 Sol/high, solo lectura) confirmó protección por titular e instancia, elección explícita, ausencia de daño parcial, costes 2/3/3/3 y reacciones a las tres vías de derrota. Revisados el [ensayo con Defensor ficticio](../../../scripts/game/defender_combat.gd) y el [combate de Soldado y Brazo](../../../scripts/game/soldado_brazo_combat.gd) que hereda la autoridad de Rebelde. La incorporación prevista cambia dos de las doce misiones ficticias y conserva 82 instancias. Los tres descriptores de la hoja 8 declaran la misma fuente.
+
+La [duda específica DUD-011](../../referencias/dudas.md) mantiene DUD-008 y DEC-031 intactas. Falta aclaración sobre la resolución de una capacidad exclusivamente continua durante la compra de nivel II. Sin elegir una regla casera, el ensayo futuro puede cubrir la adquisición normal y mantener la combinación sin soporte. La duda y el reparto automático entre varios Defensores siguen abiertos. No se modificaron reglas, datos ni pruebas. No se ejecutó Godot.
+
+Coordinador único autor. Revisión independiente favorable de sdd_reviewer (GPT-6.1 Sol/high, solo lectura). Dos especialistas, sin duplicar comprobaciones ni retrabajo significativo. Enlaces locales y formato comprobados. Sin métricas de coste. Sin dispensa. Traspaso en main para publicación tras revisión. Próximo paso propuesto, ejecutar la compra ordinaria y la protección de ambas instancias en un ensayo dirigido con varias plazas, conservando el límite de DUD-011.
+
 ## Modelo de Mataneblinos y Defensor permanente
 
 2026-12-12 · [Tarea y base](tasks.md#modelo-de-mataneblinos-y-defensor-permanente) · [descriptor](../../../data/mataneblinos.json) · [alcance](registro-admision.md#mataneblinos). R2. [DEC-064](../../decisiones.md#dec-064--defensor-permanente-como-declaración-continua-de-aliado) acota el contrato v5 a una declaración por Aliado con Defensa positiva. Sin migrar Soldado ni Brazo. El cruce pasó a 13 diseños y 17 copias vinculadas. Restan 52 diseños y 65 copias. Los descriptores no acreditan admisión.

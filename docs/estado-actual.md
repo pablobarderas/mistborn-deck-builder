@@ -1,5 +1,7 @@
 # Estado actual
 
+El [contrato de Mataneblinos](specs/011-competitivo-completo/verification.md#contrato-de-mataneblinos-y-varios-defensores) especifica dos copias independientes con protección por titular. DUD-011 deja pendiente la compra de nivel II con una primaria exclusivamente continua. La compra normal puede ensayarse por separado.
+
 El [modelo de Mataneblinos y Defensor permanente](specs/011-competitivo-completo/verification.md#modelo-de-mataneblinos-y-defensor-permanente) representa dos copias en borrador con Defensa 3 y protección continua. El cruce identifica 13 diseños y 17 copias. Quedan 52 diseños sin vínculo. No se ejecutan aún las dos copias.
 
 El [perfil integrado de Rebelde](specs/011-competitivo-completo/verification.md#integración-de-rebelde-en-el-corte-competitivo-local) ejecuta compra, nivel II, activación por cinc y tres vías de derrota con reacciones restaurables en el ensayo competitivo local. Pasaron las partidas naturales de 2–4 plazas y tres regresiones. El descriptor sigue en borrador. E3 y admisión permanecen abiertas.

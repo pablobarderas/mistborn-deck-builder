@@ -1,5 +1,7 @@
 # Backlog por fases
 
+- E3, R2 documental. El [contrato de Mataneblinos](../specs/011-competitivo-completo/verification.md#contrato-de-mataneblinos-y-varios-defensores) cubre protección, derrotas y reacciones previstas. Pendientes ejecución y DUD-011. Sin issue.
+
 - E3, R2. El [modelo de Mataneblinos y Defensor permanente](../specs/011-competitivo-completo/verification.md#modelo-de-mataneblinos-y-defensor-permanente) incorpora la declaración continua en v5. Sin issue. Pendientes nivel II, ejecución y admisión.
 
 - E3, R2. El [perfil integrado de Rebelde](../specs/011-competitivo-completo/verification.md#integración-de-rebelde-en-el-corte-competitivo-local) cubre la autoridad local de ensayo con Trifulca. Partidas naturales 2–4 y tres regresiones favorables. Sin issue. Pendiente admisión.
