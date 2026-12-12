@@ -1,5 +1,9 @@
 # Registro de decisiones
 
+## DEC-064 — Defensor permanente como declaración continua de Aliado
+
+2026-12-12. Decisión técnica aceptada para el catálogo v5 tras pruebas y revisión independiente. Representar la protección mediante una única habilidad con momento `continuo`, condición `siempre`, límite nulo y solo `defensor_permanente` en la raíz de efectos. Exigir Defensa positiva en `rasgos.escudos`. Esa cifra no confiere por sí sola el rasgo ni representa escudos de adversario. La declaración admite otras habilidades independientes y varias copias físicas. El efecto continuo no se activa con un metal. La forma evita que una elección anidada o un efecto temporal otorguen protección permanente sin fuente. El validador comprueba estructura. La autoridad deberá comprobar objetivos y permanencia por instancia. La compra de nivel II de una carta sin otra habilidad sigue pendiente. [Modelo y límites](specs/011-competitivo-completo/registro-admision.md#mataneblinos) · [gramática](contrato-catalogo-v1.md#habilidades-condiciones-y-efectos).
+
 ## DEC-063 — Modelo estructurado de los dos bronces de Infiltrarse
 
 2026-12-08. Estado: aceptada como decisión técnica del catálogo v5 tras pruebas y revisión independiente, no como regla adicional. Reutilizar la gramática v5 de DEC-058 para la adicional de Infiltrarse: `todas` de un nuevo `metal_asignado` bronce y `primaria_aplicada` referida a `principal_bronce`, habilidad anterior de la misma Acción. Mantener el descriptor borrador y los efectos cotejados. El validador comprueba estructura y referencia; la autoridad comprueba misma instancia/turno, fuente distinta, cupos y recursos. No ejecuta el perfil integrado ni admite la carta a E3. [Tarea](specs/011-competitivo-completo/tasks.md#modelo-estructurado-de-infiltrarse-como-requisito-de-integración) · [gramática](contrato-catalogo-v1.md#habilidades-condiciones-y-efectos).

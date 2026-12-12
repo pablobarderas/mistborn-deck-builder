@@ -1,5 +1,17 @@
 # E3.1 — Registro trazable del mercado competitivo
 
+## Modelo de Mataneblinos y Defensor permanente
+
+2026-12-12 · Base publicada y local `219a5e89ce04b4e2f60ad767b3a22a505713e307`, main limpia tras consultar GitHub. R2 por efecto y contrato de catálogo. Sin issue ni dispensa.
+
+Objetivo y aceptación. Representar el [Aliado del lote 8](cotejo-mercado.md#lote-8--mercado8png) en borrador con dos copias, coste 4 y Defensa 3. Distinguir Defensa numérica de Defensor permanente. Si las fuentes lo respaldan, admitir en v5 una única declaración estructurada por Aliado con Defensa positiva, continua, incondicional, sin límite ni efecto adicional en esa habilidad. Rechazar anidación, duplicados, versiones anteriores, otras cartas y parámetros extra sin catálogo parcial. Mantener intactos los borradores y perfiles ya fijados por huella y no cambiar su ejecución, venta o distribución.
+
+Plan. sdd_rules contrasta reglas, gramática y límites. Coordinador único autor del descriptor, validador, pruebas, cruce, contrato y memoria. Ejecutar test-catalog, regresiones de autoría y runtime, pruebas Python de mercado y fuentes, enlaces y formato. Revisión final independiente sdd_reviewer. Sin cambios en presentación, red o ejecución de partida, no procede prueba visual, de conexión o victoria.
+
+Ajuste de plan por regresión reproducible. El artefacto de ensayo Perseguir fija una huella calculada con `tests/funding_fixtures.gd` en CRLF. Con LF, tanto el validador anterior como el nuevo aceptan las 13 definiciones y el constructor rechaza la autoría. La única variación de finales de línea reproduce exactamente la huella requerida. Acotar a ese archivo de prueba la normalización de checkout en `.gitattributes`, sin cambiar bytes del objeto versionado, fuentes físicas, validador de ejecución ni huellas admitidas. Comprobar objeto, atributo, construcción local y las dos suites dependientes. Incluir la corrección en la revisión R2.
+
+[Evidencia y traspaso](verification.md#modelo-de-mataneblinos-y-defensor-permanente). Cerrada con revisión favorable.
+
 ## Integración de Rebelde en el corte competitivo local
 
 2026-12-12 · Base publicada y local `4dc171ffc12affbc3f550044f77a813fd40067e6`, main limpia tras consultar GitHub. R2 por efecto, autoridad, identidad, privacidad y reanudación. Sin issue ni dispensa.

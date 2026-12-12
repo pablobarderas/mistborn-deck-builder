@@ -1,0 +1,2 @@
+# La huella del fixture fisico de Perseguir se calcula sobre el archivo con CRLF.
+tests/funding_fixtures.gd text eol=crlf

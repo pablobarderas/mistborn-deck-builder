@@ -70,6 +70,7 @@ Los efectos son arrays en orden de resolución. No se analiza texto_original ni 
 | avanzar | cantidad positiva, objetivo, pista (entrenamiento/mision/dominacion). |
 | mover_carta | cantidad positiva, objetivo, origen y destino (mano/mazo/descarte/juego/mercado/eliminadas). |
 | refrescar_metal | cantidad positiva, objetivo, metal ordinario. |
+| defensor_permanente | Sin parámetros. Único efecto raíz de una habilidad de Aliado v5 con Defensa positiva, momento `continuo`, condición `{"op":"siempre"}` y límite `null`. Una declaración por carta. |
 | evitar_derrota | objetivo `aliado`, como único efecto de una Acción v5 con condición raíz `derrota_aliado_pendiente` y momento reacción. |
 | empujar | cantidad 1, opcional `true`, origen `mercado`, destino `eliminadas`, reponer `true`; Acción v5 al jugar. |
 | derrotar_aliado | cantidad 1, objetivo `oponente`, origen `juego`, destino `descarte`, respetar_defensor y admite_reaccion `true`, gasta_combate `false`; Acción v5 al jugar o Aliado v5 al observar metal, ambos con primaria aplicada. |
@@ -101,6 +102,8 @@ Ejemplo exclusivamente estructural, sin atribuirlo a ninguna carta:
 ```
 
 Flaring, Savant, habilidades especiales, multiplicadores de Dominación y cartas no recibidas no se inventan con estas primitivas. Si una combinación no expresa fielmente la fuente, declarar pendiente, registrar la duda y ampliar el contrato con pruebas cuando haya evidencia.
+
+La declaración `defensor_permanente` representa protección mientras el Aliado permanece en juego. Se distingue de la Defensa numérica en `rasgos.escudos`. Cada instancia conserva su valor individual. Puede coexistir con otras habilidades en la carta, nunca con otros efectos dentro de esa misma habilidad. El contrato no ejecuta la protección ni decide cómo tratar una compra de nivel II si solo hay una capacidad continua.
 
 ## Rasgos y recorridos
 

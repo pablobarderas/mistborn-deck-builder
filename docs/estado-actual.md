@@ -1,12 +1,14 @@
 # Estado actual
 
+El [modelo de Mataneblinos y Defensor permanente](specs/011-competitivo-completo/verification.md#modelo-de-mataneblinos-y-defensor-permanente) representa dos copias en borrador con Defensa 3 y protección continua. El cruce identifica 13 diseños y 17 copias. Quedan 52 diseños sin vínculo. No se ejecutan aún las dos copias.
+
 El [perfil integrado de Rebelde](specs/011-competitivo-completo/verification.md#integración-de-rebelde-en-el-corte-competitivo-local) ejecuta compra, nivel II, activación por cinc y tres vías de derrota con reacciones restaurables en el ensayo competitivo local. Pasaron las partidas naturales de 2–4 plazas y tres regresiones. El descriptor sigue en borrador. E3 y admisión permanecen abiertas.
 
 El [contrato de Rebelde integrado](specs/011-competitivo-completo/verification.md#contrato-de-rebelde-en-el-corte-competitivo-local) fija una copia, Defensa 2, nivel II y reacciones a la derrota. La implementación integrada queda pendiente.
 
 La [activación aislada de Rebelde](specs/011-competitivo-completo/verification.md#activación-aislada-de-rebelde) ejecuta la ganancia voluntaria de dos de combate por cinc en el ensayo competitivo 2–4. Compra, combate, Encender e integración siguen pendientes.
 
-La [preparación local de fuentes del mercado](specs/011-competitivo-completo/verification.md#preparación-local-de-fuentes-del-mercado) verifica las seis hojas usadas por los doce borradores actuales. La copia es explícita y conserva destinos existentes. E3 sigue abierta.
+La [preparación local de fuentes del mercado](specs/011-competitivo-completo/verification.md#preparación-local-de-fuentes-del-mercado) verifica las seis hojas usadas por los borradores del mercado. La copia es explícita y conserva destinos existentes. E3 sigue abierta.
 
 El [modelo de Rebelde](specs/011-competitivo-completo/verification.md#modelo-de-rebelde) añade localmente un duodécimo diseño con borrador. La prueba específica y el cruce pasan. La regresión general pasó tras recuperar las copias con las huellas correctas. Sin ejecución ni admisión.
 

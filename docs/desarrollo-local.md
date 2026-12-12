@@ -10,7 +10,7 @@ El ensayo posterior de Trifulca se ejecuta con `tools/godot.ps1 -Action test-int
 
 ## Fuentes locales del mercado E3
 
-El [auxiliar de preparación](../tools/prepare_market_sources.py) comprueba las seis hojas que necesitan los doce borradores del [cruce de mercado](specs/011-competitivo-completo/registro-admision.md#cruce-de-borradores-del-mercado). Usar Python 3 con biblioteca estándar desde la raíz. Para comprobar un equipo ya preparado, ejecutar `python -B tools/prepare_market_sources.py`. No escribe por defecto. Un error de huella, carpeta o acceso produce salida distinta de cero. Si falta el marcador, el resumen lo indica.
+El [auxiliar de preparación](../tools/prepare_market_sources.py) comprueba las seis hojas que necesitan los trece borradores del [cruce de mercado](specs/011-competitivo-completo/registro-admision.md#cruce-de-borradores-del-mercado). Usar Python 3 con biblioteca estándar desde la raíz. Para comprobar un equipo ya preparado, ejecutar `python -B tools/prepare_market_sources.py`. No escribe por defecto. Un error de huella, carpeta o acceso produce salida distinta de cero. Si falta el marcador, el resumen lo indica.
 
 Para preparar otro equipo, utilizar carpetas con los PNG extraídos directamente dentro de ellas, sin cambiar nombres ni orientación. Sustituir la ruta de ejemplo por la carpeta propia. Se puede repetir `--source-root` para buscar variantes en varias carpetas.
 
@@ -31,6 +31,16 @@ La [regresión sintética](../tests/prepare_market_sources_test.py) se ejecuta c
 Con las fuentes de E1, misiones y [mercado](#fuentes-locales-del-mercado-e3) preparadas, ejecutar `powershell -NoProfile -ExecutionPolicy Bypass -File tools/godot.ps1 -Action test-integrated-rebelde`. La prueba requiere una copia de Rebelde junto al contenido de Trifulca. Usa 82 instancias de mercado con 70 ficticias. Las marcas `REB_TECHNICAL` y `REB_ROUTE` informan de escenarios sintéticos y recorridos naturales por separado. El éxito completo requiere `E3_INTEGRATED_REBELDE_OK` y salida 0 sin errores.
 
 La [prueba de partida](../tests/integrated_rebelde_test.gd) usa semillas fijas para preparar M5/M6/M7 y exponer la copia. La [batería técnica](../tests/integrated_rebelde_technical.gd) usa otra identidad y una preparación reproducible para comprobar reacciones, restauración y límites de reserva. No usar esos estados como partidas reales. Ver el [contrato](specs/011-competitivo-completo/integracion-rebelde.md) para las interacciones incluidas y pendientes.
+
+## Catálogo de ejecución del ensayo Perseguir
+
+Para repetir las comprobaciones del catálogo local, ejecutar las acciones del lanzador en este orden. La primera crea `tmp/runtime_catalog/` y los artefactos que necesitan las demás. Si falla, resolver la causa antes de seguir.
+
+1. `-Action build-runtime-catalog` construye la muestra de autoría con los originales locales preparados.
+2. `-Action test-runtime-authoring` comprueba la reproducibilidad y el rechazo de alteraciones.
+3. `-Action test-runtime-catalog` valida la lectura de la muestra de ejecución.
+
+El ensayo usa [funding_fixtures.gd](../tests/funding_fixtures.gd) como fuente técnica ficticia. La huella que fija su manifiesto se calculó con finales CRLF. [La regla de extracción](../.gitattributes) conserva ese formato únicamente para este archivo. Si una copia de trabajo anterior aún lo tiene en LF, comprobar que el contenido coincide con la versión publicada y restaurar solo sus finales de línea a CRLF. No cambiar las huellas del manifiesto para admitir otra variante.
 
 ## Activación aislada de Rebelde
 

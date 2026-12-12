@@ -1,5 +1,19 @@
 # E3.1 — Verificación y traspaso
 
+## Modelo de Mataneblinos y Defensor permanente
+
+2026-12-12 · [Tarea y base](tasks.md#modelo-de-mataneblinos-y-defensor-permanente) · [descriptor](../../../data/mataneblinos.json) · [alcance](registro-admision.md#mataneblinos). R2. [DEC-064](../../decisiones.md#dec-064--defensor-permanente-como-declaración-continua-de-aliado) acota el contrato v5 a una declaración por Aliado con Defensa positiva. Sin migrar Soldado ni Brazo. El cruce pasó a 13 diseños y 17 copias vinculadas. Restan 52 diseños y 65 copias. Los descriptores no acreditan admisión.
+
+sdd_rules (GPT-6.1 Sol/high, solo lectura) cotejó SRC-001 pp. 11 y 15–16, SRC-002 Errata 1, Player abilities & allies y Solo & Co-op mode, SRC-005 lote 8, REG-025/026/037/038/051/054/071 y DEC-053/054. La protección continua no se activa con metal ni equivale a sumar defensas. Las restricciones del rival se aplicarán según su ataque concreto. Falta precisar nivel II cuando la primaria es solo continua. Sin cambios en objetivos, empates o finales.
+
+Las dos suites Python de cruce y preparación pasaron siete pruebas cada una. La CLI verificó los trece borradores y las seis fuentes locales sin copiar imágenes (`tmp/mata-market.json`, `tmp/mata-regression.log`, `tmp/mata-tests.log` y `tmp/mata-check.log`).
+
+**Reproducibilidad de Perseguir.** Las dos regresiones de ejecución se lanzaron inicialmente sin el artefacto previo y fallaron. Al construir, el manifiesto rechazaba la autoría. Con el validador de la base y el modificado se aceptaban por igual las 13 definiciones. La huella de autoría con el archivo ficticio en LF comenzaba por `ee3c4d34`. La única variación a CRLF reprodujo exactamente la huella fijada `858b302f6c28ee70af19a51a393282d6a6c654d5b9097255af15e9ef6c0b7983` (`tmp/mat-check.log`). Se verificó una extracción independiente con la regla acotada de [atributos](../../../.gitattributes), el mismo SHA-256 en disco y el mismo objeto versionado. No se alteraron las huellas ni el constructor. [Orden de comprobación](../../desarrollo-local.md#catálogo-de-ejecución-del-ensayo-perseguir).
+
+Godot 4.7.2. La ejecución final de `test-catalog` pasó 1710 comprobaciones con las dos cargas negativas esperadas. Incluye versión anterior, tipo de carta, Defensa, duplicación, momento, condición, límite, anidación, parámetros extra, combinación con otra habilidad y promoción solo en memoria. Tras la construcción correcta, `test-runtime-authoring` pasó 13 y `test-runtime-catalog` 162 comprobaciones. Salida 0 y marcas finales en `tmp/mata-test-catalog.log`, `tmp/mata-build-runtime-catalog.log`, `tmp/mata-test-runtime-authoring.log` y `tmp/mata-test-runtime-catalog.log`.
+
+Coordinador único autor. Revisión independiente favorable de sdd_reviewer (GPT-6.1 Sol/high, solo lectura). Dos especialistas, sin duplicar ejecuciones ni métricas de coste. Enlaces locales, formato y extracción del fixture comprobados. Sin dispensa. Traspaso en main para publicación tras revisión. Próximo paso propuesto, especificar la interacción de ambas copias con otros Defensores y documentar el caso de compra de nivel II antes de ejecutar la carta.
+
 ## Integración de Rebelde en el corte competitivo local
 
 2026-12-12 · [Tarea y base](tasks.md#integración-de-rebelde-en-el-corte-competitivo-local) · [contrato](integracion-rebelde.md) · [ejecución](../../desarrollo-local.md#rebelde-en-el-ensayo-competitivo-integrado). R2. Una Rebelde sustituye una misión ficticia en la preparación de Trifulca. La identidad incluye el hash del borrador y la fuente de Infiltrarse se reutiliza sin cambiarla. El cálculo de activación ordinaria es común al ensayo aislado. La rama de nivel II no llama a la activación ordinaria. Se amplían selección y vínculos de las tres vías de derrota en la familia de perfiles de Rebelde.

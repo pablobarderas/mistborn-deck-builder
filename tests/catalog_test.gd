@@ -94,6 +94,7 @@ func _run() -> void:
 	_metal_link_cases(validator)
 	_initial_content_cases(validator)
 	_esconderse_reaction_model_cases(validator)
+	_permanent_defender_cases(validator)
 	_infiltrarse_structured_model_cases(validator)
 	_asesinar_structured_model_cases(validator)
 	_lanzamonedas_structured_model_cases(validator)
@@ -479,6 +480,52 @@ func _esconderse_reaction_model_cases(validator: RefCounted) -> void:
 	legacy.version_esquema = 4
 	_assert_rejected(validator.validate(legacy), ".condicion.op")
 
+
+
+func _permanent_defender_cases(validator: RefCounted) -> void:
+	var doc: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/mataneblinos.json"))
+	if not doc is Dictionary:
+		_expect(false, "Mataneblinos requiere JSON válido.")
+		return
+	var report: Dictionary = validator.validate(doc)
+	_expect(report.ok and report.verified.is_empty() and report.cards.size() == 1, "Mataneblinos en borrador.")
+	if not report.ok:
+		push_error(str(report.errors))
+		return
+	var card: Dictionary = doc.cartas[0]
+	_expect(card.id == "mercado_08_f02_derecha" and card.tipo == "aliado" and card.cantidad == 2
+			and card.coste_compra == 4 and card.rasgos.escudos == 3 and card.metales.is_empty()
+			and card.revision.estado == "borrador", "Identidad, copias, coste y Defensa del lote 8.")
+	_expect(card.habilidades.size() == 1 and card.habilidades[0].efectos == [{"op": "defensor_permanente"}]
+			and not validator._has_pending(card), "Defensor continuo sin operación pendiente.")
+	var promoted: Dictionary = doc.duplicate(true)
+	promoted.cartas[0].revision = {"estado": "verificada", "idioma_verificado": true, "dudas": []}
+	_expect(validator.validate(promoted).ok, "Promoción solo en memoria sin requerir quema.")
+	var combined: Dictionary = doc.duplicate(true)
+	var second: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/rebelde.json"))
+	combined.cartas[0].habilidades.append(second.cartas[0].habilidades[0])
+	combined.cartas[0].metales = ["zinc"]
+	_expect(validator.validate(combined).ok, "Defensor puede coexistir con una habilidad separada.")
+	var duplicate: Dictionary = doc.duplicate(true)
+	var copied: Dictionary = card.habilidades[0].duplicate(true)
+	copied.id = "otro_id"
+	duplicate.cartas[0].habilidades.append(copied)
+	_assert_rejected(validator.validate(duplicate), ".efectos")
+	var effect := {"op": "defensor_permanente"}
+	for change: Array in [
+		[["version_esquema"], 4], [["cartas", 0, "tipo"], "accion"],
+		[["cartas", 0, "rasgos"], {}], [["cartas", 0, "rasgos", "escudos"], 0],
+		[["cartas", 0, "rasgos", "escudos"], true], [["cartas", 0, "rasgos", "escudos"], 1.5],
+		[["cartas", 0, "habilidades", 0, "momento"], "al_jugar"],
+		[["cartas", 0, "habilidades", 0, "condicion"], {"op": "metales_quemados", "metales": ["zinc"]}],
+		[["cartas", 0, "habilidades", 0, "limite_por_turno"], 1],
+		[["cartas", 0, "habilidades", 0, "efectos"], [effect, {"op": "sin_efecto"}]],
+		[["cartas", 0, "habilidades", 0, "efectos"], [{"op": "defensor_permanente", "cantidad": 1}]],
+		[["cartas", 0, "habilidades", 0, "efectos"], [{"op": "elegir", "min": 1, "max": 1, "opciones": [[effect]]}]],
+	]:
+		var broken: Dictionary = doc.duplicate(true)
+		_replace_field(broken, change[0], change[1])
+		_assert_rejected(validator.validate(broken), ".efectos")
 
 
 func _infiltrarse_structured_model_cases(validator: RefCounted) -> void:

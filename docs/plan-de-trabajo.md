@@ -1,5 +1,7 @@
 # Plan de trabajo por fases
 
+El [modelo de Mataneblinos y Defensor permanente](specs/011-competitivo-completo/verification.md#modelo-de-mataneblinos-y-defensor-permanente) pasó la validación del catálogo. Próximo paso propuesto, especificar la convivencia de dos copias con otros Defensores y el tratamiento de la compra de nivel II.
+
 El [perfil integrado de Rebelde](specs/011-competitivo-completo/verification.md#integración-de-rebelde-en-el-corte-competitivo-local) pasó 1602 comprobaciones y tres regresiones. Próximo paso propuesto, contrastar Mataneblinos del lote 8 con la representación de Defensor permanente antes de modelar su borrador.
 
 El [contrato de Rebelde integrado](specs/011-competitivo-completo/verification.md#contrato-de-rebelde-en-el-corte-competitivo-local) define las pruebas de aceptación. Siguiente paso, implementar la incorporación a la autoridad de Trifulca y verificar las interacciones y partidas naturales 2–4.

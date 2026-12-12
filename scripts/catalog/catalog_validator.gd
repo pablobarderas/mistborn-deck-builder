@@ -153,6 +153,7 @@ func _validate_card(value: Variant, at: String, mission_version: bool, mission_p
 		_validate_traits(value["rasgos"], at + ".rasgos")
 	if _array(value["habilidades"], at + ".habilidades", 0, 0 if mission_v2 else 32):
 		var ability_ids: Dictionary = {}
+		var has_defender := false
 		for index: int in value["habilidades"].size():
 			var ability: Variant = value["habilidades"][index]
 			var ability_at: String = at + ".habilidades[%d]" % index
@@ -166,6 +167,15 @@ func _validate_card(value: Variant, at: String, mission_version: bool, mission_p
 			if ability["limite_por_turno"] != null:
 				_number(ability["limite_por_turno"], ability_at + ".limite_por_turno", 1)
 			_condition(ability["condicion"], ability_at + ".condicion", 0, metal_link_version, initial_content_version, value["tipo"], ability["momento"], value["metales"])
+			# Declaración continua cerrada. La gramática recursiva de efectos no la admite.
+			if ability.efectos is Array and ability.efectos == [{"op": "defensor_permanente"}]:
+				if has_defender or not initial_content_version or value.tipo != "aliado" \
+						or not value.rasgos is Dictionary or not _integer(value.rasgos.get("escudos"), 1) \
+						or ability.momento != "continuo" or ability.limite_por_turno != null \
+						or not ability.condicion is Dictionary or ability.condicion != {"op": "siempre"}:
+					_error(ability_at + ".efectos", "Defensor exige Aliado v5 con Defensa positiva y una declaración continua sin límite")
+				has_defender = true
+				continue
 			var may_gain_mission: bool = mission_points_version and value["tipo"] == "accion" and ability["momento"] in ["al_jugar", "metal_quemado"]
 			if initial_content_version and ((value["tipo"] == "entrenamiento" and ability["momento"] == "al_jugar") or (value["tipo"] == "personaje" and ability["momento"] == "metal_quemado")):
 				may_gain_mission = true
