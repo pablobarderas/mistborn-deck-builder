@@ -1,5 +1,15 @@
 # E3.1 — Registro trazable del mercado competitivo
 
+## Activación aislada de Rebelde
+
+2026-12-12 · Base publicada y local `c2c6dba34b6115b6e43415085b82d65616a01162`, main limpia tras consultar GitHub. R2 por efecto, autoridad, reservas y privacidad. Sin issue ni dispensa.
+
+Objetivo y aceptación. Ejecutar la activación normal del Aliado [Rebelde](registro-admision.md#rebelde) como manejador aislado de GameEngine en competitivo de 2–4 plazas. Cinc observado antes o después de entrar, decisión explícita, dos de combate propio sin consumir metal, límite ordinario por instancia y turno, persistencia entre turnos, rechazo sin mutación, reenvío, revisión, privacidad y tope entero. Contrastar fuentes antes del código. No añadir compra, derrota, Encender, red, rival, interfaz ni admisión.
+
+Plan. Coordinador único autor del contrato, manejador de producción y ensayo con preparación y acciones auxiliares solo de prueba. sdd_rules contrasta reglas, sdd_reviewer revisa resultado final. Verificar Godot dirigido, regresiones de motor y descriptor, enlaces y formato. No se toca presentación ni transporte. Mantener el ensayo separado de perfiles publicados sin aceptar instantáneas de clientes.
+
+[Evidencia y traspaso](verification.md#activación-aislada-de-rebelde). Cerrada con revisión favorable.
+
 ## Preparación local de fuentes del mercado
 
 2026-12-12 · Base publicada y local `73c92bee7129b231a89754f8db1b1a5efbc93921`, main limpia tras consultar GitHub. R2 por integridad y privacidad de material local de catálogo. Sin issue ni dispensa. La recuperación de Rebelde necesitó cuatro hojas de otra copia. La guía aún cita 220 comprobaciones del catálogo y la ejecución reciente registra 1666.

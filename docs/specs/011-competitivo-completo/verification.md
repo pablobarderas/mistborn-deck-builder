@@ -1,5 +1,15 @@
 # E3.1 — Verificación y traspaso
 
+## Activación aislada de Rebelde
+
+2026-12-12 · [Tarea y base](tasks.md#activación-aislada-de-rebelde) · [contrato y fuentes](rebelde-perfil-aislado.md) · [manejador](../../../scripts/game/rebelde_rules.gd) · [prueba](../../../tests/rebelde_play_test.gd). R2. sdd_rules (GPT-6.1 Sol/high, solo lectura) confirmó antes del código la activación voluntaria, el cinc previo o posterior y el límite normal sin resolver Encender. El identificador del perfil incorpora la huella del descriptor con saltos LF. No cambian el esquema ni las reglas comunes.
+
+Godot 4.7.2. `test-rebelde` pasó 153 comprobaciones con 2, 3 y 4 plazas. Cinc antes y después de entrar, mano privada y zona pública, omisión, reserva y metales, reenvío tras restauración, segundo cinc sin repetición, otra oportunidad con escenario de turno posterior, límites enteros, revisión obsoleta, inyección de datos, zona, titular, perfil y modo. GameEngine valida solicitudes y confirmación de estado, y las entradas no alcanzables por el motor se prueban directamente contra el manejador. La quema, la entrada y el avance entre turnos son estímulos de prueba. No se ejecutó una partida completa.
+
+`test-engine` pasó 102 comprobaciones y la prueba de descriptor terminó con cero fallos. Registros locales `tmp/rebelde-test-rebelde.log`, `tmp/rebelde-test-engine.log` y `tmp/rebelde-descriptor.log`. Se corrigió el uso de claves StringName en los contadores de prueba para producir estados serializables. La importación vuelve a generar un UID de Asesinar ajeno a la entrega.
+
+Coordinador único autor y ejecutor de pruebas. Revisión independiente favorable de sdd_reviewer (GPT-6.1 Sol/high, solo lectura). Dos especialistas, sin duplicar ejecuciones ni métricas de coste. Enlaces locales y formato comprobados. Sin dispensa. Traspaso en main para publicación tras revisión. Próximo paso propuesto, diseñar la incorporación de Rebelde al perfil competitivo integrado con compra, nivel II y Defensa 2. E3 y admisión siguen abiertas.
+
 ## Preparación local de fuentes del mercado
 
 2026-12-12 · [Tarea y base](tasks.md#preparación-local-de-fuentes-del-mercado) · [uso](../../desarrollo-local.md#fuentes-locales-del-mercado-e3). R2 de autoría. El diagnóstico real con `python -B tools/prepare_market_sources.py` encontró las seis hojas coincidentes, ninguna por preparar y el marcador presente (`tmp/prepare-check.log`). Las rutas de las tres carpetas de destino y del marcador están excluidas de Git. No se copiaron ni publicaron originales en esta tarea.

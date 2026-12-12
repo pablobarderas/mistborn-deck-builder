@@ -1,5 +1,7 @@
 # Backlog por fases
 
+- E3, R2. La [activación aislada de Rebelde](../specs/011-competitivo-completo/verification.md#activación-aislada-de-rebelde) cubre el uso normal. Sin issue. Pendientes integración y admisión.
+
 - E3, R2. La [preparación local de fuentes del mercado](../specs/011-competitivo-completo/verification.md#preparación-local-de-fuentes-del-mercado) cubre seis hojas de autoría. Sin issue. Pendientes ejecución de Rebelde y admisión.
 
 - E3, R2. El [modelo de Rebelde](../specs/011-competitivo-completo/verification.md#modelo-de-rebelde) pasa las pruebas de autoría. Pendiente su ejecución. Sin issue.

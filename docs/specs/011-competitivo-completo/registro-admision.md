@@ -35,7 +35,7 @@ Cada borrador debe coincidir en `coste_compra` con su lectura. El informe devuel
 
 ### Rebelde
 
-El [modelo de Rebelde](verification.md#modelo-de-rebelde) sigue en borrador. El Aliado tiene Defensa 2, sin Defensor. Observa el cinc del titular con el identificador técnico `zinc`. La activación normal puede aportar 2 de combate propio una vez por turno. El límite describe la activación ordinaria y deja a la futura autoridad la activación adicional de Encender. La [prueba del descriptor](../../../tests/rebelde_catalog_test.gd) compara el modelo con la lectura y distingue validez estructural de fidelidad de los valores. No hay perfil de ejecución de Rebelde.
+El [modelo de Rebelde](verification.md#modelo-de-rebelde) sigue en borrador. El Aliado tiene Defensa 2, sin Defensor. Observa el cinc del titular con el identificador técnico `zinc`. La activación normal puede aportar 2 de combate propio una vez por turno. El límite describe la activación ordinaria y deja a la futura autoridad la activación adicional de Encender. La [prueba del descriptor](../../../tests/rebelde_catalog_test.gd) compara el modelo con la lectura y distingue validez estructural de fidelidad de los valores. La [activación aislada](rebelde-perfil-aislado.md) ejecuta el beneficio normal en un ensayo de autoridad sin integrar el mercado.
 
 ## Cruce de rutas con código y pruebas
 

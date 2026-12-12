@@ -1,5 +1,7 @@
 # Plan de trabajo por fases
 
+La [activación aislada de Rebelde](specs/011-competitivo-completo/verification.md#activación-aislada-de-rebelde) pasó las pruebas de autoridad. Siguiente paso propuesto, definir la integración competitiva de Rebelde, incluida compra de nivel II y Defensa 2.
+
 La [preparación local de fuentes del mercado](specs/011-competitivo-completo/verification.md#preparación-local-de-fuentes-del-mercado) ya dispone de diagnóstico y copia por huella. Siguiente paso propuesto, definir el perfil aislado de Rebelde con pruebas de activación.
 
 El [modelo de Rebelde](specs/011-competitivo-completo/verification.md#modelo-de-rebelde) pasó test-catalog. Siguiente paso propuesto, automatizar la preparación local de fuentes por huella. El perfil de ejecución queda pendiente.

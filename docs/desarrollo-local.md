@@ -26,6 +26,10 @@ Con `--apply` se crea `evidencia_local/.gdignore` antes de las imágenes y se co
 
 La [regresión sintética](../tests/prepare_market_sources_test.py) se ejecuta con `python -B tests/prepare_market_sources_test.py -v`. La validación en Godot sigue siendo independiente mediante `-Action test-catalog`.
 
+## Activación aislada de Rebelde
+
+Con Godot 4.7.2, ejecutar `powershell -NoProfile -ExecutionPolicy Bypass -File tools/godot.ps1 -Action test-rebelde`. La marca `E3_REBELDE_OK` valida el [ensayo de activación](specs/011-competitivo-completo/rebelde-perfil-aislado.md) sobre GameEngine en competitivo 2–4 con descriptor fijado por huella y escenarios sintéticos. La prueba del original local se ejecuta por separado con Godot y `--headless --path . --script res://tests/rebelde_catalog_test.gd`. Compra, combate, Encender y ejecución integrada siguen pendientes.
+
 ## Fuente local de Perseguir (T08.1b25)
 
 Desde la raíz Git, preparar una de las dos copias identificadas de SRC-005 con `powershell -NoProfile -ExecutionPolicy Bypass -File tools/prepare-perseguir-source.ps1 -SourceFile 'RUTA/mercado.3.png'`. El script comprueba SHA-256 antes y después de copiarla. El original se guarda en `evidencia_local/src_005/mercado.3.png` y la copia cotejada en `evidencia_local/src_005/e32/mercado.3.png`. Ambas rutas quedan fuera de Git y de la importación de Godot.
