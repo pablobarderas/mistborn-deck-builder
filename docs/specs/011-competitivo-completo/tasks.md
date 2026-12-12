@@ -1,5 +1,15 @@
 # E3.1 — Registro trazable del mercado competitivo
 
+## Modelo de Ruina, Conservar y Equilibrio con Atium
+
+2026-12-12 · Base publicada y local `177f135dcda34ac9c061a54c6c9f1b5ab4adccbf`, main limpia tras consultar GitHub. R2 por efecto, contrato y procedencia. Sin issue ni dispensa.
+
+Objetivo y aceptación. Contrastar Ruina, Conservar y Equilibrio, Acciones de Atium con la misma estructura de primaria y ganancias distintas. Si las fuentes lo respaldan, modelarlas en borrador mediante una ampliación acotada de v5. Separar símbolo de metal propio, requisito asignado, uso como metal y observación. Rechazar mezclas, duplicados, versión o tipo incorrectos, momento y contextos no soportados, sin relajar vínculos anteriores. Conservar IDs, cantidades, costes, fuentes y orden de las ganancias. Actualizar el cruce sin promover ni ejecutar las cartas.
+
+Plan. sdd_rules contrasta SRC/FAQ/REG/DEC y E3.2 antes del código. Coordinador único autor del contrato, datos, validador, pruebas y memoria. Ejecutar test-catalog, construcción y regresiones de autoría y runtime, cruces Python y comprobación de fuentes, enlaces y formato. Revisión final independiente sdd_reviewer. Sin cambios de autoridad, interfaz o red, no procede una partida ni inspección visual. La revisión de la tabla del lote 1 añade Equilibrio al mismo objetivo por compartir la estructura completa. Confrontación queda fuera por requerir otra primaria y condición de victoria.
+
+[Evidencia y traspaso](verification.md#modelo-de-ruina-conservar-y-equilibrio-con-atium). Cerrada con revisión favorable.
+
 ## Integración competitiva de Mataneblinos
 
 2026-12-12 · Base publicada y local `559734138bff2311ccc32544b40379146de5dad3`, main limpia tras consultar GitHub. R2 por efecto continuo, autoridad, privacidad, copias, protección y reacciones. Sin issue ni dispensa.

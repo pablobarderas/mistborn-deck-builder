@@ -1,5 +1,7 @@
 # Estado actual
 
+El [modelo de Atium](specs/011-competitivo-completo/verification.md#modelo-de-ruina-conservar-y-equilibrio-con-atium) añade Ruina, Conservar y Equilibrio al catálogo en borrador. El cruce identifica 16 de 65 diseños y 20 de 82 copias. Las tres Acciones aún no se ejecutan. El siguiente paso propuesto es especificar y probar su activación aislada.
+
 El [ensayo integrado de Mataneblinos](specs/011-competitivo-completo/verification.md#integración-competitiva-de-mataneblinos) ejecuta dos copias en el competitivo local. Compra, protección, derrotas y reacciones pasaron las pruebas dirigidas y hubo victorias naturales en mesas de 2–4 plazas. La compra con nivel II sigue pendiente por DUD-011. E3 y admisión permanecen abiertas.
 
 El [contrato de Mataneblinos](specs/011-competitivo-completo/verification.md#contrato-de-mataneblinos-y-varios-defensores) especifica dos copias independientes con protección por titular. DUD-011 deja pendiente la compra de nivel II con una primaria exclusivamente continua. La compra normal puede ensayarse por separado.

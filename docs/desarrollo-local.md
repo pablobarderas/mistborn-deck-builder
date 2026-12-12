@@ -10,7 +10,7 @@ El ensayo posterior de Trifulca se ejecuta con `tools/godot.ps1 -Action test-int
 
 ## Fuentes locales del mercado E3
 
-El [auxiliar de preparación](../tools/prepare_market_sources.py) comprueba las seis hojas que necesitan los trece borradores del [cruce de mercado](specs/011-competitivo-completo/registro-admision.md#cruce-de-borradores-del-mercado). Usar Python 3 con biblioteca estándar desde la raíz. Para comprobar un equipo ya preparado, ejecutar `python -B tools/prepare_market_sources.py`. No escribe por defecto. Un error de huella, carpeta o acceso produce salida distinta de cero. Si falta el marcador, el resumen lo indica.
+El [auxiliar de preparación](../tools/prepare_market_sources.py) comprueba las seis hojas que necesitan los dieciséis borradores del [cruce de mercado](specs/011-competitivo-completo/registro-admision.md#cruce-de-borradores-del-mercado). Usar Python 3 con biblioteca estándar desde la raíz. Para comprobar un equipo ya preparado, ejecutar `python -B tools/prepare_market_sources.py`. No escribe por defecto. Un error de huella, carpeta o acceso produce salida distinta de cero. Si falta el marcador, el resumen lo indica.
 
 Para preparar otro equipo, utilizar carpetas con los PNG extraídos directamente dentro de ellas, sin cambiar nombres ni orientación. Sustituir la ruta de ejemplo por la carpeta propia. Se puede repetir `--source-root` para buscar variantes en varias carpetas.
 

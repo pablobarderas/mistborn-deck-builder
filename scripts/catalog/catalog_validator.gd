@@ -131,8 +131,12 @@ func _validate_card(value: Variant, at: String, mission_version: bool, mission_p
 			if value["resumen"][key] != null:
 				_number(value["resumen"][key], at + ".resumen." + key)
 	if _string_list(value["metales"], at + ".metales", 8):
-		for metal: String in value["metales"]:
-			_enum(metal, METALS, at + ".metales")
+		if initial_content_version and value.tipo == "accion" and value.metales == ["atium"]:
+			if not _atium_resource_primary(value.habilidades):
+				_error(at + ".habilidades", "la Acción de Atium requiere primaria asignada de misión y combate propios")
+		else:
+			for metal: String in value["metales"]:
+				_enum(metal, METALS, at + ".metales")
 	_validate_image(value["ruta_imagen"], at + ".ruta_imagen")
 	_string_list(value["vinculos"], at + ".vinculos", 128)
 	var has_real_source: bool = false
@@ -501,6 +505,9 @@ func _condition(value: Variant, at: String, depth: int, metal_link_version: bool
 			if _shape(value, ["op", "metales"], [], at) and _string_list(value["metales"], at + ".metales", 8):
 				if value["metales"].is_empty():
 					_error(at + ".metales", "vínculo sin metales")
+				if initial_content_version and action_link and depth == 0 and value.op == "metal_asignado" \
+						and card_metals is Array and card_metals == ["atium"] and value.metales == ["atium"]:
+					return
 				for metal: Variant in value["metales"]:
 					if _enum(metal, METALS, at + ".metales") and (value["op"] == "esta_carta_como_metal" or training_link) and (not card_metals is Array or not metal in card_metals):
 						_error(at + ".metales", "el metal aportado debe figurar en la propia carta")
@@ -510,6 +517,26 @@ func _condition(value: Variant, at: String, depth: int, metal_link_version: bool
 					_condition(child, at + ".condiciones", depth + 1, metal_link_version, initial_content_version, card_type, moment, card_metals)
 		_:
 			_error(at + ".op", "condición desconocida")
+
+
+# El validador general comprueba campos obligatorios, tipos, IDs y cantidades.
+func _atium_resource_primary(abilities: Variant) -> bool:
+	if not abilities is Array or abilities.size() != 1 or not abilities[0] is Dictionary:
+		return false
+	var ability: Dictionary = abilities[0]
+	if ability.get("momento") != "al_jugar" or ability.get("limite_por_turno") != null \
+			or not ability.get("condicion") is Dictionary \
+			or ability.condicion != {"op": "metal_asignado", "metales": ["atium"]}:
+		return false
+	var effects: Variant = ability.get("efectos")
+	if not effects is Array or effects.size() != 2:
+		return false
+	for i: int in 2:
+		var effect: Variant = effects[i]
+		if not effect is Dictionary or effect.get("op") != "ganar" or effect.get("objetivo") != "propio" \
+				or effect.get("recurso") != ("mision" if i == 0 else "ataque"):
+			return false
+	return true
 
 
 func _private_top_pair(ability: Dictionary, ally_observation: bool) -> bool:

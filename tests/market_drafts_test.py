@@ -22,10 +22,10 @@ class MarketDraftsTest(unittest.TestCase):
         actual = drafts.report()
         self.assertEqual(actual["estado"], "inventario_no_admitido")
         linked, missing = actual["borradores"], actual["sin_vinculo"]
-        self.assertEqual((linked["disenos"], linked["copias"]), (13, 17))
-        self.assertEqual((missing["disenos"], missing["copias"]), (52, 65))
+        self.assertEqual((linked["disenos"], linked["copias"]), (16, 20))
+        self.assertEqual((missing["disenos"], missing["copias"]), (49, 62))
         self.assertEqual([r["coste_compra"] for r in linked["detalle"]],
-                         [4, 5, 3, 5, 3, 4, 4, 3, 2, 3, 4, 3, 3])
+                         [4, 5, 8, 3, 8, 5, 3, 4, 4, 3, 2, 3, 4, 3, 8, 3])
         ids = [row["id"] for row in linked["detalle"] + missing["detalle"]]
         self.assertCountEqual(ids, [row["id"] for row in drafts.inventory.audit_rows()])
         self.assertEqual([(r["id"], r["id_carta"]) for r in linked["detalle"]
@@ -90,6 +90,16 @@ class MarketDraftsTest(unittest.TestCase):
                 path.write_text(original.replace(old, new, 1), encoding="utf-8")
                 with self.assertRaises(ValueError):
                     costs.read_costs(rows, path)
+
+    def test_atium_symbol(self):
+        for stem in ("equilibrio", "conservar", "ruina"):
+            doc = drafts.read_json(ROOT / "data" / (stem + ".json"))
+            row = next(r for r in drafts.inventory.audit_rows() if r["id"] == drafts.DRAFTS[stem])
+            self.assertEqual(row["clase_auditoria"], "atium")
+            for invalid in ([], ["bronce"], ["atium", "acero"]):
+                doc["cartas"][0]["metales"] = invalid
+                with self.assertRaisesRegex(ValueError, "símbolo"):
+                    drafts.check_draft(stem, doc, row, doc["fuentes"][0]["sha256"], 8)
 
     def test_inventory(self):
         original = drafts.read_json(drafts.inventory.INVENTORY)

@@ -1,0 +1,75 @@
+{
+  "version_esquema": 5,
+  "id_catalogo": "mistborn_es_equilibrio_perfil_aislado",
+  "idioma": "es",
+  "fuentes": [
+    {
+      "id": "src_005_mercado_1",
+      "tipo": "carta_fisica",
+      "descripcion": "SRC-005, hoja española de mercado 1; copia local E3.1, cotejo humano E3.2 con otra huella",
+      "ruta": "res://evidencia_local/src_005/actual/mercado.1.png",
+      "url": null,
+      "sha256": "4988d13646fd6da47bf6241cb97a76dec6298741a9a043fbd1d92bce2d1644cc"
+    }
+  ],
+  "cartas": [
+    {
+      "id": "mercado_01_f03_izquierda",
+      "nombre": "Equilibrio",
+      "tipo": "accion",
+      "cantidad": 1,
+      "coste_compra": 8,
+      "texto_original": "[Texto original reservado; ensayo mecánico aislado sin admisión de distribución.]",
+      "resumen": {
+        "recurso": 0,
+        "ataque": 4
+      },
+      "metales": [
+        "atium"
+      ],
+      "ruta_imagen": null,
+      "fuentes": [
+        {
+          "id": "src_005_mercado_1",
+          "localizador": "mercado.1.png, fila 3 izquierda; cotejo E3.2"
+        }
+      ],
+      "revision": {
+        "estado": "borrador",
+        "idioma_verificado": true,
+        "dudas": [
+          "Pendientes ejecución de la primaria y usos alternativos de Atium, admisión y distribución."
+        ]
+      },
+      "vinculos": [],
+      "rasgos": {},
+      "habilidades": [
+        {
+          "id": "principal_atium",
+          "momento": "al_jugar",
+          "condicion": {
+            "op": "metal_asignado",
+            "metales": [
+              "atium"
+            ]
+          },
+          "limite_por_turno": null,
+          "efectos": [
+            {
+              "op": "ganar",
+              "recurso": "mision",
+              "cantidad": 4,
+              "objetivo": "propio"
+            },
+            {
+              "op": "ganar",
+              "recurso": "ataque",
+              "cantidad": 4,
+              "objetivo": "propio"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

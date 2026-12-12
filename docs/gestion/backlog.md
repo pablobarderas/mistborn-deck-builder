@@ -1,5 +1,7 @@
 # Backlog por fases
 
+- E3, R2. [Tres primarias de Atium](../specs/011-competitivo-completo/verification.md#modelo-de-ruina-conservar-y-equilibrio-con-atium) en borrador v5. Pendientes activación aislada, integración y admisión. Quedan 49 diseños y 62 copias sin vínculo en el cruce.
+
 - E3, R2. El [ensayo integrado de Mataneblinos](../specs/011-competitivo-completo/verification.md#integración-competitiva-de-mataneblinos) incorpora dos copias, protección por titular y reacciones por instancia. Sin issue. Pendientes nivel II continuo y admisión.
 
 - E3, R2 documental. El [contrato de Mataneblinos](../specs/011-competitivo-completo/verification.md#contrato-de-mataneblinos-y-varios-defensores) cubre protección, derrotas y reacciones previstas. Pendientes ejecución y DUD-011. Sin issue.

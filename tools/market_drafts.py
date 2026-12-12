@@ -11,7 +11,9 @@ from market_costs import read_costs
 DRAFTS = {
     "sobrevivir": "mercado_01_f01_izquierda",
     "lanzamonedas": "mercado_01_f02_derecha",
+    "equilibrio": "mercado_01_f03_izquierda",
     "asesinar": "mercado_02_f03_izquierda",
+    "conservar": "mercado_02_f03_derecha",
     "brazo_peltre": "mercado_02_f04_derecha",
     "perseguir": "mercado_03_f01_derecha",
     "esconderse": "mercado_03_f02_izquierda",
@@ -21,6 +23,7 @@ DRAFTS = {
     "informador": "mercado_06_f04_izquierda",
     "mataneblinos": "mercado_08_f02_derecha",
     "rebelde": "mercado_08_f03_izquierda",
+    "ruina": "mercado_08_f03_derecha",
     "infiltrarse": "mercado_08_f04_izquierda",
 }
 
@@ -79,11 +82,13 @@ def check_draft(stem, data, row, digest, cost):
             and data.get("id_catalogo") == f"mistborn_es_{stem}_perfil_aislado", "catálogo")
     card = singleton(data.get("cartas"), "cartas")
     card_id = "perseguir" if stem == "perseguir" else row["id"]
-    require(row["clase_auditoria"] in ("aliado", "rojo", "azul", "naranja", "amarillo"), "clase")
+    require(row["clase_auditoria"] in ("aliado", "rojo", "azul", "naranja", "amarillo", "atium"), "clase")
     kind = "aliado" if row["clase_auditoria"] == "aliado" else "accion"
     for key, expected in (("id", card_id), ("nombre", row["nombre_auditoria"]),
                           ("coste_compra", cost), ("tipo", kind), ("cantidad", row["copias_declaradas"])):
         require(inventory.same_typed(card.get(key), expected), key)
+    if row["clase_auditoria"] == "atium":
+        require(card.get("metales") == ["atium"], "símbolo de Atium")
     revision = card.get("revision")
     require(isinstance(revision, dict) and revision.get("estado") == "borrador", "revision")
     source = singleton(data.get("fuentes"), "fuentes")

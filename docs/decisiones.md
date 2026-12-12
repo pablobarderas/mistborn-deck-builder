@@ -1,5 +1,9 @@
 # Registro de decisiones
 
+## DEC-065 — Primarias de Atium con dos ganancias propias
+
+2026-12-12. Decisión técnica aceptada para el catálogo v5 tras pruebas y revisión independiente. El [contrato](contrato-catalogo-v1.md#acciones-de-atium-con-misión-y-combate) distingue el símbolo de la Acción, la asignación a su primaria y el uso de la carta como comodín. Para Ruina, Conservar y Equilibrio se representa una sola primaria con Atium asignado y dos ganancias ordenadas, primero misión y después ataque. Las cantidades pertenecen a cada diseño. No se amplían las parejas ordinarias, la observación aliada ni Savant. El descriptor por sí solo no habilita ejecución, refresco, compra de nivel II ni admisión. Confrontación exige otra representación. Véanse SRC-001 pp. 7–10, SRC-002, REG-012–023/069–070 y el [cotejo](specs/011-competitivo-completo/verification.md#modelo-de-ruina-conservar-y-equilibrio-con-atium).
+
 ## DEC-064 — Defensor permanente como declaración continua de Aliado
 
 2026-12-12. Decisión técnica aceptada para el catálogo v5 tras pruebas y revisión independiente. Representar la protección mediante una única habilidad con momento `continuo`, condición `siempre`, límite nulo y solo `defensor_permanente` en la raíz de efectos. Exigir Defensa positiva en `rasgos.escudos`. Esa cifra no confiere por sí sola el rasgo ni representa escudos de adversario. La declaración admite otras habilidades independientes y varias copias físicas. El efecto continuo no se activa con un metal. La forma evita que una elección anidada o un efecto temporal otorguen protección permanente sin fuente. El validador comprueba estructura. La autoridad deberá comprobar objetivos y permanencia por instancia. La compra de nivel II de una carta sin otra habilidad sigue pendiente. [Modelo y límites](specs/011-competitivo-completo/registro-admision.md#mataneblinos) · [gramática](contrato-catalogo-v1.md#habilidades-condiciones-y-efectos).

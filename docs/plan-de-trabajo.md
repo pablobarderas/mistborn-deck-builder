@@ -1,5 +1,7 @@
 # Plan de trabajo por fases
 
+E3 sigue abierta. Tras el [modelo de Atium](specs/011-competitivo-completo/verification.md#modelo-de-ruina-conservar-y-equilibrio-con-atium), especificar la activación aislada de las tres primarias y comprobar fuentes, consumo, omisión y orden antes de integrarlas en partida. DUD-011 sigue abierta.
+
 El [ensayo integrado de Mataneblinos](specs/011-competitivo-completo/verification.md#integración-competitiva-de-mataneblinos) pasó 1739 comprobaciones y tres regresiones. Próximo paso propuesto, contrastar la gramática de Atium con Ruina del lote 8. DUD-011 sigue abierta sin bloquear ese análisis.
 
 El [contrato de Mataneblinos](specs/011-competitivo-completo/verification.md#contrato-de-mataneblinos-y-varios-defensores) delimita los escenarios dirigidos. Próximo paso propuesto, ensayar compra normal y protección de ambas copias. DUD-011 sigue abierta sin afectar a la regla general de nivel II.

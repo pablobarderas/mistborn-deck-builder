@@ -1,0 +1,75 @@
+{
+  "version_esquema": 5,
+  "id_catalogo": "mistborn_es_ruina_perfil_aislado",
+  "idioma": "es",
+  "fuentes": [
+    {
+      "id": "src_005_mercado_8",
+      "tipo": "carta_fisica",
+      "descripcion": "SRC-005, hoja española de mercado 8 cotejada en E3.2",
+      "ruta": "res://evidencia_local/src_005/e32/mercado8.png",
+      "url": null,
+      "sha256": "a33a249dee3271fbd88c2426e7eea72053990ccf8658c33fa448e84c17b5ee1d"
+    }
+  ],
+  "cartas": [
+    {
+      "id": "mercado_08_f03_derecha",
+      "nombre": "Ruina",
+      "tipo": "accion",
+      "cantidad": 1,
+      "coste_compra": 8,
+      "texto_original": "[Texto original reservado; ensayo mecánico aislado sin admisión de distribución.]",
+      "resumen": {
+        "recurso": 0,
+        "ataque": 7
+      },
+      "metales": [
+        "atium"
+      ],
+      "ruta_imagen": null,
+      "fuentes": [
+        {
+          "id": "src_005_mercado_8",
+          "localizador": "mercado8.png, fila 3 derecha; cotejo E3.2"
+        }
+      ],
+      "revision": {
+        "estado": "borrador",
+        "idioma_verificado": true,
+        "dudas": [
+          "Pendientes ejecución de la primaria y usos alternativos de Atium, admisión y distribución."
+        ]
+      },
+      "vinculos": [],
+      "rasgos": {},
+      "habilidades": [
+        {
+          "id": "principal_atium",
+          "momento": "al_jugar",
+          "condicion": {
+            "op": "metal_asignado",
+            "metales": [
+              "atium"
+            ]
+          },
+          "limite_por_turno": null,
+          "efectos": [
+            {
+              "op": "ganar",
+              "recurso": "mision",
+              "cantidad": 1,
+              "objetivo": "propio"
+            },
+            {
+              "op": "ganar",
+              "recurso": "ataque",
+              "cantidad": 7,
+              "objetivo": "propio"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

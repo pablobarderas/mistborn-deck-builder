@@ -1,0 +1,75 @@
+{
+  "version_esquema": 5,
+  "id_catalogo": "mistborn_es_conservar_perfil_aislado",
+  "idioma": "es",
+  "fuentes": [
+    {
+      "id": "src_005_mercado_2_local",
+      "tipo": "carta_fisica",
+      "descripcion": "SRC-005, hoja local de mercado 2 cotejada por el propietario",
+      "ruta": "res://evidencia_local/src_005/actual/mercado.2.png",
+      "url": null,
+      "sha256": "cf6f1482eb2a5fb02e943b14ee23ce27762280b28eef80cb2804afd95286f0c0"
+    }
+  ],
+  "cartas": [
+    {
+      "id": "mercado_02_f03_derecha",
+      "nombre": "Conservar",
+      "tipo": "accion",
+      "cantidad": 1,
+      "coste_compra": 8,
+      "texto_original": "[Texto original reservado; ensayo mecánico aislado sin admisión de distribución.]",
+      "resumen": {
+        "recurso": 0,
+        "ataque": 2
+      },
+      "metales": [
+        "atium"
+      ],
+      "ruta_imagen": null,
+      "fuentes": [
+        {
+          "id": "src_005_mercado_2_local",
+          "localizador": "mercado.2.png, fila 3 derecha; cotejo E3.2"
+        }
+      ],
+      "revision": {
+        "estado": "borrador",
+        "idioma_verificado": true,
+        "dudas": [
+          "Pendientes ejecución de la primaria y usos alternativos de Atium, admisión y distribución."
+        ]
+      },
+      "vinculos": [],
+      "rasgos": {},
+      "habilidades": [
+        {
+          "id": "principal_atium",
+          "momento": "al_jugar",
+          "condicion": {
+            "op": "metal_asignado",
+            "metales": [
+              "atium"
+            ]
+          },
+          "limite_por_turno": null,
+          "efectos": [
+            {
+              "op": "ganar",
+              "recurso": "mision",
+              "cantidad": 5,
+              "objetivo": "propio"
+            },
+            {
+              "op": "ganar",
+              "recurso": "ataque",
+              "cantidad": 2,
+              "objetivo": "propio"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

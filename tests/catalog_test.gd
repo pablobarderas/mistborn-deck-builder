@@ -94,6 +94,7 @@ func _run() -> void:
 	_metal_link_cases(validator)
 	_initial_content_cases(validator)
 	_esconderse_reaction_model_cases(validator)
+	_atium_action_cases(validator)
 	_permanent_defender_cases(validator)
 	_infiltrarse_structured_model_cases(validator)
 	_asesinar_structured_model_cases(validator)
@@ -480,6 +481,67 @@ func _esconderse_reaction_model_cases(validator: RefCounted) -> void:
 	legacy.version_esquema = 4
 	_assert_rejected(validator.validate(legacy), ".condicion.op")
 
+
+
+func _atium_action_cases(validator: RefCounted) -> void:
+	var doc: Dictionary
+	for sample: Array in [
+		["equilibrio", "mercado_01_f03_izquierda", 4, 4],
+		["conservar", "mercado_02_f03_derecha", 5, 2],
+		["ruina", "mercado_08_f03_derecha", 1, 7],
+	]:
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/%s.json" % sample[0]))
+		if not parsed is Dictionary:
+			_expect(false, "Documento de Atium ilegible.")
+			return
+		doc = parsed
+		var report: Dictionary = validator.validate(doc)
+		_expect(report.ok and report.verified.is_empty() and report.cards.size() == 1, "Acción v5: " + sample[0])
+		if not report.ok:
+			push_error(str(report.errors))
+			return
+		var card: Dictionary = doc.cartas[0]
+		_expect(doc.version_esquema == 5 and card.id == sample[1] and card.cantidad == 1
+				and card.coste_compra == 8 and card.tipo == "accion" and card.revision.estado == "borrador"
+				and card.metales == ["atium"] and not validator._has_pending(card), "Identidad de " + sample[0])
+		var primary: Dictionary = card.habilidades[0]
+		_expect(card.habilidades.size() == 1 and primary.momento == "al_jugar"
+				and primary.condicion == {"op": "metal_asignado", "metales": ["atium"]}
+				and primary.limite_por_turno == null, "Una asignación de Atium sin Savant")
+		_expect(primary.efectos.size() == 2 and primary.efectos[0].cantidad == sample[2]
+				and primary.efectos[0].recurso == "mision" and primary.efectos[1].cantidad == sample[3]
+				and primary.efectos[1].recurso == "ataque", "Ganancias cotejadas de " + sample[0])
+		var copy: Dictionary = doc.duplicate(true)
+		copy.cartas[0].revision = {"estado": "verificada", "idioma_verificado": true, "dudas": []}
+		_expect(validator.validate(copy).ok, "Promoción solo en memoria: " + sample[0])
+
+	var link := {"op": "metal_asignado", "metales": ["atium"]}
+	for change: Array in [
+		[["version_esquema"], 4, ".metales"],
+		[["cartas", 0, "tipo"], "aliado", ".metales"],
+		[["cartas", 0, "metales"], ["zinc", "atium"], ".metales"],
+		[["cartas", 0, "metales"], ["atium", "atium"], ".metales"],
+		[["cartas", 0, "metales"], ["bronce"], ".condicion.metales"],
+		[["cartas", 0, "habilidades"], [], ".habilidades"],
+		[["cartas", 0, "habilidades"], [null], ".habilidades"],
+		[["cartas", 0, "habilidades", 0, "momento"], "metal_quemado", ".habilidades"],
+		[["cartas", 0, "habilidades", 0, "limite_por_turno"], 1, ".habilidades"],
+		[["cartas", 0, "habilidades", 0, "condicion"], {"op": "todas", "condiciones": [link]}, ".habilidades"],
+		[["cartas", 0, "habilidades", 0, "condicion", "metales"], ["atium", "bronce"], ".metales"],
+		[["cartas", 0, "habilidades", 0, "condicion", "metales"], ["atium", "atium"], ".metales"],
+		[["cartas", 0, "habilidades", 0, "condicion", "op"], "esta_carta_como_metal", ".habilidades"],
+		[["cartas", 0, "habilidades", 0, "condicion", "op"], "metales_quemados", ".habilidades"],
+		[["cartas", 0, "habilidades", 0, "efectos"], [null, null], ".habilidades"],
+		[["cartas", 0, "habilidades", 0, "efectos", 0, "cantidad"], 0, ".cantidad"],
+		[["cartas", 0, "habilidades", 0, "efectos", 0, "objetivo"], "rival", ".habilidades"],
+		[["cartas", 0, "habilidades", 0, "efectos", 1, "extra"], 1, ".extra"],
+	]:
+		var invalid: Dictionary = doc.duplicate(true)
+		_replace_field(invalid, change[0], change[1])
+		_assert_rejected(validator.validate(invalid), change[2])
+	var reversed: Dictionary = doc.duplicate(true)
+	reversed.cartas[0].habilidades[0].efectos.reverse()
+	_assert_rejected(validator.validate(reversed), ".habilidades")
 
 
 func _permanent_defender_cases(validator: RefCounted) -> void:

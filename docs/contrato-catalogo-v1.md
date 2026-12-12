@@ -23,7 +23,7 @@ Cada fuente declara id, tipo (muestra/reglamento/errata/carta_fisica/editorial),
 | coste_compra | Entero no negativo o null. Null en borrador puede significar pendiente (anotar duda); en tipos no comprables significa no aplicable. Acciones/aliados verificados exigen coste. |
 | texto_original | Transcripción humana/OCR conservada, contrastada con imagen antes de verificar. No es código. |
 | resumen | Objeto con recurso y ataque, enteros no negativos o null si desconocidos; solo presentación, nunca fuente del motor. |
-| metales | Lista sin duplicados de IDs ordinarios: peltre, estano, bronce, cobre, zinc, laton, hierro, acero. No inferir pareja ni activación por el nombre. |
+| metales | Lista sin duplicados de IDs ordinarios: peltre, estano, bronce, cobre, zinc, laton, hierro, acero. En v5 se admite además la lista exclusiva `["atium"]` en la familia de Acciones descrita abajo. No inferir pareja ni activación por el nombre. |
 | ruta_imagen | Null o ruta res://assets/images/ con extensión png/jpg/jpeg/webp/svg. Ausencia avisa y usa sustituto. |
 | fuentes | Referencias no vacías con id de fuente declarada y localizador (página, cara, posición, archivo dentro del lote o sección). |
 | revision | estado, idioma_verificado (booleano), dudas (array de textos). |
@@ -104,6 +104,12 @@ Ejemplo exclusivamente estructural, sin atribuirlo a ninguna carta:
 Flaring, Savant, habilidades especiales, multiplicadores de Dominación y cartas no recibidas no se inventan con estas primitivas. Si una combinación no expresa fielmente la fuente, declarar pendiente, registrar la duda y ampliar el contrato con pruebas cuando haya evidencia.
 
 La declaración `defensor_permanente` representa protección mientras el Aliado permanece en juego. Se distingue de la Defensa numérica en `rasgos.escudos`. Cada instancia conserva su valor individual. Puede coexistir con otras habilidades en la carta, nunca con otros efectos dentro de esa misma habilidad. El contrato no ejecuta la protección ni decide cómo tratar una compra de nivel II si solo hay una capacidad continua.
+
+### Acciones de Atium con misión y combate
+
+Ruina, Conservar y Equilibrio usan en v5 `metales: ["atium"]` como símbolo impreso. Su única habilidad se resuelve `al_jugar`, con condición raíz `{"op":"metal_asignado","metales":["atium"]}`, sin límite numérico y con dos efectos propios de `ganar` en orden, primero `mision` y luego `ataque`. Las cantidades son enteros positivos. No se infieren del nombre ni del coste. Es un alcance de la gramática para estas primarias, no una regla general de todas las Acciones de Atium. Confrontación necesita otra representación.
+
+El símbolo indica que la carta puede aportar Atium. El requisito indica lo que se asigna a esta primaria. Usar la carta como comodín para alimentar otra o descartarla para refrescar cualquier metal son usos alternativos que deberá resolver la autoridad según REG-020. No disparan estas ganancias. No se añade Atium a las parejas ordinarias, ni al vínculo de Savant ni a la observación de Aliados. La observación de personajes v5 conserva su contrato.
 
 ## Rasgos y recorridos
 

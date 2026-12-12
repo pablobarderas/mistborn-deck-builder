@@ -1,5 +1,19 @@
 # E3.1 — Verificación y traspaso
 
+## Modelo de Ruina, Conservar y Equilibrio con Atium
+
+2026-12-12 · E3, R2. Base, aceptación y responsables en la [tarea](tasks.md#modelo-de-ruina-conservar-y-equilibrio-con-atium). Sin dispensas. DEC-065 se limita a autoría.
+
+sdd_rules (GPT-6.1 Sol/high, solo lectura) cotejó visualmente las tres hojas de SRC-005, sus SHA-256, [E3.2](cotejo-mercado.md), SRC-001 pp. 7–10, SRC-002 «Metal tokens & atium» y «Action cards» y REG-012–023/069–070. Dictamen favorable. Una copia por diseño, coste 8. Lote 1 fila 3 izquierda, Equilibrio 4 misión y 4 ataque. Lote 2 fila 3 derecha, Conservar 5 y 2. Lote 8 fila 3 derecha, Ruina 1 y 7. Primero misión, luego ataque, ambas reservas propias. No se gasta, ataca ni avanza una misión al validar.
+
+- Godot 4.7.2, test-catalog, 1782 comprobaciones. Identidad, borrador, promoción solo en memoria y mutaciones de versión, tipo, símbolos, momento, condición y efectos. Dos cargas inválidas deliberadas. La forma admitida es una Acción v5 con única primaria de Atium asignado. No se amplían usos como combustible, refresco, observación ni Savant.
+- Python, 7 pruebas de preparación y 8 del cruce. Las dos herramientas terminaron con éxito. Seis hojas comprobadas en local, 16 diseños y 20 copias vinculados, 49 y 62 pendientes. Evidencia local en `tmp/atium-*`. Los originales siguen excluidos.
+- build-runtime-catalog correcto (huella c799e7a2…), test-runtime-authoring 13 y test-runtime-catalog 162 comprobaciones. Todas las salidas cero, sin errores de script.
+
+Revisión independiente favorable de sdd_reviewer (GPT-6.1 Sol/high, solo lectura). Dos especialistas, sin duplicar ejecuciones ni métricas de coste. Enlaces locales y formato comprobados.
+
+Traspaso. Especificar y probar activación aislada con asignación válida y fallida, omisión y conservación de recursos. Mantener separados los usos comodín, DEC-031/032, DUD-011 y los finales por modo. Confrontación, ejecución integrada, admisión, cooperativo, solitario y rival quedan pendientes.
+
 ## Integración competitiva de Mataneblinos
 
 2026-12-12 · [Tarea y base](tasks.md#integración-competitiva-de-mataneblinos) · [contrato](integracion-mataneblinos.md) · [ejecución local](../../desarrollo-local.md#mataneblinos-en-el-ensayo-competitivo-integrado). R2. El [manifiesto](../../../tests/integrated_mataneblinos_fixtures.gd) sustituye dos misiones ficticias y mantiene 82 instancias de mercado, con 68 ficticias y 14 cotejadas. La identidad incorpora el contenido de Mataneblinos con saltos LF y la de Rebelde. Sin cambiar los borradores, las huellas de autoría ni el esquema del estado.
