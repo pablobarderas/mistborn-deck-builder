@@ -1,5 +1,7 @@
 # Plan de trabajo por fases
 
+El [modelo de Rebelde](specs/011-competitivo-completo/verification.md#modelo-de-rebelde) pasó test-catalog. Siguiente paso propuesto, automatizar la preparación local de fuentes por huella. El perfil de ejecución queda pendiente.
+
 Los [costes de compra](specs/011-competitivo-completo/verification.md#costes-de-compra-de-los-borradores-del-mercado) de once borradores coinciden con E3.2. Siguiente paso propuesto para E3, seleccionar un diseño pendiente y contrastar sus efectos antes de modelarlo.
 
 El [cruce de borradores](specs/011-competitivo-completo/verification.md#cruce-de-borradores-del-mercado-con-e31) cubre 11 diseños y 14 copias.

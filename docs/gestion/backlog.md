@@ -1,5 +1,7 @@
 # Backlog por fases
 
+- E3, R2. El [modelo de Rebelde](../specs/011-competitivo-completo/verification.md#modelo-de-rebelde) pasa las pruebas de autoría. Pendiente su ejecución. Sin issue.
+
 - E3, R2. Comprobados los [costes de compra](../specs/011-competitivo-completo/verification.md#costes-de-compra-de-los-borradores-del-mercado) de los once borradores. Sin issue. Pendientes las demás definiciones y su admisión.
 
 - E3, R2. El [cruce de borradores](../specs/011-competitivo-completo/verification.md#cruce-de-borradores-del-mercado-con-e31) comprueba identidad y procedencia de once borradores sin admitirlos. Sin issue.

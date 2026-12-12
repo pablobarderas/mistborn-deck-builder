@@ -1,5 +1,17 @@
 # E3.1 — Registro trazable del mercado competitivo
 
+## Modelo de Rebelde
+
+2026-12-12 · Base publicada y local `9b6733a31b9b1d760667d15329ba2b539b82e2cc`, main limpia tras consultar GitHub. R2 por efecto y catálogo. Sin issue ni dispensa.
+
+Objetivo y aceptación. Modelar el Aliado Rebelde como borrador de autoría con gramática existente si el contraste de fuentes lo permite. Conservar ID de E3.1, hoja, posición, huella, coste, copias, defensa y condición de combate de [E3.2 lote 8](cotejo-mercado.md#lote-8--mercado8png). Sin original, imagen, promoción persistente, ejecución ni distribución. Incorporar el archivo al cruce de mercado. Verificar identidad, valores, gramática y mutaciones adversas en Godot y la partición de 65 diseños y 82 copias en Python.
+
+Plan. sdd_rules contrasta SRC-001, SRC-002, REG y cotejo antes del modelo. Coordinador único autor del descriptor, pruebas y memoria. Ejecutar test-catalog, CLI, regresión del cruce y enlaces. sdd_reviewer revisa resultado final independiente. No se toca la autoridad, partida, interfaz ni red. Si hay una duda sin fuente, dejar pendiente el campo afectado.
+
+Contraste previo favorable de sdd_rules. La regresión general test-catalog ya falla antes de añadir Rebelde por ausencia de originales con las huellas requeridas para otros cuatro diseños. Se conserva esa comprobación y su resultado, y se añade una prueba Godot independiente con la hoja 8 verificada para aislar el modelo sin sustituir fuentes ni modificar el validador.
+
+[Regresión general recuperada y evidencia](verification.md#modelo-de-rebelde).
+
 ## Costes de compra de los borradores del mercado
 
 2026-12-12 · Base publicada y local `454ba9fd4ddad28ca27f22b9d8849b68abad1fff`, main limpia tras consultar GitHub. R2 por datos de catálogo y trazabilidad. Sin issue ni dispensa.

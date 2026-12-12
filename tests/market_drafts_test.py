@@ -22,10 +22,10 @@ class MarketDraftsTest(unittest.TestCase):
         actual = drafts.report()
         self.assertEqual(actual["estado"], "inventario_no_admitido")
         linked, missing = actual["borradores"], actual["sin_vinculo"]
-        self.assertEqual((linked["disenos"], linked["copias"]), (11, 14))
-        self.assertEqual((missing["disenos"], missing["copias"]), (54, 68))
+        self.assertEqual((linked["disenos"], linked["copias"]), (12, 15))
+        self.assertEqual((missing["disenos"], missing["copias"]), (53, 67))
         self.assertEqual([r["coste_compra"] for r in linked["detalle"]],
-                         [4, 5, 3, 5, 3, 4, 4, 3, 2, 3, 3])
+                         [4, 5, 3, 5, 3, 4, 4, 3, 2, 3, 3, 3])
         ids = [row["id"] for row in linked["detalle"] + missing["detalle"]]
         self.assertCountEqual(ids, [row["id"] for row in drafts.inventory.audit_rows()])
         self.assertEqual([(r["id"], r["id_carta"]) for r in linked["detalle"]

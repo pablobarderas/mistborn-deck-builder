@@ -19,6 +19,7 @@ DRAFTS = {
     "soldado": "mercado_05_f01_derecha",
     "nube_cobre": "mercado_06_f01_izquierda",
     "informador": "mercado_06_f04_izquierda",
+    "rebelde": "mercado_08_f03_izquierda",
     "infiltrarse": "mercado_08_f04_izquierda",
 }
 

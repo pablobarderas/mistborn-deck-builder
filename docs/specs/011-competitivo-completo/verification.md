@@ -1,5 +1,17 @@
 # E3.1 — Verificación y traspaso
 
+## Modelo de Rebelde
+
+2026-12-12 · [Tarea y base](tasks.md#modelo-de-rebelde) · [alcance](registro-admision.md#rebelde). R2 de catálogo. El [lote 8 de E3.2](cotejo-mercado.md#lote-8--mercado8png) y E3.1 sitúan al Aliado en fila 3 izquierda. Una copia, coste 3, Defensa 2. La hoja 8 de este equipo coincide con la huella `a33a249dee3271fbd88c2426e7eea72053990ccf8658c33fa448e84c17b5ee1d`. Se preparó en la ruta local ignorada, sin incluir originales en la entrega.
+
+Contraste previo favorable de sdd_rules (GPT-6.1 Sol/high, solo lectura). SRC-001 pp. 7–8, 11, 15–20, [SRC-002](https://www.brotherwisegames.com/mistborn-deckbuilding-game-faq) Errata 1/3, Player abilities & allies, Combat y Action cards, REG-014–019/025–026/036–041/047/054/057–058/069–071. El modelo v5 reutiliza la condición de metal quemado, sin pago propio, y el efecto ganar 2 de ataque propio. Quedan para ejecución la quema previa a entrar, refresco, orígenes del cinc, omisión, Encender, derrota y gasto por modo. No se modifican finales, rival ni gramática.
+
+La ejecución de Godot 4.7.2 con `--headless --path . --script res://tests/rebelde_catalog_test.gd` pasó con cero fallos (`tmp/rebelde-test.log`). Valida el borrador y la fuente física, límite cero rechazado, ganancia alterada estructuralmente válida pero distinta del cotejo, metal y defensa cambiados. Se corrigió la comparación profunda de los números de JSON en Godot. Las siete pruebas de `python -B tests/market_drafts_test.py -v` y la CLI pasaron con 12 diseños y 15 copias vinculados, 53 y 67 restantes (`tmp/rebelde-tests.log`, `tmp/rebelde.json`).
+
+**Regresión recuperada.** Antes y después del cambio, con la hoja 8 preparada, `test-catalog` registró once fallos idénticos (`tmp/rebelde-pre-engine.log` y `tmp/rebelde-missing.log`). Las imágenes sueltas de las hojas 1, 2, 3 y 6 de este PC son variantes de las solicitadas. El archivo local `Digitalizaciones.rar` de Documentos conserva las cuatro copias de E3.1. Tras verificar SHA-256 completo contra los descriptores, se prepararon en las rutas ignoradas sin sobrescribir material. La repetición de `test-catalog` pasó en Godot 4.7.2 con 1666 comprobaciones (`tmp/rebelde-catalog.log`). No se modificaron el validador ni las huellas requeridas. El UID de la prueba de Asesinar generado por la importación queda fuera del alcance.
+
+Coordinador como único autor y ejecutor de pruebas. Revisión independiente favorable del modelo por sdd_reviewer (GPT-6.1 Sol/high, solo lectura), con confirmación final de la recuperación y sin bloqueantes. Enlaces y formato verificados. Dos especialistas sin duplicar suites, sin métricas de coste ni dispensa. Traspaso en main para publicación tras revisión. Próximo paso propuesto, preparar de forma reproducible las fuentes locales del catálogo por huella para otros equipos. La ejecución de Rebelde, E3 y distribución permanecen abiertas.
+
 ## Costes de compra de los borradores del mercado
 
 2026-12-12 · [Tarea y base](tasks.md#costes-de-compra-de-los-borradores-del-mercado) · [contrato del lector](registro-admision.md#costes-de-compra). `python -B tools/market_drafts.py` leyó los nueve lotes y 65 diseños de E3.2. Coinciden los 11 costes de compra. Sobrevivir y Lanzamonedas, con costes 4 y 5, cruzan dos tablas del primer lote. Perseguir corresponde al ID de la hoja 3 y cuesta 3. Informe en `tmp/costs.json`.

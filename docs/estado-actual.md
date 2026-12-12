@@ -1,5 +1,7 @@
 # Estado actual
 
+El [modelo de Rebelde](specs/011-competitivo-completo/verification.md#modelo-de-rebelde) añade localmente un duodécimo diseño con borrador. La prueba específica y el cruce pasan. La regresión general pasó tras recuperar las copias con las huellas correctas. Sin ejecución ni admisión.
+
 Los [costes de compra](specs/011-competitivo-completo/verification.md#costes-de-compra-de-los-borradores-del-mercado) de los once borradores coinciden con E3.2. Hay 54 diseños sin borrador vinculado. La admisión y la distribución siguen pendientes.
 
 El [cruce de borradores](specs/011-competitivo-completo/verification.md#cruce-de-borradores-del-mercado-con-e31) identifica 11 diseños del mercado con borrador (14 copias). Quedan 54 diseños sin vínculo (68 copias). El control comprueba identidad y procedencia declarada. E3 y admisión siguen abiertas.

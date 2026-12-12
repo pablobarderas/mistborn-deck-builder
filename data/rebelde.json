@@ -1,0 +1,71 @@
+{
+  "version_esquema": 5,
+  "id_catalogo": "mistborn_es_rebelde_perfil_aislado",
+  "idioma": "es",
+  "fuentes": [
+    {
+      "id": "src_005_mercado_8",
+      "tipo": "carta_fisica",
+      "descripcion": "SRC-005, hoja española de mercado 8 cotejada en E3.2",
+      "ruta": "res://evidencia_local/src_005/e32/mercado8.png",
+      "url": null,
+      "sha256": "a33a249dee3271fbd88c2426e7eea72053990ccf8658c33fa448e84c17b5ee1d"
+    }
+  ],
+  "cartas": [
+    {
+      "id": "mercado_08_f03_izquierda",
+      "nombre": "Rebelde",
+      "tipo": "aliado",
+      "cantidad": 1,
+      "coste_compra": 3,
+      "texto_original": "[Texto original reservado; borrador de autoría sin admisión de distribución.]",
+      "resumen": {
+        "recurso": 0,
+        "ataque": 0
+      },
+      "metales": [
+        "zinc"
+      ],
+      "ruta_imagen": null,
+      "fuentes": [
+        {
+          "id": "src_005_mercado_8",
+          "localizador": "mercado8.png, fila 3 izquierda; cotejo E3.2"
+        }
+      ],
+      "revision": {
+        "estado": "borrador",
+        "idioma_verificado": true,
+        "dudas": [
+          "Pendientes la ejecución del Aliado, la admisión y la distribución."
+        ]
+      },
+      "vinculos": [],
+      "rasgos": {
+        "escudos": 2
+      },
+      "habilidades": [
+        {
+          "id": "zinc_combate",
+          "momento": "metal_quemado",
+          "condicion": {
+            "op": "metales_quemados",
+            "metales": [
+              "zinc"
+            ]
+          },
+          "limite_por_turno": 1,
+          "efectos": [
+            {
+              "op": "ganar",
+              "recurso": "ataque",
+              "cantidad": 2,
+              "objetivo": "propio"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
