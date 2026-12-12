@@ -5,6 +5,7 @@ import re
 import sys
 
 import market_inventory as inventory
+from market_costs import read_costs
 
 # Lista cerrada de archivos de autoría. No inferir identidad por el título.
 DRAFTS = {
@@ -71,7 +72,7 @@ def check_inventory(data):
     return rows, hashes
 
 
-def check_draft(stem, data, row, digest):
+def check_draft(stem, data, row, digest, cost):
     require(isinstance(data, dict) and data.get("idioma") == "es"
             and data.get("id_catalogo") == f"mistborn_es_{stem}_perfil_aislado", "catálogo")
     card = singleton(data.get("cartas"), "cartas")
@@ -79,7 +80,7 @@ def check_draft(stem, data, row, digest):
     require(row["clase_auditoria"] in ("aliado", "rojo", "azul", "naranja", "amarillo"), "clase")
     kind = "aliado" if row["clase_auditoria"] == "aliado" else "accion"
     for key, expected in (("id", card_id), ("nombre", row["nombre_auditoria"]),
-                          ("tipo", kind), ("cantidad", row["copias_declaradas"])):
+                          ("coste_compra", cost), ("tipo", kind), ("cantidad", row["copias_declaradas"])):
         require(inventory.same_typed(card.get(key), expected), key)
     revision = card.get("revision")
     require(isinstance(revision, dict) and revision.get("estado") == "borrador", "revision")
@@ -103,6 +104,7 @@ def check_draft(stem, data, row, digest):
 
 def report(folder=inventory.ROOT / "data", manifest=inventory.INVENTORY):
     rows, hashes = check_inventory(read_json(manifest))
+    costs = read_costs(rows)
     by_id = {value: key for key, value in DRAFTS.items()}
     require(len(by_id) == len(DRAFTS) and by_id.keys() <= {row["id"] for row in rows},
             "asignación de diseños")
@@ -117,10 +119,10 @@ def report(folder=inventory.ROOT / "data", manifest=inventory.INVENTORY):
         path = folder / f"{stem}.json"
         data = read_json(path)
         try:
-            card_id = check_draft(stem, data, row, hashes[row["fuente"]])
+            card_id = check_draft(stem, data, row, hashes[row["fuente"]], costs[key])
         except ValueError as error:
             raise ValueError(f"{path.name}: {error}") from error
-        linked.append(dict(entry, archivo=path.name, id_carta=card_id))
+        linked.append(dict(entry, archivo=path.name, id_carta=card_id, coste_compra=costs[key]))
 
     def group(items):
         return {"disenos": len(items), "copias": sum(item["copias"] for item in items),
@@ -133,5 +135,5 @@ def report(folder=inventory.ROOT / "data", manifest=inventory.INVENTORY):
 if __name__ == "__main__":
     try:
         print(json.dumps(report(), indent=2))
-    except ValueError as error:
+    except (OSError, ValueError) as error:
         sys.exit(f"Cruce rechazado: {error}")

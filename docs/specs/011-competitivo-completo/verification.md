@@ -1,5 +1,13 @@
 # E3.1 — Verificación y traspaso
 
+## Costes de compra de los borradores del mercado
+
+2026-12-12 · [Tarea y base](tasks.md#costes-de-compra-de-los-borradores-del-mercado) · [contrato del lector](registro-admision.md#costes-de-compra). `python -B tools/market_drafts.py` leyó los nueve lotes y 65 diseños de E3.2. Coinciden los 11 costes de compra. Sobrevivir y Lanzamonedas, con costes 4 y 5, cruzan dos tablas del primer lote. Perseguir corresponde al ID de la hoja 3 y cuesta 3. Informe en `tmp/costs.json`.
+
+`python -B tests/market_drafts_test.py -v` pasó siete pruebas en Python 3.14.5 (`tmp/costs-tests.log`). Incluye regresión de procedencia, CLI, costes reales, tipos erróneos, lectura por clave al reordenar filas, tablas incompletas o repetidas, posiciones, nombre, copias, hojas y costes inválidos. Sin cambios en datos ni ejecución del juego. E3 y admisión siguen abiertas.
+
+R2. Coordinador como autor y ejecutor de pruebas. Revisión independiente favorable de sdd_reviewer (GPT-6.1 Sol/high, solo lectura). Una delegación, sin duplicar ejecuciones ni retrabajo significativo. Sin métricas de coste. Enlaces locales y formato comprobados. Sin dispensa. Traspaso en main para publicación tras revisión. Próximo paso propuesto, seleccionar una definición pendiente del mercado para contrastar sus efectos con fuentes y gramática antes de añadir otro borrador.
+
 ## Cruce de borradores del mercado con E3.1
 
 2026-12-12 · [Tarea y base](tasks.md#cruce-de-borradores-del-mercado-con-e31) · [uso y alcance](registro-admision.md#cruce-de-borradores-del-mercado). El informe real de `python -B tools/market_drafts.py` identifica 11/65 diseños y 14/82 copias. El complemento es de 54 diseños y 68 copias. Resultado local en `tmp/drafts-report.json`. El registro anterior solo enlazaba tres y omitía el avance de Informador.

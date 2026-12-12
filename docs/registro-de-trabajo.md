@@ -1,5 +1,7 @@
 # Registro de trabajo
 
+2026-12-12 · Verificados los [costes de compra](specs/011-competitivo-completo/verification.md#costes-de-compra-de-los-borradores-del-mercado) de once borradores frente a E3.2. Siete pruebas superadas. Pendientes 54 diseños sin vínculo.
+
 2026-12-12 · El [cruce de borradores](specs/011-competitivo-completo/verification.md#cruce-de-borradores-del-mercado-con-e31) corrige el recuento del registro de admisión. Cinco pruebas superadas. Pendientes costes y admisión final.
 
 - 2026-12-08. E3: Trifulca incorporada al ensayo competitivo local con Infiltrarse. Dirigida 1915, técnico reforzado 421, naturales 2–4, catálogo 1666, Trifulca aislada 390 e Infiltrarse integrada 2708 aprobados; revisión independiente final favorable. Descriptor borrador, sin admisión ni distribución. [Evidencia](specs/011-competitivo-completo/verification.md#integración-de-trifulca-en-el-corte-competitivo-local).

@@ -1,5 +1,15 @@
 # E3.1 — Registro trazable del mercado competitivo
 
+## Costes de compra de los borradores del mercado
+
+2026-12-12 · Base publicada y local `454ba9fd4ddad28ca27f22b9d8849b68abad1fff`, main limpia tras consultar GitHub. R2 por datos de catálogo y trazabilidad. Sin issue ni dispensa.
+
+Objetivo y aceptación. Extender el cruce de autoría para contrastar el coste entero de cada uno de los once borradores con [E3.2](cotejo-mercado.md). Vincular las dos tablas del lote 1 por fila y lado, y las restantes por ID y hoja. Exigir correspondencia unívoca de los 65 diseños, nombres y copias. Rechazar tablas incompletas, duplicadas o desplazadas, costes inválidos y discordancias antes de emitir informe. Incluir el coste cotejado en las entradas vinculadas sin modificar datos ni inferir ejecución.
+
+Plan. Coordinador único autor del lector, integración, pruebas y memoria. Validar CLI, datos reales, orden independiente, mutaciones de tablas y descriptores, regresión completa del cruce, enlaces y formato. Revisión final independiente sdd_reviewer. El control compara transcripciones versionadas sin interpretar efectos ni alterar reglas, motor, interfaz o red. No procede prueba de partida, contraste de reglas ni revisión visual.
+
+[Evidencia y traspaso](verification.md#costes-de-compra-de-los-borradores-del-mercado). Cerrada con revisión favorable.
+
 ## Cruce de borradores del mercado con E3.1
 
 2026-12-12 · Base publicada y local `3ad051438d7d1878193b9fd17f5ac8dd83e684a2`, main limpia tras avance lineal. R2 por trazabilidad de catálogo. Sin issue ni dispensa. El registro aún cuenta tres borradores y atribuye a Informador un modelo pendiente pese a DEC-062.

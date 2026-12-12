@@ -25,7 +25,13 @@ Desde la raíz, ejecutar `python -B tools/market_drafts.py`. El [comprobador de 
 
 El alcance es la lista explícita `DRAFTS`. Al añadir un borrador, incorporar su vínculo y actualizar los recuentos en la [regresión](../../../tests/market_drafts_test.py). Los archivos nuevos fuera de la lista no cuentan. Perseguir conserva el ID histórico `perseguir` para `mercado_03_f01_derecha`. Los diez restantes conservan el propio ID del inventario. La validación exige el nombre y la cantidad de la auditoría, tipo, estado de borrador, referencia a la hoja, ruta local entre las variantes documentadas, fila, lado y SHA-256 de E3.1. El texto tras la posición es una anotación libre. Se compara la huella declarada con el inventario versionado, sin abrir imágenes ni equiparar digitalizaciones distintas.
 
-El recuento cubre Sobrevivir, Lanzamonedas, Asesinar, Brazo de peltre, Perseguir, Esconderse, Trifulca, Soldado, Nube de cobre, Informador e Infiltrarse. No acredita coste, habilidades, revisión final, presencia en una partida o derechos de distribución. El [ensayo integrado de Trifulca](verification.md#integración-de-trifulca-en-el-corte-competitivo-local) documenta por separado las rutas ejecutadas, incluido Informador con el modelo de DEC-062.
+El recuento cubre Sobrevivir, Lanzamonedas, Asesinar, Brazo de peltre, Perseguir, Esconderse, Trifulca, Soldado, Nube de cobre, Informador e Infiltrarse. No acredita habilidades, revisión final, presencia en una partida o derechos de distribución. El [ensayo integrado de Trifulca](verification.md#integración-de-trifulca-en-el-corte-competitivo-local) documenta por separado las rutas ejecutadas, incluido Informador con el modelo de DEC-062.
+
+### Costes de compra
+
+El [lector de costes](../../../tools/market_costs.py) exige las nueve secciones del [cotejo E3.2](cotejo-mercado.md) en orden y sus tablas Markdown actuales. En el lote 1 une el ID y el coste por fila y lado. En los lotes 2–9 busca el ID dentro de su hoja. Comprueba nombre y copias frente a la auditoría en los 65 diseños. Exige costes escritos como enteros positivos en estas tablas. Es una restricción del formato actual de la evidencia, sin establecer límites para las reglas de compra.
+
+Cada borrador debe coincidir en `coste_compra` con su lectura. El informe devuelve ese entero en `borradores.detalle`. En los otros 54 diseños se comprueba la estructura del cotejo y su identificación, sin un segundo coste con el que comparar. Cambiar encabezados, columnas o añadir tablas en los lotes requiere revisar el lector y las pruebas.
 
 ## Cruce de rutas con código y pruebas
 

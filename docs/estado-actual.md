@@ -1,5 +1,7 @@
 # Estado actual
 
+Los [costes de compra](specs/011-competitivo-completo/verification.md#costes-de-compra-de-los-borradores-del-mercado) de los once borradores coinciden con E3.2. Hay 54 diseños sin borrador vinculado. La admisión y la distribución siguen pendientes.
+
 El [cruce de borradores](specs/011-competitivo-completo/verification.md#cruce-de-borradores-del-mercado-con-e31) identifica 11 diseños del mercado con borrador (14 copias). Quedan 54 diseños sin vínculo (68 copias). El control comprueba identidad y procedencia declarada. E3 y admisión siguen abiertas.
 
 El [ensayo integrado de Trifulca](specs/011-competitivo-completo/verification.md#integración-de-trifulca-en-el-corte-competitivo-local) ejecuta una copia cotejada con Infiltrarse y las familias anteriores en la autoridad competitiva local 2–4. Compra/ciclo, primaria de peltre, Savant como peltre o estaño, omisión, nivel II y victoria natural 2–4 pasaron la dirigida y tres regresiones seleccionadas; revisión independiente final favorable. El descriptor sigue en borrador; E3, admisión y distribución permanecen abiertos.
