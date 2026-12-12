@@ -233,13 +233,15 @@ func get_view(recipient_id: String) -> Dictionary:
 	return view
 
 
-# Los vínculos de secuencia son estáticos. Solo el nuevo perfil cerrado añade Rebelde.
+# Los vínculos estáticos de secuencia limitan las nuevas cartas a sus perfiles cerrados.
 static func _is_rebelde(state: Dictionary, definition: Variant) -> bool:
-	return definition == Rebelde.CARD and state.catalog_id.begins_with(Rebelde.INTEGRATED_PROFILE + "_")
+	return definition == Rebelde.CARD and (state.catalog_id.begins_with(Rebelde.INTEGRATED_PROFILE + "_")
+			or DefenderCombat.supports_mataneblinos(state))
 
 
 static func _known_ally(state: Dictionary, definition: Variant) -> bool:
-	return definition in INFO_ALLIES or _is_rebelde(state, definition)
+	return definition in INFO_ALLIES or _is_rebelde(state, definition) \
+			or (definition == DefenderCombat.MAT_CARD and DefenderCombat.supports_mataneblinos(state))
 
 
 static func _uses_two_defense_route(state: Dictionary, definition: Variant) -> bool:
@@ -252,7 +254,7 @@ static func _legal_info_ally(state: Dictionary, owner: String, id: Variant) -> b
 	var ally: Dictionary = state.instances.get(id, {})
 	return ally.get("owner_id") is String and ally.owner_id != owner and _known_ally(state, ally.get("definition_id")) \
 		and not Funding._funding_player(state, ally.owner_id).eliminated and id in state.zones[ally.owner_id + "_juego"].cards \
-		and (DefenderCombat.protectors(state, ally.owner_id).is_empty() or DefenderCombat.is_defender(ally.definition_id))
+		and (DefenderCombat.protectors(state, ally.owner_id).is_empty() or DefenderCombat.is_defender(ally.definition_id, state))
 
 
 func _additional_lanzamonedas(state: Dictionary, owner: String, payload: Dictionary, _rng: RandomNumberGenerator) -> String:
@@ -285,7 +287,8 @@ func _attack_ally(state: Dictionary, owner: String, payload: Dictionary, rng: Ra
 
 
 func _additional_asesinar(state: Dictionary, owner: String, payload: Dictionary, rng: RandomNumberGenerator) -> String:
-	if not _uses_two_defense_route(state, state.instances.get(payload.get("ally_id"), {}).get("definition_id")):
+	var target_type: Variant = state.instances.get(payload.get("ally_id"), {}).get("definition_id")
+	if not _uses_two_defense_route(state, target_type) and target_type != DefenderCombat.MAT_CARD:
 		return super._additional_asesinar(state, owner, payload, rng)
 	if not Registry.exact_keys(payload, ["instance_id", "origen", "ally_id"]) or not payload.origen is Dictionary or not Registry.valid_id(payload.ally_id):
 		return "formato_invalido"

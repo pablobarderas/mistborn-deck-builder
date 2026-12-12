@@ -1,5 +1,7 @@
 # Estado actual
 
+El [ensayo integrado de Mataneblinos](specs/011-competitivo-completo/verification.md#integración-competitiva-de-mataneblinos) ejecuta dos copias en el competitivo local. Compra, protección, derrotas y reacciones pasaron las pruebas dirigidas y hubo victorias naturales en mesas de 2–4 plazas. La compra con nivel II sigue pendiente por DUD-011. E3 y admisión permanecen abiertas.
+
 El [contrato de Mataneblinos](specs/011-competitivo-completo/verification.md#contrato-de-mataneblinos-y-varios-defensores) especifica dos copias independientes con protección por titular. DUD-011 deja pendiente la compra de nivel II con una primaria exclusivamente continua. La compra normal puede ensayarse por separado.
 
 El [modelo de Mataneblinos y Defensor permanente](specs/011-competitivo-completo/verification.md#modelo-de-mataneblinos-y-defensor-permanente) representa dos copias en borrador con Defensa 3 y protección continua. El cruce identifica 13 diseños y 17 copias. Quedan 52 diseños sin vínculo. No se ejecutan aún las dos copias.

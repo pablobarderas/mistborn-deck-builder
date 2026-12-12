@@ -1,5 +1,7 @@
 # Backlog por fases
 
+- E3, R2. El [ensayo integrado de Mataneblinos](../specs/011-competitivo-completo/verification.md#integración-competitiva-de-mataneblinos) incorpora dos copias, protección por titular y reacciones por instancia. Sin issue. Pendientes nivel II continuo y admisión.
+
 - E3, R2 documental. El [contrato de Mataneblinos](../specs/011-competitivo-completo/verification.md#contrato-de-mataneblinos-y-varios-defensores) cubre protección, derrotas y reacciones previstas. Pendientes ejecución y DUD-011. Sin issue.
 
 - E3, R2. El [modelo de Mataneblinos y Defensor permanente](../specs/011-competitivo-completo/verification.md#modelo-de-mataneblinos-y-defensor-permanente) incorpora la declaración continua en v5. Sin issue. Pendientes nivel II, ejecución y admisión.

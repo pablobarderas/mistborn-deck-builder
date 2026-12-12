@@ -26,6 +26,12 @@ Con `--apply` se crea `evidencia_local/.gdignore` antes de las imágenes y se co
 
 La [regresión sintética](../tests/prepare_market_sources_test.py) se ejecuta con `python -B tests/prepare_market_sources_test.py -v`. La validación en Godot sigue siendo independiente mediante `-Action test-catalog`.
 
+## Mataneblinos en el ensayo competitivo integrado
+
+Con las fuentes locales de E1, misiones y [mercado](#fuentes-locales-del-mercado-e3) preparadas, ejecutar `powershell -NoProfile -ExecutionPolicy Bypass -File tools/godot.ps1 -Action test-integrated-mataneblinos`. La prueba requiere `E3_INTEGRATED_MATANEBLINOS_OK`, salida 0 y ausencia de errores en `tmp/godot/test-integrated-mataneblinos.log`.
+
+Los [casos técnicos](../tests/integrated_mataneblinos_technical.gd) preparan ambas copias, junto a Soldado y Brazo de peltre o con distintos propietarios. Las [partidas naturales](../tests/integrated_mataneblinos_test.gd) usan el ciclo de turnos de Rebelde, con las dos copias visibles en el mercado inicial. La compra con nivel II de Mataneblinos sigue fuera del ensayo por [DUD-011](referencias/dudas.md). Ver [contrato y límites](specs/011-competitivo-completo/integracion-mataneblinos.md).
+
 ## Rebelde en el ensayo competitivo integrado
 
 Con las fuentes de E1, misiones y [mercado](#fuentes-locales-del-mercado-e3) preparadas, ejecutar `powershell -NoProfile -ExecutionPolicy Bypass -File tools/godot.ps1 -Action test-integrated-rebelde`. La prueba requiere una copia de Rebelde junto al contenido de Trifulca. Usa 82 instancias de mercado con 70 ficticias. Las marcas `REB_TECHNICAL` y `REB_ROUTE` informan de escenarios sintéticos y recorridos naturales por separado. El éxito completo requiere `E3_INTEGRATED_REBELDE_OK` y salida 0 sin errores.

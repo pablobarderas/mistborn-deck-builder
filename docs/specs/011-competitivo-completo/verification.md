@@ -1,5 +1,27 @@
 # E3.1 — Verificación y traspaso
 
+## Integración competitiva de Mataneblinos
+
+2026-12-12 · [Tarea y base](tasks.md#integración-competitiva-de-mataneblinos) · [contrato](integracion-mataneblinos.md) · [ejecución local](../../desarrollo-local.md#mataneblinos-en-el-ensayo-competitivo-integrado). R2. El [manifiesto](../../../tests/integrated_mataneblinos_fixtures.gd) sustituye dos misiones ficticias y mantiene 82 instancias de mercado, con 68 ficticias y 14 cotejadas. La identidad incorpora el contenido de Mataneblinos con saltos LF y la de Rebelde. Sin cambiar los borradores, las huellas de autoría ni el esquema del estado.
+
+El contraste previo de sdd_rules (GPT-6.1 Sol/high, solo lectura) confirmó los límites del contrato. La opción de nivel II para esta carta se rechaza antes del pago por DUD-011, sin resolver la duda ni modificar DEC-031. No se asigna prioridad entre varios reactores ni se automatiza el reparto pendiente de Target propio entre Defensores. Sin cambios en otros modos, rival, reglas de fin, interfaz, red o distribución.
+
+El coordinador implementó perfil, preparación, combate, lanzador y recorridos naturales. sdd_developer (GPT-6.1 Sol/medium) preparó la matriz técnica. Al retomar el mismo objetivo sin ese agente activo, el coordinador asumió las correcciones y toda la ejecución de Godot. Los primeros escenarios técnicos tenían tres fallos de preparación. Se mantuvo el tipo del array al invertir el orden de selección, se reservaron dos huecos de mercado antes de colocar las copias y se comprobó la revisión de entrada que registra el motor sin perder las marcas previas. Pruebas focales corregidas en `tmp/mat-select-engine.log` (220), `tmp/mat-purchase-engine.log` (58) y `tmp/mat-entry-engine.log` (45), con cero fallos. La ejecución inicial interrumpida no acredita cierre.
+
+La prueba técnica versionada selecciona la primera copia en las tres ventanas y altera el destino a la hermana para comprobar el rechazo. Para contrastar la segunda, se ejecutó además una subclase local que invierte el resultado de `ids` solo para MAT_CARD y llama a `test_reaction` con `use` para ordinary, asesinar y lanzamonedas. Las 83 comprobaciones complementarias pasaron sin errores (`tmp/mat-check-sister.gd` y `tmp/mat-sister-engine.log`). Este foco local no forma parte del recuento del lanzador.
+
+Godot 4.7.2. La ejecución final de `test-integrated-mataneblinos` terminó con salida 0 y marca `E3_INTEGRATED_MATANEBLINOS_OK` tras 1739 comprobaciones, 574 en la matriz técnica. Sin errores de script. Los dos avisos de rechazo corresponden a las pruebas de IDs duplicados de `test_identity`. Evidencia en `tmp/godot/test-integrated-mataneblinos.log`. Las regresiones completas pasaron con salida 0 y marcas finales. Rebelde integrada 1602, Soldado/Brazo 1074 y combate integrado 2415 (`tmp/mat-integrated_rebelde-engine.log`, `tmp/mat-soldado_brazo-engine.log` y `tmp/mat-integrated_combat-engine.log`).
+
+| Plazas | Semilla | Primer turno con ambas copias en juego | Turno de victoria de p1 |
+| --- | --- | --- | --- |
+| 2 | 211993 | 11 | 27 |
+| 3 | 44758 | 13 | 58 |
+| 4 | 18934 | 17 | 75 |
+
+Los [recorridos naturales](../../../tests/integrated_mataneblinos_test.gd) usan solo acciones desde la preparación. P1 compra las dos instancias por separado, las lleva del descarte a la mano mediante el ciclo de robo y conserva su protección tras la limpieza. En dos plazas se restaura y reenvía la primera compra. Las demás plazas son pasivas. Las vías de derrota, protección residual, prioridad no soportada y respuestas privadas se contrastan en [escenarios dirigidos](../../../tests/integrated_mataneblinos_technical.gd), no en esas victorias.
+
+Revisión independiente favorable de sdd_reviewer (GPT-6.1 Sol/high, solo lectura). Tres especialistas, máximo dos concurrentes. El revisor reutilizó los registros de las suites. Enlaces locales, formato, sintaxis del lanzador y unicidad de UID comprobados. Sin métricas de coste. Sin dispensa. Traspaso en main para publicación tras revisión. Próximo paso propuesto, contrastar la gramática de Atium con Ruina, del mismo lote 8. DUD-011, E3, admisión, otros modos y distribución permanecen abiertos.
+
 ## Contrato de Mataneblinos y varios Defensores
 
 2026-12-12 · [Tarea y base](tasks.md#contrato-de-mataneblinos-y-varios-defensores) · [contrato y fuentes](integracion-mataneblinos.md). R2 documental. sdd_rules (GPT-6.1 Sol/high, solo lectura) confirmó protección por titular e instancia, elección explícita, ausencia de daño parcial, costes 2/3/3/3 y reacciones a las tres vías de derrota. Revisados el [ensayo con Defensor ficticio](../../../scripts/game/defender_combat.gd) y el [combate de Soldado y Brazo](../../../scripts/game/soldado_brazo_combat.gd) que hereda la autoridad de Rebelde. La incorporación prevista cambia dos de las doce misiones ficticias y conserva 82 instancias. Los tres descriptores de la hoja 8 declaran la misma fuente.

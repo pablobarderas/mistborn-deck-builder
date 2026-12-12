@@ -1,5 +1,7 @@
 # Registro de trabajo
 
+2026-12-12 · El [ensayo integrado de Mataneblinos](specs/011-competitivo-completo/verification.md#integración-competitiva-de-mataneblinos) pasó la dirigida, las partidas naturales de 2–4 plazas y tres regresiones. DUD-011 continúa abierta.
+
 2026-12-12 · El [contrato de Mataneblinos](specs/011-competitivo-completo/verification.md#contrato-de-mataneblinos-y-varios-defensores) distingue dos instancias y cuatro Defensores posibles. Se registró DUD-011 sin reabrir DUD-008. Pendiente implementación.
 
 2026-12-12 · El [modelo de Mataneblinos y Defensor permanente](specs/011-competitivo-completo/verification.md#modelo-de-mataneblinos-y-defensor-permanente) pasó el catálogo, las regresiones de autoría y ejecución y los cruces de mercado. Se fijó el formato CRLF de la fuente ficticia de Perseguir para reproducir su huella. Pendiente ejecución de Mataneblinos.

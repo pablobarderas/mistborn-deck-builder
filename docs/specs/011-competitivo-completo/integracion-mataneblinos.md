@@ -4,7 +4,7 @@
 
 El [modelo de autoría](registro-admision.md#mataneblinos) recoge el [lote 8](cotejo-mercado.md#lote-8--mercado8png) de SRC-005. La definición `mercado_08_f02_derecha` tiene dos copias, coste 4 y Defensa 3. Es un Aliado con Defensor continuo sin requisito de metal. El ID de definición identifica el diseño. Cada instancia tiene un ID propio que conserva al cambiar de zona. Las letras A y B de los casos siguientes son etiquetas de prueba.
 
-Propuesta técnica para un nuevo ensayo sobre [Rebelde](integracion-rebelde.md). Sustituir dos `e2_mision`, de 12 a 10. Se conservarían 82 cartas, 68 ficticias y 14 cotejadas. Compartir la fuente íntegra de la hoja 8 con Infiltrarse y Rebelde. Exigir catálogo y manifiesto cerrados, identidad propia y promoción solo en memoria. Rechazar definiciones, fuente o cantidad alteradas, copias duplicadas por ID de instancia, cruce con otro perfil y restauración en una autoridad ya ocupada. Los borradores anteriores siguen intactos.
+Preparación del ensayo sobre [Rebelde](integracion-rebelde.md). Sustituir dos `e2_mision`, de 12 a 10. Se conservan 82 cartas, 68 ficticias y 14 cotejadas. Compartir la fuente íntegra de la hoja 8 con Infiltrarse y Rebelde. Exigir catálogo y manifiesto cerrados, identidad propia y promoción solo en memoria. Rechazar definiciones, fuente o cantidad alteradas, copias duplicadas por ID de instancia, cruce con otro perfil y restauración en una autoridad ya ocupada. Los borradores anteriores siguen intactos.
 
 ## Protección y combate competitivo
 
@@ -25,7 +25,7 @@ La [decisión general DEC-031](../../decisiones.md#dec-031--criterios-de-la-edic
 
 La única habilidad de Mataneblinos es continua. No hay una ganancia inmediata ni una entrada en juego que se puedan inferir de ese texto. [DUD-011](../../referencias/dudas.md) registra el caso particular. Mientras siga abierto, el ensayo debe rechazar técnicamente la opción de nivel II para esta carta antes de pagar, reponer o marcar el uso. Conservar el estado completo y permitir la compra normal. No presentar esa limitación como prohibición editorial. No conceder protección fuera de juego ni crear una reacción de derrota por eliminar una compra.
 
-## Verificación prevista
+## Criterios de verificación
 
 - Recorrer mesas de 2, 3 y 4 plazas con instancias identificables. Probar ambos órdenes de selección, titulares comunes y separados, pago exacto, combate insuficiente, sobrante, paso de turno y desaparición del último protector. Confirmar una compra y ciclo reales por copia en el conjunto de recorridos.
 - En cada causa de derrota, restaurar antes y después de la respuesta, reenviar el mismo comando, comprobar uso y reserva únicos e impedir que una elección pendiente se redirija de A a B. Un estado manipulado que intercambia las copias frente al historial debe rechazarse.
@@ -36,4 +36,10 @@ La única habilidad de Mataneblinos es continua. No hay una ganancia inmediata n
 
 SRC-001 pp. 9, 11, 13 y 15–16, [SRC-002](https://www.brotherwisegames.com/mistborn-deckbuilding-game-faq) Player abilities & allies, Combat y Solo & Co-op mode, SRC-005 personajes H1–H4 y mercado lote 8. [REG](../../referencias/matriz-reglas.md) 025–026, 031, 037–041, 051, 054 y 071. [DEC](../../decisiones.md) 031, 039, 053, 054 y 064. DEC-053 y DEC-054 son adaptaciones humanas. El [ensayo de varios Defensores](varios-defensores-perfil-aislado.md) usaba un segundo Defensor ficticio.
 
-Este contrato no implementa el perfil. En cooperativo no se ataca a compañeros. Frente al rival obligatorio de solitario y cooperativo se deberá contrastar cada ataque, sin convertir Defensor en una redirección de todo daño. No se crean finales ni desempates. Persisten los límites de prioridad entre reactores, continuación automática de Target propio, admisión y distribución.
+El perfil local de ensayo solo ejecuta el alcance competitivo descrito. En cooperativo no se ataca a compañeros. Frente al rival obligatorio de solitario y cooperativo se deberá contrastar cada ataque, sin convertir Defensor en una redirección de todo daño. No se crean finales ni desempates. Persisten los límites de prioridad entre reactores, continuación automática de Target propio, admisión y distribución.
+
+## Aplicación técnica
+
+El [perfil de Mataneblinos](../../../scripts/game/integrated_mataneblinos_play.gd) deriva de Rebelde y reconoce únicamente el descriptor contrastado. Reutiliza el registro de la hoja 8. El [combate de Soldado y Brazo](../../../scripts/game/soldado_brazo_combat.gd) incluye estas copias entre los protectores únicamente con la identidad de la nueva familia de ensayo. El [perfil de Informador](../../../scripts/game/integrated_informador_play.gd) aporta los vínculos de reacción que distinguen ambas instancias y mantienen accesible a Rebelde cuando pierde la protección.
+
+Las pruebas usan una preparación técnica reproducible para comprobar reacciones, y otra de partida sin edición de estado para verificar compra, ciclo, entrada, limpieza y victoria. La [evidencia](verification.md#integración-competitiva-de-mataneblinos) separa los dos recorridos.

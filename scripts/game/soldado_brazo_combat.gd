@@ -1,6 +1,8 @@
 ﻿extends RefCounted
 ## Combate ordinario cerrado. Nunca interpreta texto ni admite derrota directa.
 const CARD: String = "mercado_02_f04_derecha"
+const MAT_CARD := "mercado_08_f02_derecha"
+const MAT_PROFILE := "e3_integrated_mataneblinos_v1_snapshot9"
 const SOLDADO: String = "mercado_05_f01_derecha"
 const R = preload("res://scripts/game/sequence_registry.gd")
 
@@ -20,13 +22,16 @@ static func alive(s: Dictionary) -> Array:
 static func defense(definition: String) -> int:
 	return 2 if definition in [SOLDADO, "fixture_ally"] else 3
 
-static func is_defender(definition: String) -> bool:
-	return definition in [CARD, SOLDADO]
+static func supports_mataneblinos(s: Dictionary) -> bool:
+	return s.get("catalog_id", "").begins_with(MAT_PROFILE + "_")
+
+static func is_defender(definition: String, state: Dictionary = {}) -> bool:
+	return definition in [CARD, SOLDADO] or (definition == MAT_CARD and supports_mataneblinos(state))
 
 static func protectors(s: Dictionary, owner: String) -> Array[String]:
 	var ids: Array[String] = []
 	for id: String in s.zones[owner + "_juego"].cards:
-		if s.instances[id].owner_id == owner and is_defender(s.instances[id].definition_id):
+		if s.instances[id].owner_id == owner and is_defender(s.instances[id].definition_id, s):
 			ids.append(id)
 	return ids
 
@@ -75,7 +80,7 @@ static func apply(s: Dictionary, actor: String, kind: String, payload: Dictionar
 		var card: Dictionary = s.instances.get(id, {})
 		if card.is_empty() or card.owner_id == actor or card.definition_id not in [CARD, SOLDADO, "fixture_ally"] or player(s, card.owner_id).eliminated or id not in s.zones[card.owner_id + "_juego"].cards:
 			return "accion_ilegal"
-		if not protector(s, card.owner_id).is_empty() and not is_defender(card.definition_id):
+		if not protector(s, card.owner_id).is_empty() and not is_defender(card.definition_id, s):
 			return "accion_ilegal"
 		var cost: int = defense(card.definition_id)
 		if p.turn_resources.ataque < cost:

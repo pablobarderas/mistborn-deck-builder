@@ -1,5 +1,17 @@
 # E3.1 — Registro trazable del mercado competitivo
 
+## Integración competitiva de Mataneblinos
+
+2026-12-12 · Base publicada y local `559734138bff2311ccc32544b40379146de5dad3`, main limpia tras consultar GitHub. R2 por efecto continuo, autoridad, privacidad, copias, protección y reacciones. Sin issue ni dispensa.
+
+Objetivo y aceptación. Ejecutar el alcance resuelto del [contrato](integracion-mataneblinos.md) sobre Rebelde. Dos instancias independientes, compra normal y ciclo de ambas, protección de titular y aliados, selección con varios Defensores, pagos y derrotas directas con Esconderse, reenvíos, restauración y privacidad. Probar escenarios técnicos y recorridos naturales 2–4 con victoria. Mantener el rechazo provisional de DUD-011 sin afectar al resto de compras. Sin admitir cartas, cambiar la regla general de nivel II ni resolver prioridad entre reactores o el reparto automático pendiente.
+
+Plan. Coordinador propietario del perfil, combate, fixture, lanzador, pruebas naturales y documentación. sdd_developer a cargo de las pruebas técnicas por amplitud de la matriz. sdd_rules contrasta el delta del contrato. Una sola coordinación de Godot. Ejecutar dirigida, regresiones de integración de Rebelde, Soldado/Brazo y combate integrado, enlaces y formato. Revisión final independiente sdd_reviewer. Sin cambios de red ni interfaz, no procede inspección visual o ensayo de conexión.
+
+Tras la reanudación del mismo objetivo se verificaron de nuevo GitHub, base y cambios locales. El agente de pruebas técnicas ya no estaba activo y había dejado el archivo preparado. El coordinador asume desde aquí la propiedad exclusiva de ese archivo, las correcciones y su UID.
+
+[Evidencia y traspaso](verification.md#integración-competitiva-de-mataneblinos). Cerrada con revisión favorable.
+
 ## Contrato de Mataneblinos y varios Defensores
 
 2026-12-12 · Base publicada y local `bd10aee89b5d3ade2fdb4b61161c90c21b23f1d3`, main limpia tras consultar GitHub. R2 por protección, identidad de copias, derrota y compra. Sin issue ni dispensa.

@@ -35,7 +35,7 @@ Cada borrador debe coincidir en `coste_compra` con su lectura. El informe devuel
 
 ### Mataneblinos
 
-El [lote 8](cotejo-mercado.md#lote-8--mercado8png) identifica dos copias de coste 4 y Defensa 3. La [gramática v5](../../contrato-catalogo-v1.md#habilidades-condiciones-y-efectos) distingue el atributo de Defensa de la protección continua de Defensor. Cada instancia conserva su propia Defensa. La protección se aplica mientras está en juego, sin observar ni quemar metal. Las dos copias del borrador no están en el manifiesto integrado de Rebelde. Quedan pendientes resolver compra de nivel II con una única capacidad continua, ejecución por modo, reacciones, admisión y distribución. No se migran las habilidades pendientes de Soldado y Brazo de peltre en esta entrega.
+El [lote 8](cotejo-mercado.md#lote-8--mercado8png) identifica dos copias de coste 4 y Defensa 3. La [gramática v5](../../contrato-catalogo-v1.md#habilidades-condiciones-y-efectos) distingue el atributo de Defensa de la protección continua de Defensor. Cada instancia conserva su propia Defensa. La protección se aplica mientras está en juego, sin observar ni quemar metal. Las dos copias del borrador no están en el manifiesto integrado de Rebelde. El [ensayo de Mataneblinos](integracion-mataneblinos.md) incluye ambas copias en un perfil derivado. Quedan pendientes resolver la compra de nivel II con una única capacidad continua, los demás modos, prioridad entre reactores, admisión y distribución. No se migran las habilidades pendientes de Soldado y Brazo de peltre en esta entrega.
 
 ### Rebelde
 

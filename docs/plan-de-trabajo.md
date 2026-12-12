@@ -1,5 +1,7 @@
 # Plan de trabajo por fases
 
+El [ensayo integrado de Mataneblinos](specs/011-competitivo-completo/verification.md#integración-competitiva-de-mataneblinos) pasó 1739 comprobaciones y tres regresiones. Próximo paso propuesto, contrastar la gramática de Atium con Ruina del lote 8. DUD-011 sigue abierta sin bloquear ese análisis.
+
 El [contrato de Mataneblinos](specs/011-competitivo-completo/verification.md#contrato-de-mataneblinos-y-varios-defensores) delimita los escenarios dirigidos. Próximo paso propuesto, ensayar compra normal y protección de ambas copias. DUD-011 sigue abierta sin afectar a la regla general de nivel II.
 
 El [modelo de Mataneblinos y Defensor permanente](specs/011-competitivo-completo/verification.md#modelo-de-mataneblinos-y-defensor-permanente) pasó la validación del catálogo. Próximo paso propuesto, especificar la convivencia de dos copias con otros Defensores y el tratamiento de la compra de nivel II.
